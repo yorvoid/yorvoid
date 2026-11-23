@@ -61,7 +61,7 @@ So each package directory carries what its repository needs on its own: a README
 
 ## Making changes
 
-1. Create a branch from `main`, named `<kind>/<slug>` after what it does, e.g. `fix/token-expiry-boundary` ([names](#branches-pull-requests-and-releases)).
+1. Create a branch from `main`, named `<kind>/<slug>` after what it does, e.g. `fix/token-expiry-boundary` ([names](#pull-requests)).
 2. Make your change, with tests.
 3. Run all checks:
 
@@ -124,24 +124,51 @@ So each package directory carries what its repository needs on its own: a README
 - Errors aimed at developers say what went wrong, how to fix it, and link to the docs (`IntegratorError`).
 - No cryptography of our own: libsodium, OpenSSL and proven libraries only.
 
-## Branches, pull requests and releases
+## Before you open a pull request
 
-The same conventions hold across YorvoLabs' repositories.
+- Tests cover the change: a fix has a test that fails without it.
+- `composer qa` passes, and `composer infection` for security-critical code.
+- What an integrator can see is documented in `docs/` or the README.
+- Security-relevant changes update the threat model and the standards traceability.
+- `@api` changes follow the compatibility promise.
+- Commits on a branch are free-form: main's commit is the pull request's title and description, not the branch's commits. `Co-authored-by` is the only trailer, for a human co-author.
 
-### Pull requests
+## Pull requests
 
-Pull requests are squashed: the title becomes the commit's subject on `main`, followed by `(#N)`, and the description its body.
+Pull requests are squashed: the title becomes the commit's subject on `main`, followed by `(#N)`, and the description becomes its body. Write both for the change as a whole, never by copying the branch's commit messages.
 
-- **The title** is one imperative sentence of at most 72 characters, without a final period, e.g. "Refuse a release whose tag isn't signed". References go at the end, in parentheses, and only to what anyone can open: an issue or pull request, e.g. "Write refusals outside the caller's transaction (#123)". Titles and descriptions say what the code changes and why, for a reader outside the project: no internal tracking codes or decision numbers, and no account of who reviewed or approved it. No `feat:`-style prefixes: only Dependabot's `chore:` stays, so dependency updates can be filtered.
-- **The description** follows the template: **Why**, **What changes** (as behavior, not files), **Tested** (what ran, and what didn't, with why), **Refs** (issues, pull requests, advisories, RFCs or upstream docs, or none).
-- A release's pull request is titled `Release X.Y.Z`, and the one that moves `main` on to the next minor `Start X.Y`.
-- **Commits on a branch** are free-form, since they're squashed away. `Co-authored-by` is the only trailer, for a human co-author.
+**The title** is `<Verb> <what changes>`:
+- It starts with an imperative verb, capitalized, e.g. Add, Fix, Refuse, Let, Make, Move, Remove, Rename, Read, Run, Show, Keep.
+- It names one change, as whoever uses it sees it. No colon, no semicolon and no list of several changes: if it needs a list, the title is the umbrella and the list goes under "What changes".
+- At most 72 characters, with no trailing period, no `feat:`-style prefix, no product name and no version. Only Dependabot's `chore:` stays, so dependency updates can be filtered.
+- A release's pull request is titled exactly `Release X.Y.Z` (or `Release X.Y.Z-rc.N`), and the one that moves `main` on to the next minor exactly `Start X.Y`.
 
-### Branches
+Good: "Refuse a release whose tag isn't signed". Not: "feat: release tags are checked", "Releases: signed tags, checksums and docs".
 
-- `<kind>/<slug>`, where the kind is `feat`, `fix`, `docs`, `chore`, `ci` or `security`, and the slug is lowercase with hyphens. It may carry a work item: `feat/m3-1-delegation`, `fix/arc-0061-host-patching`.
-- A release is prepared on `chore/release-X.Y.Z`. `release/` is kept for maintenance branches (below).
-- **A fix of an embargoed vulnerability** is developed in the repository's private security advisory fork, never on a public branch. Until the advisory is published, its title, description and branch describe the change neutrally: no advisory ID, and no description of the exploit. The changelog's Security entry and the advisory ID are added at the release.
+**The description** has exactly these sections, in this order, and nothing before, between or after them (the template has them):
+- `## Why`: one to three sentences about the problem, for whoever uses it.
+- `## What changes`: one behavior per bullet. A breaking change is the first bullet, starting "Breaking:".
+- `## Tested`: what ran, then `NOT RUN: <what>, because <why>` for anything that didn't.
+- `## Refs`: public links only (issues, pull requests, published advisories, RFCs, upstream docs). Leave the section out when there are none.
+
+A release's pull request uses the same sections: "Why" is `Release X.Y.Z.`, and "What changes" has one bullet per changelog heading.
+
+**Nothing internal in public text.** Titles, descriptions, commit messages, branch names, tag messages, release notes and the changelog say what the code changes and why, for a reader outside the project. They carry no internal tracking codes or decision numbers, no names of who decided, reviewed or approved what, and no paths outside the repository.
+
+**Before you send it, check:**
+1. Does the title start with an imperative verb?
+2. Does the title name one change, with no colon or list?
+3. Is it 72 characters or fewer, with no prefix and no trailing period?
+4. Does the description have exactly Why, What changes, Tested and (when there are any) Refs, in that order, and nothing else?
+5. Is there nothing internal in either?
+
+If the branch gains commits after the pull request is opened, update the title and description so they still describe the whole change.
+
+**Branches** are `<kind>/<slug>`, where the kind is one of `feat`, `fix`, `docs`, `chore`, `ci` or `security`, and the slug is lowercase with hyphens and describes the change, with no internal code. A release is prepared on `chore/release-X.Y.Z`. `release/X.Y` is reserved for maintenance branches.
+
+**A fix of an embargoed vulnerability** is developed in the repository's private security advisory fork, never on a public branch. Until the advisory is published, its title, description and branch describe the change neutrally: no advisory ID, and no description of the exploit. The changelog's Security entry and the advisory ID are added at the release.
+
+## Releases
 
 ### Tags and versions
 
