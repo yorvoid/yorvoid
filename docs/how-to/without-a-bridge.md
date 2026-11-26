@@ -52,8 +52,9 @@ Register these with your PSR-14 dispatcher and pass it to the services: without 
 | `ForgetRolesOfDeletedPrincipals` | `PrincipalStatusChanging` | A deleted principal's roles go with them (`yorvoid/policy`) |
 | `ForgetRelationsOfDeletedPrincipals` | `PrincipalStatusChanging` | A deleted principal's relations go with them (`yorvoid/relations`) |
 | `ForgetAttributesOfDeletedPrincipals` | `PrincipalStatusChanging` | A deleted principal's security attributes go with them (`yorvoid/policy`) |
+| `RevokeDelegationsOfDeletedPrincipals` | `PrincipalStatusChanging` | Every delegation issued by or to a deleted principal is revoked (`yorvoid/delegation`) |
 
-Each runs on the deletion's permit, as one of its consequences: register the three `Forget*` listeners of `yorvoid/policy` and `yorvoid/relations` with your `Operations`' handlers too, so the catalogue lists what they run.
+Each runs on the deletion's permit, as one of its consequences: register the three `Forget*` listeners of `yorvoid/policy` and `yorvoid/relations` with your `Operations`' handlers too, so the catalogue lists what they run. `RevokeDelegationsOfDeletedPrincipals` runs `Delegations`' revocation, which is a handler already.
 | `RemovePasskeyWithCredential` | `CredentialRemoving` | Removing a sign-in method removes the passkey's key too |
 | `SecurityNotifications` | each event in `SecurityNotifications::events()` | People hear about new devices, new and removed sign-in methods, recoveries ([notifications](../concepts/notifications.md)) |
 | `SignedOperationNotification` | `SignedOperationRan` | The owner hears about every signed operation |

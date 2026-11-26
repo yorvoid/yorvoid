@@ -26,6 +26,7 @@ use YorvoID\Core\Operation\OperationHandler;
 use YorvoID\Core\Operation\Operations;
 use YorvoID\Core\Operation\Operator;
 use YorvoID\Core\Principal\CreatePrincipal;
+use YorvoID\Core\Principal\Event\PrincipalStatusChanging;
 use YorvoID\Core\Principal\PrincipalKind;
 use YorvoID\Core\Principal\Principals;
 use YorvoID\Core\Principal\PrincipalStore;
@@ -36,6 +37,7 @@ use YorvoID\Delegation\DelegationEffects;
 use YorvoID\Delegation\Delegations;
 use YorvoID\Delegation\DelegationStore;
 use YorvoID\Delegation\DelegationsVersion;
+use YorvoID\Delegation\RevokeDelegationsOfDeletedPrincipals;
 use YorvoID\Policy\AbilityActions;
 use YorvoID\Policy\Attribute\AttributeChanges;
 use YorvoID\Policy\Attribute\AttributeResolver;
@@ -88,6 +90,9 @@ final class PolicyWorld
 
     /** Every event its operations dispatched */
     public readonly RecordingDispatcher $events;
+
+    /** What Principals dispatches, e.g. PrincipalStatusChanging: with delegations, a deletion revokes the principal's */
+    public readonly RecordingDispatcher $principalEvents;
 
     public readonly MockClock $clock;
 
@@ -167,7 +172,7 @@ final class PolicyWorld
         $authority = new PrincipalAuthority($principals);
         $evaluator = Evaluator::builtIn($mutants?->authority($authority) ?? $authority, elements: $mutants?->elements($elements) ?? $elements, commandLine: true, clock: $this->clock, versions: [new PolicyVersion($this->policyStore), new RelationsVersion($this->relationStore), ...($delegations ? [new DelegationsVersion($stack->delegations ?? $this->memory->delegations)] : [])], actors: [new TrustedActors()], scope: $scope, macs: $macs, memo: $memo, chains: $delegations ? new ChainValidator($stack->delegations ?? $this->memory->delegations, $principals, fn (): Actions => $this->actions()) : null, selectors: [new AttributeSelectors($this->attributes), new RelationSelectors($this->relations)], stepUp: $stepUp);
         $handlers = [
-            new Principals($principals, $identifiers, $log, $transactions, clock: $this->clock),
+            new Principals($principals, $identifiers, $log, $transactions, clock: $this->clock, events: $this->principalEvents = new RecordingDispatcher()),
             new PolicyChanges($catalogue, $this->policyStore, $principals, $log, $transactions, $this->clock),
             new GroupChanges($catalogue, $this->policyStore, $this->relationStore, $principals, $log, $transactions, $this->clock),
             new RelationChanges($this->relations->schema(), $this->relationStore, $log, $transactions),
@@ -176,6 +181,12 @@ final class PolicyWorld
             ...($delegations ? [new Delegations($this->delegationStore = $stack->delegations ?? $this->memory->delegations, $principals, fn (): Actions => $this->actions(), $log, $transactions, $this->clock, roots: $evaluator)] : []),
         ];
         $this->handlers = $handlers;
+
+        $issuing = end($handlers);
+
+        if ($issuing instanceof Delegations) {
+            $this->principalEvents->listen(PrincipalStatusChanging::class, new RevokeDelegationsOfDeletedPrincipals($issuing)(...));
+        }
         $this->catalogue = OperationCatalogue::of($handlers);
         $this->actionsOf = new Actions($this->catalogue, [new AbilityActions($catalogue)]);
         $this->operations = new Operations($this->catalogue, $evaluator, $log, $handlers, events: $this->events = new RecordingDispatcher());

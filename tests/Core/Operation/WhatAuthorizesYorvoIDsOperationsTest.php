@@ -109,7 +109,7 @@ final class WhatAuthorizesYorvoIDsOperationsTest extends TestCase
         'yorvoid.passkey.sign_in' => ['yorvoid.credential.disable', 'yorvoid.session.start'],
         'yorvoid.passkey.step_up' => ['yorvoid.credential.disable', 'yorvoid.session.step_up'],
         'yorvoid.principal.create' => ['yorvoid.token.issue'],
-        'yorvoid.principal.delete' => ['yorvoid.session.end_all', 'yorvoid.credential.forget_all', 'yorvoid.role.forget_all', 'yorvoid.relation.forget_all', 'yorvoid.attribute.forget_all'],
+        'yorvoid.principal.delete' => ['yorvoid.session.end_all', 'yorvoid.credential.forget_all', 'yorvoid.role.forget_all', 'yorvoid.relation.forget_all', 'yorvoid.attribute.forget_all', 'yorvoid.delegation.revoke_all'],
         'yorvoid.principal.suspend' => ['yorvoid.session.end_all'],
         'yorvoid.recovery_code.recover' => ['yorvoid.session.end_all', 'yorvoid.recovery.cool_down', 'yorvoid.session.start'],
         'yorvoid.recovery_code.redeem' => ['yorvoid.session.end_all', 'yorvoid.recovery.cool_down', 'yorvoid.session.start'],
