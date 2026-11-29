@@ -70,7 +70,7 @@ use YorvoID\Tests\Support\Permits;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * M2-13 fix 5 (H-4): a change to one's own account asks what self-service asks of it, whatever permits
+ * A change to one's own account asks what self-service asks of it, whatever permits
  * it: a principals manager is held as a plain principal is. It checks each own-account
  * operation, as a manager and as a plain principal, inside the recovery hold, with a stale session, and
  * fresh.
@@ -182,7 +182,7 @@ final class OwnAccountTest extends TestCase
     }
 
     /**
-     * H-4, the audit's run: a manager who recovered an account moves its email address.
+     * A manager who recovered an account moves its email address.
      */
     public function testAManagerWhoRecoveredDoesntMoveTheEmail(): void
     {
@@ -233,8 +233,7 @@ final class OwnAccountTest extends TestCase
 
     /**
      * An operation that changes how someone signs in, and isn't in the table, e.g. a future TOTP's: the
-     * strictest proof, waiting out a recovery included, so a missing entry asks too much, never too little
-     * (G-8, R1).
+     * strictest proof, waiting out a recovery included, so a missing entry asks too much, never too little.
      */
     public function testAnUnlistedChangeOfSignInAsksTheStrictestProof(): void
     {

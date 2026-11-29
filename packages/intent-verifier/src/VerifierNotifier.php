@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * Tells the owners what the verifier did (INT-012), through a channel the console doesn't control: e.g.
+ * Tells the owners what the verifier did, through a channel the console doesn't control: e.g.
  * an email the privileged process sends itself. The verifier calls it after each change is saved: an
  * operation verified, a key added, removed or bootstrapped, a bootstrap secret created.
  *

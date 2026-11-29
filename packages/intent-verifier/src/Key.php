@@ -9,7 +9,7 @@ use CBOR\MapObject;
 use CBOR\StringStream;
 
 /**
- * A passkey whose signatures the verifier accepts (INT-004): its public key, kept by the verifier itself.
+ * A passkey whose signatures the verifier accepts: its public key, kept by the verifier itself.
  *
  * @api
  */
@@ -22,7 +22,7 @@ final readonly class Key
      * @param string $credentialId The authenticator's ID for it, raw bytes
      * @param string $publicKey    COSE-encoded, raw bytes
      * @param string $userHandle   The user handle it was registered with, raw bytes
-     * @param int    $algorithm    Its COSE algorithm, from the public key (INT-015)
+     * @param int    $algorithm    Its COSE algorithm, from the public key
      * @param string $label        What people call it, e.g. "Ana's YubiKey"
      * @param int    $signCount    The authenticator's signature counter at its last use here
      */

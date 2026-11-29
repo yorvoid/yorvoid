@@ -17,7 +17,7 @@ use YorvoID\Delegation\Delegation;
 use YorvoID\Delegation\DelegationAbilities;
 
 /**
- * Passes part of the actor's authority on to another principal (06 §5.1): its own, or, naming a parent,
+ * Passes part of the actor's authority on to another principal: its own, or, naming a parent,
  * a delegation it holds, within it on every dimension.
  *
  * @implements ChangesAuthority<Delegation>

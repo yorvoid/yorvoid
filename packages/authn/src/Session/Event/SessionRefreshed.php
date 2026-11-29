@@ -8,7 +8,7 @@ use YorvoID\Authn\Session\Session;
 use YorvoID\Core\Event\Origin;
 
 /**
- * A session got a new token, e.g. when its principal stepped up (SES-002): the old token no longer works.
+ * A session got a new token, e.g. when its principal stepped up: the old token no longer works.
  *
  * @api
  */

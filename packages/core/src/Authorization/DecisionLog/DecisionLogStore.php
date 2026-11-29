@@ -8,7 +8,7 @@ use YorvoID\Core\Realm;
 
 /**
  * Where decisions are recorded: append-only, unchained, and without any lock, so recording never
- * makes a realm's decisions wait for each other or for its security log (ADR-09).
+ * makes a realm's decisions wait for each other or for its security log.
  *
  * @api
  *
@@ -21,7 +21,7 @@ interface DecisionLogStore
      *
      * @param list<DecisionRecord> $records
      * @param bool|null            $apart   Whether they're written apart from any caller's transaction, so a
-     *                                      digest covers them (D-42): true for refusals and attempts, which
+     *                                      digest covers them: true for refusals and attempts, which
      *                                      DecisionLog writes so; null for the store to tell, as for a permit
      */
     public function add(array $records, ?bool $apart = null): void;
@@ -41,7 +41,7 @@ interface DecisionLogStore
 
     /**
      * Now, by the store's own clock, in microseconds since the epoch: what records' write times are
-     * counted by (D-42).
+     * counted by.
      */
     public function now(): int;
 

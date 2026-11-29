@@ -35,7 +35,7 @@ use YorvoID\Tests\Support\TrustedActors;
 
 /**
  * A refusal or a failed attempt changes nothing, so it's no entry of the chain: it's a record of the
- * decision log, written outside the caller's transaction, without the realm's lock (D-42, AR-03).
+ * decision log, written outside the caller's transaction, without the realm's lock.
  */
 final class RefusalsOutsideTheChainTest extends DatabaseTestCase
 {

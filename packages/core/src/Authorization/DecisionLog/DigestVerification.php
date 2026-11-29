@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization\DecisionLog;
 
 /**
- * What verifying a realm's decision digests found (D-42).
+ * What verifying a realm's decision digests found.
  *
  * @api
  */

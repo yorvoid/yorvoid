@@ -20,7 +20,7 @@ use YorvoID\Tests\Support\FreshDatabase;
 
 /**
  * The versions moving to core's table: no realm's version goes back, since a cache keyed on versions
- * would serve what it kept for a version the realm reaches again (D-44).
+ * would serve what it kept for a version the realm reaches again.
  */
 final class VersionsMigrationTest extends DatabaseTestCase
 {

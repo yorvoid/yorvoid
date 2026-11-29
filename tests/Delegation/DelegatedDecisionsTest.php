@@ -35,7 +35,7 @@ use YorvoID\Tests\Support\DatabaseTestCase;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * Decisions by an actor under a delegation (06 §5.3): its chain now, the request within the leaf's
+ * Decisions by an actor under a delegation: its chain now, the request within the leaf's
  * scope, the root permitted the same now, no forbid; never more than the root may, and its own roles
  * don't count.
  */

@@ -26,7 +26,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Notifications\Event\NotMeReported;
 
 /**
- * "This wasn't me" from a security notification (UX-016): the link works once, signs everyone out of
+ * "This wasn't me" from a security notification: the link works once, signs everyone out of
  * the principal's account, and disables the sign-in method the notification was about, if any, so
  * whoever added it can't sign in with it. Then lead the person to recovery: their recovery codes, or a
  * recovery link.

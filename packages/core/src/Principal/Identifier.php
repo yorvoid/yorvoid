@@ -7,7 +7,7 @@ namespace YorvoID\Core\Principal;
 use YorvoID\Core\Realm;
 
 /**
- * An email address or username of a principal (IDN-003), as entered, and whether its owner has shown
+ * An email address or username of a principal, as entered, and whether its owner has shown
  * that it's theirs.
  *
  * @api

@@ -6,7 +6,7 @@ namespace YorvoID\IntentSigning;
 
 /**
  * Where yorvoid/intent-signing's messages are: the "yorvoid" domain, in ICU MessageFormat, in English and
- * German (PLT-050). Give the directory to yorvoid/translation's Translator, or to Symfony's.
+ * German. Give the directory to yorvoid/translation's Translator, or to Symfony's.
  *
  * @api
  */

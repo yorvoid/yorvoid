@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Flows;
 
 /**
- * One step of a flow (PLT-070): what the person sees, and what they send back. Steps keep what they
+ * One step of a flow: what the person sees, and what they send back. Steps keep what they
  * need in the flow's state, never in properties: one instance serves every flow, and a flow may
  * continue in another request, process or server.
  *

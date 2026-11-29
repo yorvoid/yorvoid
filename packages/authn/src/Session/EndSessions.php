@@ -13,8 +13,8 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * Ends all of a principal's sessions, or all but one: "sign out everywhere else" (SES-004), or an
- * administrator ending someone's sessions (SES-013).
+ * Ends all of a principal's sessions, or all but one: "sign out everywhere else", or an
+ * administrator ending someone's sessions.
  *
  * @implements SelfOperation<int>
  *

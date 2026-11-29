@@ -7,7 +7,7 @@ namespace YorvoID\Relations;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Every declared resource type and relation, checked when YorvoID is built (PLT-004): a relation
+ * Every declared resource type and relation, checked when YorvoID is built: a relation
  * implied by, or inherited from, one that isn't declared fails.
  *
  * @api

@@ -36,7 +36,7 @@ use YorvoID\Tests\Support\Permits;
 use YorvoID\Tests\Support\Stack;
 
 /**
- * Step-up and the cool-down after a recovery, on every implementation (ATN-029, ATN-070, ATN-071).
+ * Step-up and the cool-down after a recovery, on every implementation.
  */
 final class StepUpTest extends DatabaseTestCase
 {

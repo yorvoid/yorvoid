@@ -8,7 +8,7 @@ use YorvoID\Core\Exception\IntegratorError;
 
 /**
  * How a session's principal proved who they are: the factors, in the order they were added (signing in,
- * then any step-up). It becomes the identity context of decisions (06 §2).
+ * then any step-up). It becomes the identity context of decisions.
  *
  * @api
  */

@@ -15,7 +15,7 @@ use YorvoID\Core\Storage\Migration\Migration;
 use YorvoID\Core\Storage\Migration\MigrationContext;
 
 /**
- * The locks of D-52, each a write: a row per realm, for a check over the realm as a whole, e.g. that
+ * The locks of the lock order, each a write: a row per realm, for a check over the realm as a whole, e.g. that
  * it keeps an administrator, and a counter on each principal, for changes of one principal.
  *
  * @internal

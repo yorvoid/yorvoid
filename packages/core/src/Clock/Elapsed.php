@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Clock;
 
 /**
- * Elapsed time that can't go backwards (XP-14): what a limit on a duration is measured with, e.g. how
+ * Elapsed time that can't go backwards: what a limit on a duration is measured with, e.g. how
  * long a node may decide offline, so that changing the wall clock can't stretch it. It's not the PSR
  * clock: that gives the moment decisions read, which can be set; this gives only how long since a mark.
  *

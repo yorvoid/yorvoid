@@ -120,7 +120,7 @@ final readonly class DbalPrincipalStore implements PrincipalStore
     {
         $this->inTransaction();
 
-        // A write, not FOR UPDATE: under REPEATABLE READ, whoever waited for it then conflicts (D-52).
+        // A write, not FOR UPDATE: under REPEATABLE READ, whoever waited for it then conflicts.
         $this->database->connection->executeStatement(\sprintf('UPDATE %s SET lock_count = lock_count + 1 WHERE realm = ? AND id = ?', $this->database->table(self::TABLE)), [$realm->name, $id->id->toString()]);
     }
 

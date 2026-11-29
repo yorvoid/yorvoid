@@ -30,7 +30,7 @@ use YorvoID\Relations\Change\AddRelation;
 use YorvoID\Relations\Subject;
 
 /**
- * Runs policy cases (AUZ-043): each on the policy with nothing stored, set up through its operations as
+ * Runs policy cases: each on the policy with nothing stored, set up through its operations as
  * the host's operator, then decided as the application decides.
  *
  * @api

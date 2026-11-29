@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\PolicyTesting\Mutation;
 
 /**
- * One way to break a policy (AUZ-045), after XACMUT's operators: what a mutant changes.
+ * One way to break a policy, after XACMUT's operators: what a mutant changes.
  *
  * @api
  *

@@ -8,7 +8,7 @@ use YorvoID\Core\Exception\IntegratorError;
 
 /**
  * Where YorvoID's tables live in the application's database: an optional PostgreSQL schema and a prefix
- * for table and index names (PLT-022). YorvoID creates and uses only tables of its location, so an
+ * for table and index names. YorvoID creates and uses only tables of its location, so an
  * application can give it a schema of its own, share one with its own tables, or both (Quire: schema
  * "quire", prefix "yorvoid_").
  *
@@ -67,7 +67,7 @@ final readonly class StorageLocation
 
     /**
      * Whether a table or sequence of the database belongs to YorvoID, for the application's schema tools
-     * to leave alone (PLT-023): pass it to Doctrine's schema assets filter. Names may be qualified with
+     * to leave alone: pass it to Doctrine's schema assets filter. Names may be qualified with
      * their schema ("quire.yorvoid_principal").
      *
      * Without a prefix, only a schema of YorvoID's own can tell its tables apart.

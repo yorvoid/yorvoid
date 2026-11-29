@@ -199,7 +199,7 @@ final readonly class Roles
     }
 
     /**
-     * Reads the roles of many requests at once (AUZ-032): each actor's assignments and groups once, and
+     * Reads the roles of many requests at once: each actor's assignments and groups once, and
      * the parents of every resource a level at a time. What can't be read is left for rolesOf() to
      * read, and report, request by request.
      *

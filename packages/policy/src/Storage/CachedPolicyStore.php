@@ -18,9 +18,9 @@ use YorvoID\Policy\PolicyStore;
 use YorvoID\Policy\RoleAssignment;
 
 /**
- * A policy store whose reads are kept against the realm's policy version (AUZ-031): read once for each
+ * A policy store whose reads are kept against the realm's policy version: read once for each
  * version, however many decisions read them, and from a shared pool if the cache has one. The version
- * is read for each decision, never kept for a request or a job (D-44): a decision reads at the version
+ * is read for each decision, never kept for a request or a job: a decision reads at the version
  * it read before judging (DecisionScope), so it decides by one state of the policy, and the next one
  * sees a change. Once the request changes a realm's policy, it reads it from the store until reset.
  *
@@ -135,7 +135,7 @@ final class CachedPolicyStore implements PolicyStore, ForgetsWhatItRead, KeepsVe
         }
 
         // Inside a decision, the version it read before judging; otherwise as it is now, never one kept
-        // for the request, so a revocation stops the next decision (D-44).
+        // for the request, so a revocation stops the next decision.
         return $this->scope?->version($realm, 'policy') ?? $this->store->version($realm);
     }
 

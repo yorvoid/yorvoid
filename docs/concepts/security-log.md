@@ -149,7 +149,7 @@ In Symfony, `yorvoid.decision_log.permits` (`none`, `sampled` or `all`) and `sam
 
 ## When a record can't be written
 
-A record that can't be written, because the database is down, the disk is full or the connection was lost, is an audit failure (AUD-006, NIST AU-5). What happens depends on the log:
+A record that can't be written, because the database is down, the disk is full or the connection was lost, is an audit failure (NIST AU-5). What happens depends on the log:
 
 - **A security-log entry** fails the change it describes, always. The change and its entry are one transaction, so the log never lacks what was committed. This isn't configurable.
 - **An operation's decision** has to be written before the operation runs, in every mode.

@@ -25,7 +25,7 @@ use Webauthn\PublicKeyCredentialRequestOptions;
 use Webauthn\TrustPath\EmptyTrustPath;
 
 /**
- * The checks of what the browser answers (A-7): an intent's nonce taken once, an assertion over its
+ * The checks of what the browser answers: an intent's nonce taken once, an assertion over its
  * challenge by one of the given keys, and a registration's attestation for the signing relying party.
  * What's refused is recorded and thrown.
  *
@@ -53,7 +53,7 @@ final readonly class IntentChecks
      */
     public function take(VerifierState $state, string $nonce, \Closure $expected): PendingIntent
     {
-        // Not one the verifier made: recorded by a short hash, whatever its size or encoding (FUZZ-08).
+        // Not one the verifier made: recorded by a short hash, whatever its size or encoding.
         if (1 !== preg_match(self::NONCE, $nonce)) {
             $this->log->record('refused', ['nonce_hash' => substr(Digest::sha256($nonce), 0, 16), 'reason' => Refusal::UnknownIntent->value], $this->clock->now());
 
@@ -63,7 +63,7 @@ final readonly class IntentChecks
         $pending = $state->pending[$nonce] ?? null;
         unset($state->pending[$nonce]);
 
-        // The log has the nonce used already: the state was restored from an older copy (INTENTS-07).
+        // The log has the nonce used already: the state was restored from an older copy.
         if (null !== $pending && $this->log->usedNonce($nonce, $pending->intent->issuedAt)) {
             $pending = null;
         }
@@ -185,7 +185,7 @@ final readonly class IntentChecks
     }
 
     /**
-     * What the library leaves (INTENTS-08): the answer is for this kind of ceremony, not from a frame,
+     * What the library leaves: the answer is for this kind of ceremony, not from a frame,
      * and from one of the signing origins exactly as configured, byte for byte.
      */
     private function isOwnClientData(CollectedClientData $clientData, string $type): bool

@@ -17,7 +17,7 @@ use YorvoID\Delegation\Change\RevokeDelegation;
 use YorvoID\Delegation\Change\RevokeDelegationsOf;
 
 /**
- * What the delegation commands give and take (D-51). Issuing gives its actions: on each resource it
+ * What the delegation commands give and take. Issuing gives its actions: on each resource it
  * names by ID, or in the whole realm, so no-escalation weighs whether a root delegator holds them there
  * (a delegation passed on is within its parent instead, AttenuatedByParent), and step-up asks a proof
  * for a strict one. Revoking takes what the delegations gave, from their delegates; no-escalation doesn't

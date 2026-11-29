@@ -19,7 +19,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 use YorvoID\Tests\Support\RecordingLogger;
 
 /**
- * Every Transactions implementation keeps the same promises (PLT-025): all or nothing, after-commit
+ * Every Transactions implementation keeps the same promises: all or nothing, after-commit
  * callbacks only after the outermost commit, and a failed nested unit undoing only itself.
  */
 final class TransactionsTest extends DatabaseTestCase
@@ -55,7 +55,7 @@ final class TransactionsTest extends DatabaseTestCase
 
     /**
      * A callback for the end that fails raises the implementation's audit alert, once for each: after the
-     * caller's transaction, and at once outside one (D-42).
+     * caller's transaction, and at once outside one.
      */
     #[DataProvider('implementations')]
     public function testAFailingCallbackForTheEndRaisesTheAuditAlert(string $implementation): void
@@ -148,7 +148,7 @@ final class TransactionsTest extends DatabaseTestCase
 
     /**
      * The application's own transaction, committed or rolled back: what waits for the end runs after it,
-     * on the same connection, and what it writes stays (D-42).
+     * on the same connection, and what it writes stays.
      */
     #[DataProvider('platforms')]
     public function testWhatWaitsForTheEndRunsAfterTheApplicationsOwnTransaction(string $platform): void
@@ -172,7 +172,7 @@ final class TransactionsTest extends DatabaseTestCase
     /**
      * After a commit the application started, DBAL still counts its transaction while the callbacks run:
      * each runs in a transaction of its own, so one that opens a transaction works, and what callbacks
-     * add runs after them (ARC-0059, D-43).
+     * add runs after them.
      *
      * @return iterable<string, array{string, bool}>
      */
@@ -233,8 +233,8 @@ final class TransactionsTest extends DatabaseTestCase
 
     /**
      * A callback that fails after the application's commit: the commit stands and returns, the failed
-     * callback's own writes are undone, the next one runs, and the failure is reported, not thrown
-     * (D-43): logged after a commit, the audit alert for the end.
+     * callback's own writes are undone, the next one runs, and the failure is reported, not thrown:
+     * logged after a commit, the audit alert for the end.
      */
     #[DataProvider('platforms')]
     public function testAFailingCallbackAfterTheApplicationsCommitIsReported(string $platform): void
@@ -285,7 +285,7 @@ final class TransactionsTest extends DatabaseTestCase
     /**
      * A callback that leaves a transaction of DBAL's open after the application's commit: DBAL's
      * savepoints are rolled back first, then the callback's own transaction, and it's reported. The
-     * connection stays usable, as a long-running worker needs it (D-43, Q3).
+     * connection stays usable, as a long-running worker needs it.
      */
     #[DataProvider('platforms')]
     public function testACallbackLeavingATransactionOpenAfterTheApplicationsCommitLeavesTheConnectionUsable(string $platform): void
@@ -324,7 +324,7 @@ final class TransactionsTest extends DatabaseTestCase
     /**
      * A listener ends the transaction it runs in after the application's commit, as DBAL sees it the
      * application's (level 1): a defensive rollBack(), or a commit(). Only its own transaction ends: the
-     * callbacks still waiting run, and it's reported (D-43, B1).
+     * callbacks still waiting run, and it's reported.
      *
      * @return iterable<string, array{string, bool}>
      */
@@ -382,7 +382,7 @@ final class TransactionsTest extends DatabaseTestCase
     /**
      * Rolling back what a failed callback left fails too: its raw ROLLBACK took DBAL's savepoint with it.
      * The connection is closed, so the next unit of work reconnects in a known state, and both failures
-     * are reported (D-43, B2).
+     * are reported.
      */
     #[DataProvider('platforms')]
     public function testACallbackWhoseRollbackFailsLeavesTheConnectionUsable(string $platform): void
@@ -421,7 +421,7 @@ final class TransactionsTest extends DatabaseTestCase
     /**
      * Rolling back DBAL's savepoint fails, since the callback released it, but its own transaction is
      * still open and holds a row lock: it's rolled back anyway, before the next callback, which takes the
-     * same row on the reconnected connection (D-43, B2).
+     * same row on the reconnected connection.
      */
     public function testACallbackWhoseSavepointIsGoneReleasesItsLocksBeforeTheNext(): void
     {
@@ -480,7 +480,7 @@ final class TransactionsTest extends DatabaseTestCase
 
     /**
      * YorvoID's own unit of work: a failing after-commit callback is reported the same way, not thrown
-     * from run(), since the work is committed (D-43, Q2).
+     * from run(), since the work is committed.
      */
     #[DataProvider('implementations')]
     public function testAFailingCallbackAfterYorvoIDsOwnCommitIsReported(string $implementation): void
@@ -509,7 +509,7 @@ final class TransactionsTest extends DatabaseTestCase
 
     /**
      * Without YorvoID's middleware the end can't be seen: it runs at once, inside the transaction, and
-     * the rollback undoes it (documented: ARC-0058 then still applies).
+     * the rollback undoes it (documented: a copied passkey then stays disabled).
      */
     #[DataProvider('platforms')]
     public function testWithoutTheMiddlewareWhatWaitsForTheEndRunsAtOnceAndIsUndone(string $platform): void

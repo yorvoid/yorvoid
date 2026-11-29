@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// yorvoid/flows' messages in German, ICU MessageFormat. Message IDs are stable (PLT-050); change the
+// yorvoid/flows' messages in German, ICU MessageFormat. Message IDs are stable; change the
 // wording through your own translations, never by editing this file.
 
 return [

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Crypto;
 
 /**
- * Which algorithms YorvoID may use (CRY-01).
+ * Which algorithms YorvoID may use.
  *
  * @api
  */

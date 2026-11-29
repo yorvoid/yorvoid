@@ -21,7 +21,7 @@ use YorvoID\Tests\Relations\Fixtures\AcmeRelations;
 use YorvoID\Tests\Relations\Fixtures\CountingRelationStore;
 
 /**
- * Relations (AUZ-011): direct, implied, through subject sets and inherited from parents, a level at a
+ * Relations: direct, implied, through subject sets and inherited from parents, a level at a
  * time and bounded.
  */
 final class RelationsTest extends TestCase

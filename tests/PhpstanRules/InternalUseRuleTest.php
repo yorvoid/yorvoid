@@ -11,7 +11,7 @@ use YorvoID\PhpstanRules\InternalUseRule;
 use YorvoID\PhpstanRules\YorvoIDCode;
 
 /**
- * The rule for an application's code (AR-01): a planted use of what YorvoID marks @internal fails.
+ * The rule for an application's code: a planted use of what YorvoID marks @internal fails.
  *
  * @extends RuleTestCase<InternalUseRule>
  */

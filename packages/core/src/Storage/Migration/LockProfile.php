@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Storage\Migration;
 
 /**
- * What a migration does to tables in use, declared by the migration itself (PLT-028), so upgrades can
+ * What a migration does to tables in use, declared by the migration itself, so upgrades can
  * run while the previous version keeps serving traffic.
  *
  * @api

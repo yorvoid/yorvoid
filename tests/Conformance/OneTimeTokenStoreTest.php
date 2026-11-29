@@ -10,7 +10,7 @@ use YorvoID\Testing\Contract\OneTimeTokenStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every OneTimeTokenStore keeps the same promises (PLT-025).
+ * Every OneTimeTokenStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class OneTimeTokenStoreTest extends DatabaseTestCase

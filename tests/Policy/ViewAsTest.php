@@ -24,7 +24,7 @@ use YorvoID\Tests\Policy\Fixtures\PolicyWorld;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * View-as (AUZ-023, G6): beginning it takes "yorvoid.policy.view_as" and says what's beyond the viewer;
+ * View-as: beginning it takes "yorvoid.policy.view_as" and says what's beyond the viewer;
  * the view never exceeds the viewer, at any decision, and changes nothing.
  */
 final class ViewAsTest extends TestCase

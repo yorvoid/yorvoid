@@ -6,7 +6,7 @@ namespace YorvoID\Tests\Architecture;
 
 /**
  * What each public method without a Permit, of the services the Symfony bundle gives applications,
- * is (WritePathsTest, D-41): a read; a write that logs, or runs operations that do, with the test
+ * is (WritePathsTest): a read; a write that logs, or runs operations that do, with the test
  * that shows it; a listener, of an event only YorvoID makes; or bookkeeping, which changes nothing
  * anyone is authorized for (counters, last-seen times, expiry, ceremony state).
  * A new one is classified here, reviewed like code.
@@ -39,9 +39,9 @@ final class WritesWithoutPermit
         'YorvoID\\Authn\\Session\\Sessions::isKnownDevice' => ['read', 'reads'],
         'YorvoID\\Authn\\Session\\Sessions::purge' => ['bookkeeping', 'removes sessions that ended or expired'],
         'YorvoID\\Authn\\Session\\Sessions::purgeDevices' => ['bookkeeping', 'removes devices not seen for a long time'],
-        'YorvoID\\Authn\\Session\\Sessions::refresh' => ['logs', 'yorvoid.session.refresh; takes the session ID, until G-6 makes ValidSession a proof', 'YorvoID\\Tests\\Authn\\Session\\SessionsTest::testRefreshingReplacesTheToken'],
+        'YorvoID\\Authn\\Session\\Sessions::refresh' => ['logs', 'yorvoid.session.refresh; takes the session ID, until ValidSession is a proof', 'YorvoID\\Tests\\Authn\\Session\\SessionsTest::testRefreshingReplacesTheToken'],
         'YorvoID\\Authn\\Session\\Sessions::validate' => ['read', 'reads'],
-        'YorvoID\\Authn\\Session\\StoredSessions::prove' => ['read', 'reads the session an actor claims, for a decision (D-45)'],
+        'YorvoID\\Authn\\Session\\StoredSessions::prove' => ['read', 'reads the session an actor claims, for a decision'],
         'YorvoID\\Authn\\Session\\StoredSessions::proves' => ['read', 'reads nothing: whether it proves this kind of actor'],
         'YorvoID\\Authn\\Setup\\SetupCodes::isClaimed' => ['read', 'reads'],
         'YorvoID\\Authn\\StepUp\\SessionStepUpCheck::check' => ['read', 'reads'],
@@ -57,7 +57,7 @@ final class WritesWithoutPermit
         'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionConfirmations::confirm' => ['logs', 'yorvoid.decision.confirm; an administrator\'s reconstruction, which changes nothing but the log', 'YorvoID\\Tests\\Core\\Authorization\\DecisionLog\\DecisionConfirmationsTest::testEachConfirmationIsLoggedWithoutTheValue'],
         'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionDigests::take' => ['logs', 'appends the realm\'s digest of its decision records to the chain', 'YorvoID\\Tests\\Conformance\\DecisionDigestsTest::testDigestsCoverWhatWasWrittenAndFindWhatChanged'],
         'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionDigests::verify' => ['read', 'recomputes the digests from the records'],
-        'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionLog::attempt' => ['logs', 'a failed attempt or a refusal, kept in the decision log outside the chain (D-42)', 'YorvoID\\Tests\\Conformance\\RefusalsOutsideTheChainTest::testAFailedAttemptIsARecordNotAnEntry'],
+        'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionLog::attempt' => ['logs', 'a failed attempt or a refusal, kept in the decision log outside the chain', 'YorvoID\\Tests\\Conformance\\RefusalsOutsideTheChainTest::testAFailedAttemptIsARecordNotAnEntry'],
         'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionLog::flush' => ['logs', 'writes the decision records it holds: the decision log', 'YorvoID\\Tests\\Core\\Authorization\\DecisionLog\\DecisionLogTest::testAnAbilitysRefusalWaitsForTheEndOfTheRequest'],
         'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionLog::onFailure' => ['read', 'what happens when the decision log can\'t be written'],
         'YorvoID\\Core\\Authorization\\DecisionLog\\DecisionLog::purge' => ['bookkeeping', 'prunes decision records past their retention'],
@@ -96,9 +96,9 @@ final class WritesWithoutPermit
         'YorvoID\\Core\\Crypto\\CryptoPolicy::standard' => ['read', 'reads'],
         'YorvoID\\Core\\Id\\IdGenerator::next' => ['read', 'draws an ID'],
         'YorvoID\\Core\\Id\\UuidV7Generator::next' => ['read', 'draws an ID'],
-        'YorvoID\\Core\\Log\\SecurityLog::attempt' => ['logs', 'a failed attempt or a refusal, kept in the decision log outside the chain (D-42)', 'YorvoID\\Tests\\Conformance\\RefusalsOutsideTheChainTest::testAFailedAttemptIsARecordNotAnEntry'],
+        'YorvoID\\Core\\Log\\SecurityLog::attempt' => ['logs', 'a failed attempt or a refusal, kept in the decision log outside the chain', 'YorvoID\\Tests\\Conformance\\RefusalsOutsideTheChainTest::testAFailedAttemptIsARecordNotAnEntry'],
         'YorvoID\\Core\\Log\\SecurityLog::genesis' => ['read', 'reads'],
-        'YorvoID\\Core\\Log\\SecurityLog::record' => ['logs', 'the security log itself; the entry says who asked (AR-05 / G-6)', 'YorvoID\\Tests\\Core\\Log\\SecurityLogTest::testRecordsAnIntactChain'],
+        'YorvoID\\Core\\Log\\SecurityLog::record' => ['logs', 'the security log itself; the entry says who asked', 'YorvoID\\Tests\\Core\\Log\\SecurityLogTest::testRecordsAnIntactChain'],
         'YorvoID\\Core\\Log\\SecurityLog::reset' => ['bookkeeping', 'drops what the request kept (kernel.reset)'],
         'YorvoID\\Core\\Log\\SecurityLog::verify' => ['read', 'reads'],
         'YorvoID\\Core\\Operation\\Authorization::checkCatalogue' => ['read', 'reads'],

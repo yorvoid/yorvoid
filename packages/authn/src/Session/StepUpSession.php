@@ -13,8 +13,8 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Secret;
 
 /**
- * Adds a proof to a current session, after its principal proved who they are again (ATN-070), and
- * gives it a new token (SES-002). Run by the operation that checked the proof, e.g. StepUpWithPasskey,
+ * Adds a proof to a current session, after its principal proved who they are again, and
+ * gives it a new token. Run by the operation that checked the proof, e.g. StepUpWithPasskey,
  * never on a request's say-so: a way of stepping up of your own is an operation that causes it.
  *
  * @implements Command<Secret|null>

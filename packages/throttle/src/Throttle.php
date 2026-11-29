@@ -9,7 +9,7 @@ use Symfony\Component\Clock\NativeClock;
 use YorvoID\Core\Crypto\Digest;
 
 /**
- * Throttling (ATN-040, ATN-041): at most so many attempts per period, per key, e.g. per account and
+ * Throttling: at most so many attempts per period, per key, e.g. per account and
  * address. Every server shares the counts through the store, and each attempt is counted in one atomic
  * step, so concurrent requests can't slip past the limit.
  *
@@ -47,7 +47,7 @@ final readonly class Throttle
         for ($i = 0; $i < self::RETRIES; ++$i) {
             $now = $this->now();
 
-            // Counted, or refused, in one step: concurrent attempts can't refuse each other (PERF-05).
+            // Counted, or refused, in one step: concurrent attempts can't refuse each other.
             if (null !== $this->store->advance($hash, $now, $limit->interval(), $now + $limit->per->seconds * 1000 - $limit->interval())) {
                 return;
             }

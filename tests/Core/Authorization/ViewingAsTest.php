@@ -39,7 +39,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * View-as (AUZ-023): every decision made for the viewer and the target and intersected, so it never
+ * View-as: every decision made for the viewer and the target and intersected, so it never
  * exceeds the viewer; and no operation at all.
  */
 final class ViewingAsTest extends TestCase

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Authenticator, claim, expectAccessible, reset, signOut, withoutAutofill } from './support.ts';
 
-// Acme Team, as the usability test's participants use it (M2-10): a refusal says what would satisfy
+// Acme Team, as the usability test's participants use it: a refusal says what would satisfy
 // it, and the person does it, comes back, and tries again.
 
 test.beforeEach(async ({ request }) => {

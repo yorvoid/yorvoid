@@ -1,5 +1,5 @@
 #!/bin/sh
-# The benchmarks in CI (M2-8), in the php container:
+# The benchmarks in CI, in the php container:
 #
 #   sh tools/bench/ci.sh pr <base>   a pull request: the base and the head on this runner, subject by
 #                                    subject in sixteen turns (ABBABAAB BAABABBA, C2), so that the

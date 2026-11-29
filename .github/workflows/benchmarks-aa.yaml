@@ -1,7 +1,7 @@
 ---
 name: Benchmarks A/A
 
-# How often the benchmarks' gate fails when nothing changed (M2-8, C1): the head against itself,
+# How often the benchmarks' gate fails when nothing changed: the head against itself,
 # twenty times on twenty runners, as a pull request is compared. The gate is trusted only while none
 # fails. It runs by hand, and on a pull request that changes how the benchmarks measure.
 on:
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # As the pull request's gate measures: PostgreSQL without durability (M2-8, step 2).
+      # As the pull request's gate measures: PostgreSQL without durability (step 2).
       COMPOSE_FILE: compose.yaml:compose.bench-gate.yaml
     strategy:
       fail-fast: false

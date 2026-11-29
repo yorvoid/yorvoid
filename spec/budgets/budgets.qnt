@@ -1,4 +1,4 @@
-// Budgets along a delegation chain (06 §5, P5; M3-1's §2.3 as amended by M1): a delegation has a limit,
+// Budgets along a delegation chain (P5): a delegation has a limit,
 // reserved from its delegator's remaining budget when it's issued. A delegation's spend is what it
 // reserved for the delegations issued under it plus its own uses; a use draws down only the leaf's
 // budget, as one compare-and-swap with its effect (an UPDATE ... WHERE spend < limit, its row count
@@ -6,7 +6,7 @@
 // its parent's reservation for the leaf. A delegation that's revoked or expires stops every delegation
 // under it, and gives back to its delegator what it didn't consume.
 //
-// What the model's atomic steps require of the implementation (M3-3): each delegation's row holds its
+// What the model's atomic steps require of the implementation: each delegation's row holds its
 // spend as one counter, what it reserved for the delegations issued under it plus its own uses. Issuing
 // is one conditional UPDATE of the delegator's row (spend + limit <= its limit), a use one of the leaf's
 // row (spend < limit), and the return at the end one of the delegator's row (spend - unconsumed), each

@@ -9,7 +9,7 @@ use YorvoID\Core\Authorization\DecisionLog\DecisionLogStore;
 use YorvoID\Core\Authorization\DecisionLog\Storage\DbalDecisionLogStore;
 
 /**
- * What a decision whose record can't be written does (AUD-006), and whether the configuration keeps
+ * What a decision whose record can't be written does, and whether the configuration keeps
  * that promise: refusing needs records that a rollback of the application's can't take back, and on
  * record only what the decision log records.
  *

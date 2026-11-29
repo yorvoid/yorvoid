@@ -40,7 +40,7 @@ use YorvoID\Mail\Email;
 use YorvoID\Mail\Mailer;
 
 /**
- * Security notifications people can act on (UX-016, ATN-025, ATN-027, ATN-080): an email for every
+ * Security notifications people can act on: an email for every
  * change to how someone signs in, and for every sign-in from a new device, and to the
  * old address when the email address changes or goes. Each says what happened, when
  * and from where, and offers "this wasn't me", a single-use link that signs everyone out and leads to
@@ -49,7 +49,7 @@ use YorvoID\Mail\Mailer;
  * They go to the principal's email address if it's verified, in the principal's language. Register the
  * listeners for the events in events(), which come after the commit. A notice that can't be sent
  * doesn't fail what it's about: it raises the audit alert (AuditFailed, security_notice), since a
- * missed security notice is an audit fact (D-43).
+ * missed security notice is an audit fact.
  *
  * @api
  */
@@ -165,7 +165,7 @@ final readonly class SecurityNotifications
     }
 
     /**
-     * A signed operation ran (INT-012): for the package that knows the operation, e.g. a listener of
+     * A signed operation ran: for the package that knows the operation, e.g. a listener of
      * yorvoid/passkeys' SignedOperationRan.
      *
      * @param \Closure(string): string $summary The operation as people read it, in the locale given

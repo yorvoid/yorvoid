@@ -29,10 +29,10 @@ use YorvoID\Tests\Policy\Fixtures\OrderedRule;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Rules on an ordered fact (XP-15) decide as the precedence model's ordered conditions
+ * Rules on an ordered fact decide as the precedence model's ordered conditions
  * (spec/decisions/precedence.als; check.sh keeps the file the model's): every request of up to 2
  * matching elements, plain or rules on a readiness level from 0 to 3, with each authority and each state
- * of the level, in both configurations: by default an unknown level is missing data (MP-1); in the
+ * of the level, in both configurations: by default an unknown level is missing data; in the
  * extended one, PessimisticOrdering engaged, it's decided at its worst (R2). Beside them, a seeded
  * sample of 10000 requests of 3 and 4 elements, which the model decides one by one
  * (decisions/ordered-sample.mjs): at 4 elements every request would be about 1.4M.
@@ -78,7 +78,7 @@ final class OrderedFixturesTest extends TestCase
      *
      * @param list<mixed> $fixtures
      *
-     * @return int How many default decisions were Indeterminate for want of the fact (MP-1)
+     * @return int How many default decisions were Indeterminate for want of the fact
      */
     private static function decide(array $fixtures): int
     {
@@ -115,7 +115,7 @@ final class OrderedFixturesTest extends TestCase
                 $decision = new Evaluator($elements, new StubAuthority(self::truth(['holds' => '+', 'fails' => '-', 'unknown' => '?'][$authority])), actors: [new TrustedActors()])->decide($operation, $command, $actor, new Origin(OriginKind::Web));
                 self::assertSame(Verdict::from($outcome), $decision->verdict, \sprintf('%s: elements "%s", authority %s, readiness %s', $configuration, $codes, $authority, $state));
 
-                // MP-1: by default, a rule on the unknown fact is missing data.
+                // By default, a rule on the unknown fact is missing data.
                 if ('default' === $configuration && '?' === $state[0] && str_contains($codes, '=') && Verdict::Indeterminate === $decision->verdict) {
                     self::assertContains(IndeterminateReason::MissingData, $decision->indeterminate, $codes);
                     ++$missing;

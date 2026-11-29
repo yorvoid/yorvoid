@@ -18,7 +18,7 @@ use YorvoID\Core\Crypto\CryptoPolicy;
 
 /**
  * Whether a passkey's public key, as registration gives it (a COSE key), is one that can verify, and
- * strong enough: the library checks only the algorithm it declares (PK-09).
+ * strong enough: the library checks only the algorithm it declares.
  *
  * - ES256: an EC2 key on P-256, a point on the curve.
  * - Ed25519: an OKP key on Ed25519, 32 bytes.

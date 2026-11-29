@@ -18,7 +18,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\Ids;
 
 /**
- * What every PrincipalStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must too.
+ * What every PrincipalStore keeps: YorvoID's own pass these tests, and a store of your own must too.
  * Use it in a test case of yours, with the stores to check:
  *
  * ```php
@@ -188,7 +188,7 @@ trait PrincipalStoreContract
 
     /**
      * Locking changes nothing a read sees, also when taken twice, and the status still changes from the
-     * version it was read at: the lock's write is its own (D-52).
+     * version it was read at: the lock's write is its own.
      */
     #[DataProvider('implementations')]
     public function testLockingAPrincipalChangesNothingItHolds(string $implementation): void

@@ -6,7 +6,7 @@ declare(strict_types=1);
  * The version main is heading for, in every place that names it: each package's branch alias
  * (0.4.x-dev), what the packages require of each other (^0.4; ~1.2.0 after 1.0), the monorepo's own composer.json, the
  * store kit's project and the snippets in the docs. All packages are released together, so a set
- * installs only when they require each other at the version they're released with (ADR-0005).
+ * installs only when they require each other at the version they're released with.
  *
  *   php tools/release/version.php check          every place agrees with packages/core's branch alias
  *   php tools/release/version.php check v0.4.0   …and the tag is of that minor, and Packagist has every
@@ -54,7 +54,7 @@ $minor = 'set' === $action ? $argument : $match[1];
 $constraint = '^'.$minor;
 // What the packages require of each other: the same minor, also after 1.0 (~1.2.0, not ^1.2). A
 // package may use a sibling's @internal members, which are added, changed or removed only in a minor
-// release (D-41), so a set mixes patch releases of one minor, never two minors.
+// release, so a set mixes patch releases of one minor, never two minors.
 $sibling = str_starts_with($minor, '0.') ? $constraint : '~'.$minor.'.0';
 $dev = $minor.'.x-dev';
 $problems = [];

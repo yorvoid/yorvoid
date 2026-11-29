@@ -24,7 +24,7 @@ use YorvoID\Testing\Ids;
 use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 
 /**
- * Who may run each of YorvoID's operations (D-38), as a reviewed list: a change to it shows in review.
+ * Who may run each of YorvoID's operations, as a reviewed list: a change to it shows in review.
  */
 final class WhatAuthorizesYorvoIDsOperationsTest extends TestCase
 {

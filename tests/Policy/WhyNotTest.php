@@ -40,7 +40,7 @@ use YorvoID\Tests\Support\TestPrincipal;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Why-not (AUZ-021): the decision, its explanation and what would permit it, answered from the policy;
+ * Why-not: the decision, its explanation and what would permit it, answered from the policy;
  * about oneself, or about someone else with "yorvoid.policy.explain".
  */
 final class WhyNotTest extends TestCase

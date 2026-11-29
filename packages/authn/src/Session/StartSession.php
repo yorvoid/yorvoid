@@ -26,7 +26,7 @@ final readonly class StartSession implements Command, ConcernsPrincipal
     /**
      * @param string|null $device       What the person would recognise, e.g. "Firefox on Linux"; at most 255 characters are kept
      * @param string|null $address      The IP address of the request
-     * @param Secret|null $deviceCookie The device cookie the browser sent, if any (SES-012)
+     * @param Secret|null $deviceCookie The device cookie the browser sent, if any
      */
     public function __construct(
         public Realm $realm,

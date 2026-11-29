@@ -1,6 +1,6 @@
 # Testing
 
-Two packages help you test an application that uses YorvoID (PLT-084). Install them for development only:
+Two packages help you test an application that uses YorvoID. Install them for development only:
 
 ```bash
 composer require --dev yorvoid/testing

@@ -55,7 +55,7 @@ final readonly class DbalDecisionLogStore implements DecisionLogStore, WritesApa
     {
         $connection = $this->writes ?? $this->database->connection;
         // Written apart from any caller's transaction: by the database's clock at the statement, for a
-        // digest to count it. Inside one, nothing: its citation covers it (I2 of D-42). DecisionLog says so
+        // digest to count it. Inside one, nothing: its citation covers it. DecisionLog says so
         // for what it writes apart: in a hook after the application's commit, DBAL still counts the
         // transaction open, so it can't be told from here (C1).
         $apart ??= null !== $this->writes || !$this->database->connection->isTransactionActive();
@@ -154,7 +154,7 @@ final readonly class DbalDecisionLogStore implements DecisionLogStore, WritesApa
 
     /**
      * The database's clock, in microseconds since the epoch, at the statement: not the transaction's
-     * start, which on PostgreSQL is what now() gives (I2 of D-42).
+     * start, which on PostgreSQL is what now() gives.
      */
     private function clock(): string
     {

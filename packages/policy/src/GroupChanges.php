@@ -29,7 +29,7 @@ use YorvoID\Relations\RelationStore;
 use YorvoID\Relations\RelationTuple;
 
 /**
- * Changes a realm's groups (IDN-056): their members, principals or other groups, and the roles given to
+ * Changes a realm's groups: their members, principals or other groups, and the roles given to
  * them. Each change increments the policy version, in one transaction with its security log entry.
  *
  * @api
@@ -71,7 +71,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
         $group = new Role($command->name, $command->label);
 
         $this->transactions->run(function () use ($command, $group, $permit, $origin): void {
-            // The realm first: a guard rule that reads roles waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads roles waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
             $this->store->bump($command->realm);
             $this->store->saveGroup($command->realm, $group->name, $group->label);
@@ -89,7 +89,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
         $this->known($command->realm, $command->name);
 
         $this->transactions->run(function () use ($command, $permit, $origin): void {
-            // The realm first: a guard rule that reads roles waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads roles waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
             $this->store->bump($command->realm);
             $this->relations->forget($command->realm, GroupRelations::group($command->name));
@@ -125,7 +125,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
         }
 
         $this->transactions->run(function () use ($command, $permit, $origin): void {
-            // The realm first: a guard rule that reads roles waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads roles waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
             $this->store->bump($command->realm);
             $this->relations->add(new RelationTuple($command->realm, GroupRelations::group($command->group), GroupRelations::MEMBER, $command->member));
@@ -141,7 +141,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
         $permit->use($command);
 
         return $this->transactions->run(function () use ($command, $permit, $origin): bool {
-            // The realm first: a guard rule that reads roles waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads roles waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
             $this->store->bump($command->realm);
             $was = $this->relations->remove(new RelationTuple($command->realm, GroupRelations::group($command->group), GroupRelations::MEMBER, $command->member));
@@ -172,7 +172,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
         }
 
         return $this->transactions->run(function () use ($command, $permit, $origin): GroupRoleAssignment {
-            // The realm first: a guard rule that reads roles waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads roles waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
             $this->store->bump($command->realm);
             $assignment = new GroupRoleAssignment($command->realm, $command->group, $command->role, Time::stored($this->clock->now()), $command->scope, null === $command->expiresAt ? null : Time::stored($command->expiresAt));
@@ -195,7 +195,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
         $permit->use($command);
 
         return $this->transactions->run(function () use ($command, $permit, $origin): bool {
-            // The realm first: a guard rule that reads roles waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads roles waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
             $this->store->bump($command->realm);
             $had = $this->store->unassignGroup($command->realm, $command->group, $command->role, $command->scope);
@@ -230,7 +230,7 @@ final readonly class GroupChanges implements OperationHandler, RequiresForbids
     }
 
     /**
-     * What it changes is safe only weighed by no-escalation and the step-up, whatever permits it (M2-13).
+     * What it changes is safe only weighed by no-escalation and the step-up, whatever permits it.
      */
     public function requiredForbids(): array
     {

@@ -18,7 +18,7 @@ use YorvoID\Core\Storage\RetryableConflict;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * The way into every operation (D-38): it asks the {@see Authorization} whether the actor may run it,
+ * The way into every operation: it asks the {@see Authorization} whether the actor may run it,
  * records a refusal in the security log, and on Permit calls the operation's handler with a
  * {@see Permit}. Handlers take nothing else as their authority, so nothing reaches them around it.
  * Each operation that ran, and each of its consequences, dispatches {@see OperationRan} once the
@@ -62,7 +62,7 @@ final readonly class Operations
 
         foreach ($handlers as $handler) {
             // The changes that only the policy's forbids keep safe, e.g. giving roles, need them whatever permits
-            // them (M2-13).
+            // them.
             if ($handler instanceof RequiresForbids) {
                 $authorization->requireForbids(\sprintf('The handler %s', $handler::class), $handler);
             }
@@ -84,7 +84,7 @@ final readonly class Operations
         $accepting = array_keys(array_filter($catalogue->all(), static fn (OperationDescription $operation): bool => $operation->acceptsOffline));
         $decidesOffline = $authorization->decidesOffline();
 
-        // Offline is decided when YorvoID is built, never switched on by accident (PLT-004).
+        // Offline is decided when YorvoID is built, never switched on by accident.
         if ($decidesOffline && [] === $accepting) {
             throw new IntegratorError('An OfflineDecider is registered, but no operation accepts Permit-offline.', 'Declare #[Operation(acceptsOffline: true)] on the operations that may run while a store is unreachable, or don\'t register the decider.', 'concepts/authorization.md#offline');
         }
@@ -108,7 +108,7 @@ final readonly class Operations
     public function run(Command $command, Actor $actor, Origin $origin): mixed
     {
         // One unit of work, the decision with what it permits: one that conflicts with another transaction
-        // is decided again, on what's committed then, never just run again on its first decision (D-52).
+        // is decided again, on what's committed then, never just run again on its first decision.
         return null === $this->transactions
             ? $this->decideAndRun($command, $actor, $origin)
             : $this->transactions->retrying(fn (): mixed => $this->decideAndRun($command, $actor, $origin));
@@ -123,7 +123,7 @@ final readonly class Operations
      */
     private function decideAndRun(Command $command, Actor $actor, Origin $origin): mixed
     {
-        // A principal YorvoID verified acts only in the consequences of what verified it (D-45, L-4).
+        // A principal YorvoID verified acts only in the consequences of what verified it.
         if ($actor instanceof ActingPrincipal) {
             throw new IntegratorError(\sprintf('"%s" was run as an ActingPrincipal.', $command::class), 'An ActingPrincipal acts only in a permit\'s consequences: run the operation with the signed-in Session, or as the Operator.', 'concepts/operations-and-events.md#actors');
         }
@@ -140,7 +140,7 @@ final readonly class Operations
 
         if (null === $offline || null === $decision->basis) {
             // A refusal changes nothing: its decision record is its trace, written outside the caller's
-            // transaction and without the realm's lock (D-42). Viewing as someone else, it names the viewer.
+            // transaction and without the realm's lock. Viewing as someone else, it names the viewer.
             throw new NotPermitted($operation->name, $decision);
         }
 
@@ -152,7 +152,7 @@ final readonly class Operations
         $basis = $decision->basis;
         // Only here: Permit's constructor is private to everything else.
         $issue = \Closure::bind(static fn (string $name, Actor $actor, AuthorizedBy $basis, Decision $decision, string $id, Command $command, bool $offline, \Closure $consequences, \Closure $ran): Permit => new Permit($name, $actor, $basis, $id, $command, offline: $offline, decision: $decision, consequences: $consequences, ran: $ran), null, Permit::class);
-        // After the commit: an operation that rolled back, or conflicted and ran again, never ran (D-43).
+        // After the commit: an operation that rolled back, or conflicted and ran again, never ran.
         // Without Transactions, once this one's handler returned: a consequence whose operation then
         // failed never ran either.
         $held = new class {
@@ -176,7 +176,7 @@ final readonly class Operations
                 $this->events->dispatch($event);
             });
         };
-        // Its consequences are decided by the same path, from the same origin (D-50).
+        // Its consequences are decided by the same path, from the same origin.
         $consequences = function (Decision $parent, Command $caused, Actor $by) use ($origin): Decision {
             $operation = $this->describe($caused);
             $decision = $this->authorization->decideConsequence($parent, $operation, $caused, $by, $origin);
@@ -218,7 +218,7 @@ final readonly class Operations
 
     /**
      * A decision that permits is issued on once, and only for the command and the actor it was made
-     * for (D-50): an Authorization that gives back a permit it was given for another request, e.g. one
+     * for: an Authorization that gives back a permit it was given for another request, e.g. one
      * that caches decisions, would run one actor's operation on another's permit.
      *
      * @param Command<mixed> $command

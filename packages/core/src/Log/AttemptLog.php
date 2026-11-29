@@ -10,7 +10,7 @@ use YorvoID\Core\Realm;
 
 /**
  * Where failed attempts and refusals are kept, apart from the chained security log: they change
- * nothing, so they're written outside the caller's transaction and take no realm lock (D-42). The
+ * nothing, so they're written outside the caller's transaction and take no realm lock. The
  * decision log is one.
  *
  * @api

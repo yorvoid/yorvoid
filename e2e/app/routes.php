@@ -8,7 +8,7 @@ use YorvoID\E2e\AppController;
 
 return static function (RoutingConfigurator $routes): void {
     $routes->import(dirname(__DIR__, 2).'/packages/symfony/config/routes.php')->prefix('/yorvoid');
-    // Acme Team, the application the usability test's participants use (M2-10).
+    // Acme Team, the application the usability test's participants use.
     $routes->add('home', '/')->controller([AcmeController::class, 'home'])->methods(['GET']);
     $routes->add('projects', '/projects')->controller([AcmeController::class, 'projects'])->methods(['GET']);
     $routes->add('project_remove', '/projects/{project}/remove')->controller([AcmeController::class, 'remove'])->methods(['POST'])->requirements(['project' => '[a-z0-9-]+']);

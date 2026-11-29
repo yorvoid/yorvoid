@@ -9,13 +9,13 @@ use YorvoID\Core\Authorization\OrderedFact;
 use YorvoID\Policy\Rule\RuleAnswer;
 
 /**
- * What a rule answers on an ordered fact (XP-15): a forbid, or a permit's requirement, on a condition
+ * What a rule answers on an ordered fact: a forbid, or a permit's requirement, on a condition
  * such as "level ≥ 2". A known fact is the condition at its value. An unknown one is missing data: the
  * decision is Indeterminate, as for any unknown.
  *
- * Pessimistic, the extension point (off by default, MP-1), an unknown fact is decided at every value it
+ * Pessimistic, the extension point (off by default), an unknown fact is decided at every value it
  * may have, from the last known one to the scale's highest (higher being worse): a forbid applies if it
- * applies at any of them. A requirement counts as unmet (RDY-04) unless it's met at every value of the
+ * applies at any of them. A requirement counts as unmet unless it's met at every value of the
  * scale, e.g. "≤ its highest": assuming the worst of the fact is no reason to meet a requirement, even
  * one that a worse value would meet. With no last known value, every value is possible, so a forbid on
  * any of them gives a Deny, not Indeterminate, which is what the mode is for.
@@ -32,7 +32,7 @@ use YorvoID\Policy\Rule\RuleAnswer;
 final readonly class OrderedConditions
 {
     /**
-     * @param bool $pessimistic Whether an unknown fact is decided at its worst values (XP-15's extension point)
+     * @param bool $pessimistic Whether an unknown fact is decided at its worst values (the extension point)
      */
     public function __construct(
         public bool $pessimistic = false,

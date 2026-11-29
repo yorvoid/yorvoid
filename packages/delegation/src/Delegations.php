@@ -30,7 +30,7 @@ use YorvoID\Delegation\Change\RevokeDelegationsOf;
 
 /**
  * Issues and revokes delegations, each through Operations::run(), in a transaction under the realm's
- * lock with its security log entry (D-52). Issuing checks what the decision can't: the actions exist
+ * lock with its security log entry. Issuing checks what the decision can't: the actions exist
  * and may be delegated to the delegate, the limits, and for a delegation passed on, its parent's chain
  * now and the new link within it on every dimension. Revoking writes the delegation alone: what was
  * passed on from it stops at its next use, when its chain is checked.
@@ -78,7 +78,7 @@ final readonly class Delegations implements OperationHandler
 
         return $this->transactions->run(function () use ($command, $permit, $origin, $delegatorId): Delegation {
             // The realm first, as every change of authority: a revocation of the parent waits for this,
-            // or this for it, and each reads what the other committed (D-52).
+            // or this for it, and each reads what the other committed.
             $this->transactions->lockRealm($command->realm);
             $now = Time::stored($this->clock->now());
             $delegator = $this->active($command->realm, $delegatorId, 'delegator');
@@ -224,8 +224,8 @@ final readonly class Delegations implements OperationHandler
     }
 
     /**
-     * The root holds every action it passes on now, on each resource it names by ID, or in the whole realm
-     * (06 §5.3): a delegation passed on from a root that lost the authority is refused when it's issued,
+     * The root holds every action it passes on now, on each resource it names by ID, or in the whole realm:
+     * a delegation passed on from a root that lost the authority is refused when it's issued,
      * as its every use would be.
      */
     private function rootHoldsNow(Delegation $delegation, Origin $origin): void
@@ -275,7 +275,7 @@ final readonly class Delegations implements OperationHandler
 
     /**
      * The actions named, each pattern expanded against the catalogue: every one must exist, and may be
-     * delegated to the delegate (06 §5.4). Never dropped quietly: the delegator narrows what they ask.
+     * delegated to the delegate. Never dropped quietly: the delegator narrows what they ask.
      *
      * @param list<string> $named
      *

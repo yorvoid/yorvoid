@@ -23,7 +23,7 @@ use YorvoID\Passkeys\Flow\View\SetupCodeView;
 use YorvoID\Passkeys\Flow\View\StepUpView;
 
 /**
- * Every flow page YorvoID has a template for, in every state, with made-up data (UX-006).
+ * Every flow page YorvoID has a template for, in every state, with made-up data.
  *
  * @api
  */

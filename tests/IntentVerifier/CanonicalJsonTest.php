@@ -11,7 +11,7 @@ use YorvoID\IntentVerifier\ConfigurationError;
 use YorvoID\IntentVerifier\Intent;
 
 /**
- * RFC 8785 for the values intents hold (INT-001, T-INT-5).
+ * RFC 8785 for the values intents hold.
  */
 final class CanonicalJsonTest extends TestCase
 {

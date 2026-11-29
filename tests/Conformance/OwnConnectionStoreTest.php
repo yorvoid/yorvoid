@@ -12,7 +12,7 @@ use YorvoID\Testing\Contract\PolicyStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * The kit catches a store that doesn't take part in the transactions it's given (AR-09, G-10's exit): a
+ * The kit catches a store that doesn't take part in the transactions it's given: a
  * DbalPolicyStore on a connection of its own passes every other test of the contract, and kept a
  * rolled-back role assignment before the contract ran stores inside a transaction.
  */

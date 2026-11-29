@@ -9,7 +9,7 @@ use YorvoID\Core\Storage\InMemory\InMemoryStore;
 use YorvoID\Testing\InMemoryStorage;
 
 /**
- * Every in-memory store, registered: a failed unit of work undoes what it did in each (BND-06).
+ * Every in-memory store, registered: a failed unit of work undoes what it did in each.
  */
 final class InMemoryStorageTest extends TestCase
 {

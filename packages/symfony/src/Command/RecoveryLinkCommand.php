@@ -23,7 +23,7 @@ use YorvoID\Core\Principal\Principals;
 use YorvoID\Core\Realm;
 
 /**
- * Prints a recovery link for someone who lost access (ATN-033, PLT-043): for whoever has the server's
+ * Prints a recovery link for someone who lost access: for whoever has the server's
  * shell, e.g. Quire Server's "owner:recover".
  *
  * @internal

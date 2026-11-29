@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Principal;
 
 /**
- * A principal's status, and the changes it allows (IDN-004):
+ * A principal's status, and the changes it allows:
  *
  *     invited ──→ active ⇄ suspended
  *        │          │          │

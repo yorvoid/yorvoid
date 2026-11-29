@@ -9,8 +9,8 @@ use YorvoID\Core\Exception\IntegratorError;
 
 /**
  * Marks a command class as an operation: something that changes YorvoID's state, with a stable name, a
- * description, what authorizes it (D-38), the ability it needs, and the operation that undoes it, if any
- * (PLT-041). Applications list operations from the {@see OperationCatalogue} to build their own action
+ * description, what authorizes it, the ability it needs, and the operation that undoes it, if any.
+ * Applications list operations from the {@see OperationCatalogue} to build their own action
  * catalogues, admin pages and console commands, as Quire does with its actions; {@see Operations::run()}
  * runs them.
  *
@@ -40,7 +40,7 @@ final readonly class Operation
      *                                                        a permit gives a consequence for these only, each once; name one
      *                                                        twice to run it twice
      * @param bool                            $acceptsOffline Whether it runs on Permit-offline, which an OfflineDecider may give
-     *                                                        while a store is unreachable (XP-03, P1′); no operation does by default
+     *                                                        while a store is unreachable (P1′); no operation does by default
      * @param Delegable|null                  $delegable      To whom it may be delegated; as its ability if not given, and
      *                                                        not to agents without one (experimental)
      */

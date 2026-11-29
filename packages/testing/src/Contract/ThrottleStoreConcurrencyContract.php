@@ -9,7 +9,7 @@ use YorvoID\Testing\Race;
 use YorvoID\Throttle\ThrottleStore;
 
 /**
- * What every ThrottleStore keeps among requests at the same moment (ATN-040): of six attempts for a key that allows three, exactly three are counted. The write must check what it moves on from.
+ * What every ThrottleStore keeps among requests at the same moment: of six attempts for a key that allows three, exactly three are counted. The write must check what it moves on from.
  *
  * Its processes get their stores from your factory file (see Race), so it needs a database processes
  * share: a store in memory can't run it. Use it besides ThrottleStoreContract:

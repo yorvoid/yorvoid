@@ -17,7 +17,7 @@ use YorvoID\Core\Log\SecurityLog;
 use YorvoID\Core\Log\SecurityLogStore;
 
 /**
- * The security log's checkpoints as the bundle configures them (AUD-003): signed with the realms' keys,
+ * The security log's checkpoints as the bundle configures them: signed with the realms' keys,
  * kept in the checkpoint file and given to the logger, verified as the crypto policy allows, and a
  * failed one raising the audit alert.
  *

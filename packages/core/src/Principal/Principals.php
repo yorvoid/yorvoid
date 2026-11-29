@@ -28,7 +28,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Core\Time;
 
 /**
- * The principal registry (IDN-001…004, IDN-016): creates principals, changes their status and
+ * The principal registry: creates principals, changes their status and
  * identifiers, and finds them. Each change is one transaction with its security log entry and its
  * "-ing" event; the "-ed" event follows the commit. Changes run through Operations::run(), which gives
  * each a permit.
@@ -279,7 +279,7 @@ final readonly class Principals implements OperationHandler
 
     /**
      * Locks the principal until the transaction ends, before what a change of theirs reads: their
-     * changes happen one after the other (D-52). Take it at the top of the unit of work, after the
+     * changes happen one after the other. Take it at the top of the unit of work, after the
      * realm's lock if the unit takes that.
      *
      * @internal For YorvoID's packages, whose changes of one principal depend on what they read

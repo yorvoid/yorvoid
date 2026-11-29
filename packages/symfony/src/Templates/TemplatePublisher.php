@@ -7,7 +7,7 @@ namespace YorvoID\Symfony\Templates;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Copies YorvoID's flow templates into the application to change them (UX-006), and keeps the
+ * Copies YorvoID's flow templates into the application to change them, and keeps the
  * version each was copied from, so that after an upgrade it can tell who changed what: YorvoID, the
  * application, or both.
  *

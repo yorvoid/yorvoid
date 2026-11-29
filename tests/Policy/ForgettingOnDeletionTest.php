@@ -24,7 +24,7 @@ use YorvoID\Testing\InMemoryStorage;
 use YorvoID\Tests\Support\Permits;
 
 /**
- * What a deletion makes go, it does on the deletion's permit (D-41, G-1 Part B): an event made up to
+ * What a deletion makes go, it does on the deletion's permit: an event made up to
  * name another principal than the one deleted is refused, and that principal keeps everything.
  */
 final class ForgettingOnDeletionTest extends TestCase

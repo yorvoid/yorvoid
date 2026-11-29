@@ -25,7 +25,7 @@ use YorvoID\Flows\Event\FlowCompleted;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Runs flows (PLT-070): starts them, shows their current step, and moves them on with what the person
+ * Runs flows: starts them, shows their current step, and moves them on with what the person
  * sends. Steps run in their flow's order, and only the current one takes answers: a step can't be
  * skipped by sending another's.
  *
@@ -165,7 +165,7 @@ final class Flows
         } catch (HeldAfterRecovery) {
             $result = StepResult::failed(new Problem(self::HELD));
         } catch (NotPermitted $refused) {
-            // A step-up refused as a decision (G-8): as the exceptions were.
+            // A step-up refused as a decision: as the exceptions were.
             $result = match (self::remedy($refused)) {
                 self::CONFIRM_AGAIN => StepResult::refused(new Problem(self::CONFIRM_AGAIN)),
                 self::HELD => StepResult::failed(new Problem(self::HELD)),
@@ -232,7 +232,7 @@ final class Flows
     /**
      * The context the flow's steps run in, or null when the flow has ended, which deletes it: a session
      * it holds back must still be valid, and the request must have the session the flow runs in, if it
-     * runs in one (H-6, BRIDGE-07). Both, when it has both. A flow that has neither is its bearer's.
+     * runs in one. Both, when it has both. A flow that has neither is its bearer's.
      */
     private function signedIn(FlowState $state, FlowContext $context): ?FlowContext
     {

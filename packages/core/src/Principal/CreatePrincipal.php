@@ -19,7 +19,7 @@ final readonly class CreatePrincipal implements Command
 {
     /**
      * @param bool              $emailVerified Whether the person has shown the email address is theirs; see SetIdentifier
-     * @param PrincipalId|null  $owner         An agent's owner, which it needs: an active principal of the realm that isn't an agent (AGT-001)
+     * @param PrincipalId|null  $owner         An agent's owner, which it needs: an active principal of the realm that isn't an agent
      * @param AgentProfile|null $profile       An agent's description (experimental)
      */
     public function __construct(

@@ -9,7 +9,7 @@ use YorvoID\Testing\Contract\IdentifierStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every IdentifierStore keeps the same promises (PLT-025).
+ * Every IdentifierStore keeps the same promises.
  */
 final class IdentifierStoreTest extends DatabaseTestCase
 {

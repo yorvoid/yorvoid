@@ -18,18 +18,18 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Text;
 
 /**
- * One decision as the decision log keeps it (AUZ-040): who asked for what, the outcome, why, and the
+ * One decision as the decision log keeps it: who asked for what, the outcome, why, and the
  * versions it read. The elements' detail texts aren't kept, since they can hold data; their names and
  * truth values are. Its hash is over a versioned canonical form, which the security-log entries of
- * what it permitted cite (ADR-09).
+ * what it permitted cite.
  *
  * @api
  */
 final readonly class DecisionRecord
 {
     /**
-     * Format 4 (0.5, D-44): the read set in full, what moved while it judged and the resolved attributes,
-     * and a slot for the delegation chain. Format 3 (D-50): a consequence's parent. Format 2 (D-42):
+     * Format 4 (0.5): the read set in full, what moved while it judged and the resolved attributes,
+     * and a slot for the delegation chain. Format 3: a consequence's parent. Format 2:
      * attempts, with their details, and the read set's sources.
      */
     public const int FORMAT = 4;
@@ -118,7 +118,7 @@ final readonly class DecisionRecord
     }
 
     /**
-     * A failed attempt or a refusal of something that isn't an operation's decision (D-42): a wrong
+     * A failed attempt or a refusal of something that isn't an operation's decision: a wrong
      * code, a passkey nobody has, a throttled form. Its verdict is the outcome ("failed", "denied").
      *
      * @param array<string, mixed> $details As LogEntry::checked() left them

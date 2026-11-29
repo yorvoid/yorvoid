@@ -11,7 +11,7 @@ use YorvoID\Core\Exception\IntegratorError;
 /**
  * Decides whether an actor may run an operation: {@see Operations::run()} asks it before every
  * operation and each of its consequences, and only a Permit lets either run. This is all the decision
- * point asks of it (D-50), so it can be decorated: extend {@see AuthorizationDecorator}, which keeps
+ * point asks of it, so it can be decorated: extend {@see AuthorizationDecorator}, which keeps
  * every check. A decorator can narrow a decision but never permit: only the Evaluator makes a Permit.
  *
  * @api

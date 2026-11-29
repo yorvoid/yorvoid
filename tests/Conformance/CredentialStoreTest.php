@@ -10,7 +10,7 @@ use YorvoID\Testing\Contract\CredentialStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every CredentialStore keeps the same promises (PLT-025).
+ * Every CredentialStore keeps the same promises.
  */
 final class CredentialStoreTest extends DatabaseTestCase
 {

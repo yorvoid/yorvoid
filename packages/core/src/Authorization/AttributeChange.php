@@ -12,7 +12,7 @@ use YorvoID\Core\Principal\PrincipalId;
  *
  * @api
  *
- * @experimental Outside the 1.0 promise while delegation (M3) shapes it: it may change in a minor
+ * @experimental Outside the 1.0 promise while delegation shapes it: it may change in a minor
  *               release ([compatibility](docs/compatibility.md)).
  */
 final readonly class AttributeChange

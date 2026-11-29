@@ -40,7 +40,7 @@ use YorvoID\Tests\Support\Stack;
 use YorvoID\Tests\Support\StatementLog;
 
 /**
- * Operator-issued recovery links on every implementation (ATN-033, ATN-029).
+ * Operator-issued recovery links on every implementation.
  */
 final class RecoveryLinksTest extends DatabaseTestCase
 {

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * An operation the verifier knows (INT-008): its name, its parameters and their types, and whether it
- * needs a signature. The verifier runs only operations it knows, with exactly their parameters (T-INT-3).
+ * An operation the verifier knows: its name, its parameters and their types, and whether it
+ * needs a signature. The verifier runs only operations it knows, with exactly their parameters.
  *
  * @api
  */

@@ -72,7 +72,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\Throttle\Limit;
 
 /**
- * YorvoID's bundle in a Symfony application (PLT-010…014): configuration, services, commands, and the
+ * YorvoID's bundle in a Symfony application: configuration, services, commands, and the
  * mailer, translator and event glue.
  */
 final class BundleTest extends TestCase
@@ -150,7 +150,7 @@ final class BundleTest extends TestCase
 
     public function testOrderedConditionsArePessimisticOnlyWhenTheApplicationSays(): void
     {
-        self::assertEquals(new OrderedConditions(), $this->boot(fresh: true)->get(OrderedConditions::class), 'Off by default (MP-1).');
+        self::assertEquals(new OrderedConditions(), $this->boot(fresh: true)->get(OrderedConditions::class), 'Off by default.');
         self::assertEquals(new OrderedConditions(pessimistic: true), $this->boot(['ordered_conditions' => ['pessimistic' => true]], fresh: true)->get(OrderedConditions::class));
     }
 
@@ -159,7 +159,7 @@ final class BundleTest extends TestCase
         $container = $this->boot(fresh: true);
         $standard = $container->get(CryptoPolicy::class);
         \assert($standard instanceof CryptoPolicy);
-        self::assertSame(CryptoMode::Standard, $standard->mode, 'Standard by default (MP-1).');
+        self::assertSame(CryptoMode::Standard, $standard->mode, 'Standard by default.');
         $passkeys = $container->get(PasskeyPolicy::class);
         \assert($passkeys instanceof PasskeyPolicy);
         self::assertSame([-7, -8, -257], $passkeys->algorithms, 'Passkeys take the policy\'s algorithms.');
@@ -173,7 +173,7 @@ final class BundleTest extends TestCase
                 return;
             }
 
-            // Its provider has no Ed25519: with an Ed25519 key active, the checkpoints would stop, so it refuses (AUD-003).
+            // Its provider has no Ed25519: with an Ed25519 key active, the checkpoints would stop, so it refuses.
             new Filesystem()->mkdir($this->directory, 0o700);
             $seed = random_bytes(32);
             $base64url = static fn (string $bytes): string => rtrim(strtr(base64_encode($bytes), '+/', '-_'), '=');
@@ -387,7 +387,7 @@ final class BundleTest extends TestCase
 
     /**
      * A refusal has no entry of its own: the checkpoint digests the decision records first, and
-     * verifying with --decisions finds one changed since (D-42).
+     * verifying with --decisions finds one changed since.
      */
     #[Group('ed25519-keys')]
     public function testCheckpointsDigestTheDecisionRecords(): void

@@ -9,7 +9,7 @@ use YorvoID\Core\Operation\Decision;
 use YorvoID\Core\Operation\Verdict;
 
 /**
- * Why a decision is what it is (AUZ-020): the row of the precedence that decided, the elements behind
+ * Why a decision is what it is: the row of the precedence that decided, the elements behind
  * that row, what they rest on, the remedies and the versions read. No text for people: an explainer
  * builds its own from it.
  *

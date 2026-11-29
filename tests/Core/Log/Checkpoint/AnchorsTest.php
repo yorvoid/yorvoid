@@ -30,7 +30,7 @@ use YorvoID\Core\Storage\InMemory\InMemoryTransactions;
 use YorvoID\Tests\Support\RecordingDispatcher;
 
 /**
- * Anchors (AUD-003, CRY-01): moving from Ed25519 to ES256 keys, an anchor signed only once everything
+ * Anchors: moving from Ed25519 to ES256 keys, an anchor signed only once everything
  * before it verifies covers the Ed25519 checkpoints that a FIPS provider without EdDSA can't check. A
  * plain checkpoint never does: with a shared ring, cron's first ES256 checkpoint of a realm would
  * otherwise certify a history nobody checked.

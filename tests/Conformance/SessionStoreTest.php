@@ -16,7 +16,7 @@ use YorvoID\Testing\Ids;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every SessionStore keeps the same promises (PLT-025).
+ * Every SessionStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class SessionStoreTest extends DatabaseTestCase

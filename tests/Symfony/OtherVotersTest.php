@@ -30,8 +30,8 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * No other voter can grant one of YorvoID's declared abilities, whatever the access decision strategy
- * (M-7); their refusals count where the strategy weighs them, and they decide everything else as before.
+ * No other voter can grant one of YorvoID's declared abilities, whatever the access decision strategy;
+ * their refusals count where the strategy weighs them, and they decide everything else as before.
  */
 final class OtherVotersTest extends TestCase
 {

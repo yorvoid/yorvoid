@@ -44,7 +44,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\ScanBadge;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The decision point (D-38): only a Permit runs anything, and the built-in decisions permit exactly what
+ * The decision point: only a Permit runs anything, and the built-in decisions permit exactly what
  * their rules allow; Indeterminate never permits (P1).
  */
 final class DecisionPointPropertiesTest extends TestCase
@@ -94,7 +94,7 @@ final class DecisionPointPropertiesTest extends TestCase
                 self::assertFalse($permits, 'A Permit was refused.');
                 self::assertSame([], $badges->permits, 'A handler ran without a Permit.');
                 self::assertSame([$decision->verdict, $decision->reason], [$refused->decision->verdict, $refused->decision->reason], 'The decision, as it was given, for this request.');
-                self::assertSame([], iterator_to_array($store->entries($realm, 1), false), 'A refusal changes nothing: the chain has no entry (D-42).');
+                self::assertSame([], iterator_to_array($store->entries($realm, 1), false), 'A refusal changes nothing: the chain has no entry.');
             }
         });
     }
@@ -137,7 +137,7 @@ final class DecisionPointPropertiesTest extends TestCase
                 AuthorizedBy::Consequence->value => false,
             ];
             $expected = null;
-            // One's own account asks the self-service policy whatever permits it (M2-13, H-4).
+            // One's own account asks the self-service policy whatever permits it.
             $ownRefused = 'own' === $who && TruthValue::Holds !== $selfService;
 
             foreach ($ownRefused ? [] : $rules as $rule) {

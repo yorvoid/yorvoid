@@ -12,7 +12,7 @@ use YorvoID\Policy\Attribute\AttributeStore;
 use YorvoID\Testing\Ids;
 
 /**
- * What every AttributeStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must too.
+ * What every AttributeStore keeps: YorvoID's own pass these tests, and a store of your own must too.
  * Use it in a test case of yours, with the stores to check:
  *
  * ```php

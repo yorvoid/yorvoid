@@ -384,7 +384,7 @@ requirements:
             - 'YorvoID\Tests\Conformance\ThrottleConcurrencyTest::testConcurrentAttemptsDontSlipPastTheLimit'
         docs:
             - concepts/throttling.md
-        note: 'Recovery codes, passkey sign-in and setup codes are throttled as documented, also under concurrent requests; passwords arrive in M4.'
+        note: 'Recovery codes, passkey sign-in and setup codes are throttled as documented, also under concurrent requests; passwords arrive later.'
     V6.3.2:
         level: 1
         status: covered
@@ -401,7 +401,7 @@ requirements:
             - 'YorvoID\Tests\Passkeys\PasskeysTest::testWhenOnlyPreferredAPasskeyWithoutVerificationIsOneFactor'
         docs:
             - concepts/passkeys.md
-        note: 'A passkey with user verification is two factors on its own, and sessions record each proof''s strength; a step-up can require it for an operation; requiring it per realm or role arrives with MFA policies (M4).'
+        note: 'A passkey with user verification is two factors on its own, and sessions record each proof''s strength; a step-up can require it for an operation; requiring it per realm or role arrives with MFA policies.'
     V6.3.4:
         level: 2
         status: open
@@ -426,7 +426,7 @@ requirements:
             - 'YorvoID\Tests\Notifications\SecurityNotificationsTest::testNotMeDisablesTheSignInMethodItWasAbout'
         docs:
             - concepts/notifications.md
-        note: 'Adding or removing a sign-in method, and using or replacing recovery codes, are emailed; changes of email address or username arrive with their flows (M4).'
+        note: 'Adding or removing a sign-in method, and using or replacing recovery codes, are emailed; changes of email address or username arrive with their flows.'
     V6.3.8:
         level: 3
         status: partly
@@ -480,7 +480,7 @@ requirements:
         docs:
             - concepts/one-time-tokens.md
             - concepts/recovery-codes.md
-        note: 'One-time tokens, setup codes and recovery codes work once, also under concurrent use; TOTP arrives in M4.'
+        note: 'One-time tokens, setup codes and recovery codes work once, also under concurrent use; TOTP arrives later.'
     V6.5.2:
         level: 2
         status: partly
@@ -500,7 +500,7 @@ requirements:
         docs:
             - concepts/one-time-tokens.md
             - concepts/recovery-codes.md
-        note: 'Tokens, setup codes and recovery codes come from random_bytes(); TOTP seeds arrive in M4.'
+        note: 'Tokens, setup codes and recovery codes come from random_bytes(); TOTP seeds arrive later.'
     V6.5.4:
         level: 2
         status: partly
@@ -508,7 +508,7 @@ requirements:
             - 'YorvoID\Tests\Authn\Recovery\RecoveryCodesTest::testGeneratesTenCodesThatEachWorkOnce'
         docs:
             - concepts/recovery-codes.md
-        note: 'Recovery codes have 120 random bits; out-of-band codes arrive with email sign-in links (M4).'
+        note: 'Recovery codes have 120 random bits; out-of-band codes arrive with email sign-in links.'
     V6.5.5:
         level: 2
         status: open
@@ -543,7 +543,7 @@ requirements:
         docs:
             - concepts/setup-codes.md
             - concepts/throttling.md
-        note: 'Setup codes have 130 bits and tokens 256, and attempts at setup codes are throttled per address; email sign-in codes arrive in M4.'
+        note: 'Setup codes have 130 bits and tokens 256, and attempts at setup codes are throttled per address; email sign-in codes arrive later.'
     V6.6.4:
         level: 3
         status: open
@@ -694,7 +694,7 @@ requirements:
         docs:
             - concepts/credentials.md
             - concepts/step-up.md
-        note: 'Adding or removing a credential and replacing recovery codes need a proof of identity within 5 minutes; changing an email address arrives with its flow (M4).'
+        note: 'Adding or removing a credential and replacing recovery codes need a proof of identity within 5 minutes; changing an email address arrives with its flow.'
     V7.5.2:
         level: 2
         status: partly

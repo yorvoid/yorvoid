@@ -12,7 +12,7 @@ use YorvoID\Symfony\Security\RequestOrigins;
 
 /**
  * A request is an API's when it carries a bearer token or is on an API path; a proxy's Basic auth
- * doesn't make a page an API (D-45, API-06).
+ * doesn't make a page an API (API-06).
  */
 final class RequestOriginsTest extends TestCase
 {

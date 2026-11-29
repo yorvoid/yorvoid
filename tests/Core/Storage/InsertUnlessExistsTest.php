@@ -14,7 +14,7 @@ use YorvoID\Testing\Ids;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * An insert that may find its row there (SS-01) names the unique key it expects: a conflict on another
+ * An insert that may find its row there names the unique key it expects: a conflict on another
  * key is a bug, and still throws, not "it exists".
  */
 final class InsertUnlessExistsTest extends DatabaseTestCase

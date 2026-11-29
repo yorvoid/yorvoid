@@ -10,7 +10,7 @@ use Doctrine\DBAL\Driver\Middleware\AbstractDriverMiddleware;
 
 /**
  * A DBAL middleware that tells YorvoID when the connection's outermost transaction commits or rolls
- * back, so "-ed" events wait for the application's own transaction (PLT-042). DBAL applies middlewares
+ * back, so "-ed" events wait for the application's own transaction. DBAL applies middlewares
  * when it creates the connection, so add it to the configuration first; the Symfony bridge does that.
  *
  * ```php

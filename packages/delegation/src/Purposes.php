@@ -7,7 +7,7 @@ namespace YorvoID\Delegation;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * The registered purposes, a tree (M3-1): a child delegation's purpose is its parent's or one below it.
+ * The registered purposes, a tree: a child delegation's purpose is its parent's or one below it.
  * Without any registered, purposes are flat, and compared for equality.
  *
  * @api

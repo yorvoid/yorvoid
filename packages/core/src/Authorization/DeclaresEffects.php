@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * What commands that change authority give and take (D-51): a package's provider for its own, e.g.
+ * What commands that change authority give and take: a package's provider for its own, e.g.
  * policy's for roles, groups, attributes and relations.
  *
  * @api
  *
- * @experimental Outside the 1.0 promise while delegation (M3) shapes it: it may change in a minor
+ * @experimental Outside the 1.0 promise while delegation shapes it: it may change in a minor
  *               release ([compatibility](docs/compatibility.md)).
  */
 interface DeclaresEffects

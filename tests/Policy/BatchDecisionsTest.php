@@ -24,7 +24,7 @@ use YorvoID\Tests\Support\StatementLog;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * Batch decisions (AUZ-030, AUZ-032) and what a request reads (G2): a batch decides each resource as
+ * Batch decisions and what a request reads: a batch decides each resource as
  * decide() would, in as many queries for a hundred resources as for one, and a request reads the
  * policy once however many decisions it makes.
  */
@@ -82,7 +82,7 @@ final class BatchDecisionsTest extends DatabaseTestCase
         }
 
         self::assertSame($counts[10], $counts[100], 'Statements for 10 and 100 pages.');
-        self::assertSame($counts[1] + 1, $counts[10], 'Page 1 is permitted and nothing records it, so its versions aren\'t read again; 10 pages have refusals, which are (D-44).');
+        self::assertSame($counts[1] + 1, $counts[10], 'Page 1 is permitted and nothing records it, so its versions aren\'t read again; 10 pages have refusals, which are.');
         self::assertLessThanOrEqual(10, $counts[10], 'The versions before and after judging, each in one statement, the principal, assignments, groups, two levels of parents and the editors.');
     }
 
@@ -103,7 +103,7 @@ final class BatchDecisionsTest extends DatabaseTestCase
             self::assertFalse($world->allows($ada, 'acme.sites.update', $pages[0]));
         }
 
-        self::assertSame([], self::versionless($statements->take()), 'Forty more decisions read only the versions again (D-44), nothing else of it.');
+        self::assertSame([], self::versionless($statements->take()), 'Forty more decisions read only the versions again, nothing else of it.');
 
         // One cached decision that nothing records: its versions in one statement, once, and nothing
         // else of the policy or relations.
@@ -113,7 +113,7 @@ final class BatchDecisionsTest extends DatabaseTestCase
         self::assertCount(2, $one, 'And the actor\'s principal, which every decision reads to prove it: two statements in all, one more than when versions were kept for the request.');
 
         // Another server makes her a manager: the next decision reads the new version, in this request
-        // too, since no version is kept for a request or a job (D-44, M3FIT-01).
+        // too, since no version is kept for a request or a job.
         $other = new DbalPolicyStore($this->database('sqlite'));
         $other->bump($world->realm);
         $other->assign(new RoleAssignment($world->realm, self::id($ada), 'manager', new \DateTimeImmutable('2026-11-01')));
@@ -144,7 +144,7 @@ final class BatchDecisionsTest extends DatabaseTestCase
     }
 
     /**
-     * M3FIT-01: a long job decides on what's committed now, not on what it read first. A role revoked by
+     * A long job decides on what's committed now, not on what it read first. A role revoked by
      * another server refuses the job's next decision, with no reset between them.
      */
     #[DataProvider('platforms')]

@@ -42,7 +42,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The evaluator decides by 06 §3's table, first row that applies (the model's fixtures check every
+ * The evaluator decides by the precedence table, first row that applies (the model's fixtures check every
  * combination: PrecedenceFixturesTest); here, what's around it.
  */
 final class EvaluatorTest extends TestCase

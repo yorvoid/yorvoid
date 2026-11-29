@@ -41,7 +41,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 use YorvoID\Tests\Support\Stack;
 
 /**
- * One-time tokens on every implementation (ATN-030). How tokens behave over time, under newest-only,
+ * One-time tokens on every implementation. How tokens behave over time, under newest-only,
  * and when used, is also checked against the formal model: see OneTimeTokenTracesTest.
  */
 final class OneTimeTokensTest extends DatabaseTestCase

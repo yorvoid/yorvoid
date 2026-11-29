@@ -1,7 +1,7 @@
-// Claiming a realm with its setup code (ATN-020, TOK-09, ATN-034): the code works once, for one person,
+// Claiming a realm with its setup code: the code works once, for one person,
 // also when several present it at the same moment; whoever loses gets no principal. And it works only
 // while the realm has no active principal, also when one is created at the same moment another way, e.g.
-// by an invitation accepted (architecture audit A-10): the owner is the realm's first principal.
+// by an invitation accepted: the owner is the realm's first principal.
 //
 // Each claimer checks the code and that the realm has no active principal, creates its principal, and
 // marks the realm claimed, in one transaction: a rollback undoes the principal. ATOMIC = true is YorvoID's
@@ -10,7 +10,7 @@
 // claims (LOCKED = false too).
 //
 // Every change that makes a principal active, e.g. an invitation accepted, takes the realm's lock first
-// and holds it until it commits (D-52): it's one step here, taken only while nobody else holds the lock.
+// and holds it until it commits: it's one step here, taken only while nobody else holds the lock.
 // LOCKED = true is YorvoID's way: a claim takes the realm's lock before it checks, and holds it until it
 // commits. LOCKED = false checks without the lock, which must break OWNER_FIRST.
 module setupClaim {

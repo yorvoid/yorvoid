@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-// yorvoid/symfony's messages in English, ICU MessageFormat: the flow pages' copy. Message IDs are stable
-// (PLT-050); change the wording through your own translations, never by editing this file.
+// yorvoid/symfony's messages in English, ICU MessageFormat: the flow pages' copy. Message IDs are stable;
+// change the wording through your own translations, never by editing this file.
 
 return [
     'yorvoid.flow.expired' => 'This page has expired. Start again.',

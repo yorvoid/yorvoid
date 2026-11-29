@@ -68,7 +68,7 @@ use YorvoID\Tests\Support\TestOperations;
 use YorvoID\Translation\Translator;
 
 /**
- * Security notifications people can act on, and "this wasn't me" (UX-016, ATN-080), on every
+ * Security notifications people can act on, and "this wasn't me", on every
  * implementation.
  */
 final class SecurityNotificationsTest extends DatabaseTestCase
@@ -124,7 +124,7 @@ final class SecurityNotificationsTest extends DatabaseTestCase
 
     /**
      * The sign-in in the application's own transaction: the notice, whose link's token is issued in a
-     * transaction after the commit, is still sent (ARC-0059, D-43).
+     * transaction after the commit, is still sent.
      */
     #[DataProvider('platforms')]
     public function testASignInInTheApplicationsTransactionIsAnnounced(string $platform): void
@@ -169,7 +169,7 @@ final class SecurityNotificationsTest extends DatabaseTestCase
         self::assertCount(1, $logger->logged);
         self::assertSame([LogLevel::CRITICAL, 'YorvoID couldn\'t send {records} security notice(s){refused}: {message}', 'new_device', 'acme', (string) $ana->id, 'The mail server is down.'], [$logger->logged[0][0], $logger->logged[0][1], $logger->logged[0][2]['notice'], $logger->logged[0][2]['realm'], $logger->logged[0][2]['principal'], $logger->logged[0][2]['message']]);
         $failed = $this->events->of(AuditFailed::class);
-        self::assertCount(1, $failed, 'A missed security notice is an audit fact (D-43).');
+        self::assertCount(1, $failed, 'A missed security notice is an audit fact.');
         self::assertSame([AuditFailed::SECURITY_NOTICE, 'acme', 1, false], [$failed[0]->log, $failed[0]->realm?->name, $failed[0]->records, $failed[0]->refused]);
     }
 
@@ -307,7 +307,7 @@ final class SecurityNotificationsTest extends DatabaseTestCase
 
     /**
      * The "this wasn't me" link's token comes only from its own operation, which NotMe handles beside the
-     * report (M2-13).
+     * report.
      */
     public function testNotMeIssuesItsLinksToken(): void
     {

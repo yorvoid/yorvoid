@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The benchmarks' tables and gate (M2-8), from tools/bench/run.php's dumps (composer bench):
+ * The benchmarks' tables and gate, from tools/bench/run.php's dumps (composer bench):
  *
  *   php tools/bench/bench.php report <run.json>                         the table: median, p99, target
  *   php tools/bench/bench.php compare <base.json> <head.json> [<changed>]  fails when a subject is more than 20 %

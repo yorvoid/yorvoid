@@ -36,7 +36,7 @@ use YorvoID\Relations\Subject;
 use YorvoID\Relations\TooDeep;
 
 /**
- * What the policy's and relations' changes give and take (M2-13, D-51): every command of PolicyChanges,
+ * What the policy's and relations' changes give and take: every command of PolicyChanges,
  * GroupChanges, AttributeChanges and RelationChanges, and the consequences that forget a deleted
  * principal's roles, relations and attributes. DeclaredEffects keeps each once per decision, so
  * that no-escalation and the step-up weigh the same snapshot.
@@ -52,7 +52,7 @@ use YorvoID\Relations\TooDeep;
  *
  * @api
  *
- * @experimental Outside the 1.0 promise while delegation (M3) shapes it: it may change in a minor
+ * @experimental Outside the 1.0 promise while delegation shapes it: it may change in a minor
  *               release ([compatibility](docs/compatibility.md)).
  */
 final class PolicyEffects implements DeclaresEffects

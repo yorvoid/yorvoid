@@ -7,7 +7,7 @@ namespace YorvoID\Tests\Docs;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every IntegratorError links to a page of the documentation (PLT-085). A link to a page or heading
+ * Every IntegratorError links to a page of the documentation. A link to a page or heading
  * that doesn't exist would leave a developer with a dead end, so each one is checked here.
  */
 final class IntegratorErrorLinksTest extends TestCase

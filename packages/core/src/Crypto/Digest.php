@@ -6,7 +6,7 @@ namespace YorvoID\Core\Crypto;
 
 /**
  * The hashes YorvoID's security depends on (tokens, codes, the security log's chain, decision records),
- * through OpenSSL in every mode: with a FIPS provider configured, from that provider (CRY-01). PHP's own
+ * through OpenSSL in every mode: with a FIPS provider configured, from that provider. PHP's own
  * hash() is for what security doesn't depend on, e.g. cache keys.
  *
  * @api

@@ -14,8 +14,8 @@ use YorvoID\Policy\Ordered\OrderedConditions;
 use YorvoID\Policy\Rule\RuleOutcome;
 
 /**
- * Conditions on an ordered fact (XP-15), on a bounded scale where higher is worse: unknown is missing
- * data by default (MP-1); pessimistic, decided at every value from the last known one up.
+ * Conditions on an ordered fact, on a bounded scale where higher is worse: unknown is missing
+ * data by default; pessimistic, decided at every value from the last known one up.
  */
 final class OrderedConditionsTest extends TestCase
 {
@@ -53,14 +53,14 @@ final class OrderedConditionsTest extends TestCase
     {
         // The condition, the last known value; what a forbid and a permit on it answer.
         yield 'forbid ≥ 2, last 0: some value up is ≥ 2' => [OrderedCondition::atLeast(2), 0, RuleOutcome::Forbid, RuleOutcome::Abstain];
-        yield '≥ 2, last 3: met at every value up, still unmet (RDY-04)' => [OrderedCondition::atLeast(2), 3, RuleOutcome::Forbid, RuleOutcome::Abstain];
+        yield '≥ 2, last 3: met at every value up, still unmet' => [OrderedCondition::atLeast(2), 3, RuleOutcome::Forbid, RuleOutcome::Abstain];
         yield '≥ min, last 2: met at every value of the scale' => [OrderedCondition::atLeast(0), 2, RuleOutcome::Forbid, RuleOutcome::Permit];
         yield '≥ 0, last none: met everywhere' => [OrderedCondition::atLeast(0), null, RuleOutcome::Forbid, RuleOutcome::Permit];
         yield '≤ 1, last 1' => [OrderedCondition::atMost(1), 1, RuleOutcome::Forbid, RuleOutcome::Abstain];
         yield '≤ 1, last 2: no value up is ≤ 1' => [OrderedCondition::atMost(1), 2, RuleOutcome::Abstain, RuleOutcome::Abstain];
         yield '≤ max, last 2: met at the top of the scale' => [OrderedCondition::atMost(3), 2, RuleOutcome::Forbid, RuleOutcome::Permit];
         yield '≤ above max, last none' => [OrderedCondition::atMost(9), null, RuleOutcome::Forbid, RuleOutcome::Permit];
-        yield '≥ max, last none: a Deny with no history (RDY-04)' => [OrderedCondition::atLeast(3), null, RuleOutcome::Forbid, RuleOutcome::Abstain];
+        yield '≥ max, last none: a Deny with no history' => [OrderedCondition::atLeast(3), null, RuleOutcome::Forbid, RuleOutcome::Abstain];
         yield '≤ min, last none' => [OrderedCondition::atMost(0), null, RuleOutcome::Forbid, RuleOutcome::Abstain];
     }
 

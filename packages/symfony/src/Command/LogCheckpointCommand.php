@@ -15,7 +15,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Symfony\Key\ConfiguredCheckpoints;
 
 /**
- * Takes a signed checkpoint of a realm's security log (AUD-003): run it from cron, every few minutes.
+ * Takes a signed checkpoint of a realm's security log: run it from cron, every few minutes.
  * One that can't be signed or kept raises the audit alert, and fails.
  *
  * @internal
@@ -39,7 +39,7 @@ final class LogCheckpointCommand extends Command
     {
         $realm = new Realm(Options::string($input->getOption('realm')));
         $io = new SymfonyStyle($input, $output);
-        // The decision records since the last checkpoint first: the checkpoint then covers their digest (D-42).
+        // The decision records since the last checkpoint first: the checkpoint then covers their digest.
         $digested = $this->digests->take($realm);
 
         if (0 < $digested) {

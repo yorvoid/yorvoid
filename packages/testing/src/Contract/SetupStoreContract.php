@@ -13,7 +13,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\Ids;
 
 /**
- * What every SetupStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must too.
+ * What every SetupStore keeps: YorvoID's own pass these tests, and a store of your own must too.
  * Use it in a test case of yours, with the stores to check:
  *
  * ```php

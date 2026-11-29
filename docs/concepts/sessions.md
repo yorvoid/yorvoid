@@ -109,7 +109,7 @@ Register `EndSessionsOfInactivePrincipals` as a listener of `PrincipalStatusChan
 
 ## Recognising devices
 
-With a `KnownDeviceStore` (`new Sessions(..., devices: new DbalKnownDeviceStore($database))`), sessions recognise the devices people sign in from (SES-012) by a cookie, never by fingerprinting:
+With a `KnownDeviceStore` (`new Sessions(..., devices: new DbalKnownDeviceStore($database))`), sessions recognise the devices people sign in from by a cookie, never by fingerprinting:
 
 ```php
 use Symfony\Component\HttpFoundation\Cookie;

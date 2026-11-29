@@ -11,7 +11,7 @@ use YorvoID\Core\Realm;
 /**
  * A realm's relations as data, read a level at a time: the check asks for every pair of one level in
  * one call. Every change that changes something increments the realm's version, in the same
- * transaction, so what's cached against it is never used once stale (AUZ-031, D-10).
+ * transaction, so what's cached against it is never used once stale.
  *
  * @api
  *

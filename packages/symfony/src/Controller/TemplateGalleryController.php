@@ -12,7 +12,7 @@ use YorvoID\Symfony\Templates\FlowPages;
 use YorvoID\Symfony\Templates\Samples;
 
 /**
- * The template gallery (UX-006): every flow page, with the application's templates, in every state and
+ * The template gallery: every flow page, with the application's templates, in every state and
  * language, with made-up data. Only in debug mode: import its routes for development only.
  *
  * @internal

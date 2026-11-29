@@ -9,7 +9,7 @@ use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
  * Six requests make an attempt for the same key at the same moment, each in its own process, against a
- * limit of three: exactly three are counted (ATN-040). Each reads the key before any writes it, so
+ * limit of three: exactly three are counted. Each reads the key before any writes it, so
  * reading and then writing, without the write checking what was read, would let them all through.
  */
 final class ThrottleConcurrencyTest extends DatabaseTestCase
@@ -23,7 +23,7 @@ final class ThrottleConcurrencyTest extends DatabaseTestCase
 
     public function testConcurrentAttemptsUnderTheLimitAreAllCounted(): void
     {
-        self::assertSame([0, 0, 0, 0, 0, 0], $this->attempts(100), 'An attempt under the limit was refused because others came at once (PERF-05).');
+        self::assertSame([0, 0, 0, 0, 0, 0], $this->attempts(100), 'An attempt under the limit was refused because others came at once.');
     }
 
     /**

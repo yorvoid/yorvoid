@@ -48,7 +48,7 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * An operation refused and not caught, answered for the person (M2-10): a page, or JSON, of what would
+ * An operation refused and not caught, answered for the person: a page, or JSON, of what would
  * satisfy it; 403 for a refusal, 503 for what couldn't be decided; after the application's own
  * listeners, before Symfony's error page; and the reference shown is the decision in the log.
  */
@@ -106,7 +106,7 @@ final class RefusalPagesTest extends TestCase
         self::assertMatchesRegularExpression('#<time datetime="[0-9T:+-]+">Your account was recovered recently, so changes like this wait a while, to keep it safe\. You can do this again in about 1 day\.</time>#', $html);
         self::assertStringNotContainsString('yorvoid.step_up', $html);
         self::assertStringContainsString('<p>This wasn&#039;t done.</p>', $html);
-        self::assertSame('recovered', $refused->decision->remedies[0]->parameters()['reason'], 'The wait says why (U-1).');
+        self::assertSame('recovered', $refused->decision->remedies[0]->parameters()['reason'], 'The wait says why.');
     }
 
     public function testGoBackLeadsToThePageTheRequestCameFromNeverTheRefusedOne(): void

@@ -22,7 +22,7 @@ use YorvoID\Symfony\Flow\FlowContexts;
 use YorvoID\Symfony\Security\CurrentSession;
 
 /**
- * Acme Team, the small application around YorvoID's flows for the usability test (M2-10): a home page,
+ * Acme Team, the small application around YorvoID's flows for the usability test: a home page,
  * projects to remove, and an account whose email address changes. Its refusals are YorvoID's refusal
  * pages: nothing here catches NotPermitted.
  */

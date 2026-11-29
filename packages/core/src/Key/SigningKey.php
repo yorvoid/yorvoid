@@ -10,8 +10,8 @@ use YorvoID\Core\Secret;
 /**
  * A signing key with its ID, status and algorithm: Ed25519 (RFC 8032), or ECDSA on P-256 (ES256) for a
  * FIPS provider without EdDSA. It signs through OpenSSL, so that a FIPS provider signs when one is
- * configured (CRY-01). Signatures name the key's ID, so keys can be rotated without breaking what was
- * signed before (OPS-001, D-13), and the key named decides the algorithm. Without its private part, a
+ * configured. Signatures name the key's ID, so keys can be rotated without breaking what was
+ * signed before, and the key named decides the algorithm. Without its private part, a
  * key only verifies: that's what a separate verifier holds.
  *
  * @api

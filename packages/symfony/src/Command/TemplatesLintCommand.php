@@ -14,7 +14,7 @@ use YorvoID\Symfony\Templates\Samples;
 use YorvoID\Symfony\Templates\TemplateLint;
 
 /**
- * Checks the flow pages, with the application's templates, for what each step needs (UX-014).
+ * Checks the flow pages, with the application's templates, for what each step needs.
  *
  * @internal
  */

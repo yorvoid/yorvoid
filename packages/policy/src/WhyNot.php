@@ -9,7 +9,7 @@ use YorvoID\Core\Authorization\Remedy;
 use YorvoID\Core\Operation\Decision;
 
 /**
- * Why an actor may not do something, answered from the policy (AUZ-021): the decision and its
+ * Why an actor may not do something, answered from the policy: the decision and its
  * explanation, what the actor could do about it, and what would permit it. It names roles and
  * relations, never who has them.
  *

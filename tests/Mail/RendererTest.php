@@ -19,7 +19,7 @@ use YorvoID\Mail\InMemoryMailer;
 use YorvoID\Mail\Renderer;
 
 /**
- * Emails as plain text and accessible HTML (UX-015).
+ * Emails as plain text and accessible HTML.
  */
 final class RendererTest extends TestCase
 {

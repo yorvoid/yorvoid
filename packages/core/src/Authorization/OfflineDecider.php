@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * Decides while a store can't be reached (XP-03), e.g. on a node whose link home is down. Asked only
+ * Decides while a store can't be reached, e.g. on a node whose link home is down. Asked only
  * when a decision is Indeterminate and every reason is store_unreachable, for an operation that declares
  * acceptsOffline, and only where a permit could have applied. Holding gives Permit-offline, which isn't
  * a Permit (P1′): only such an operation runs on it, and its permit says it was offline. None is

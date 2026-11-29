@@ -30,8 +30,8 @@ final readonly class Request
      * @param OperationDescription|null $operation Null when it's about an ability only
      * @param Command<mixed>|null       $command   The operation's command
      * @param object|null               $subject   The application's own object it's about, e.g. the page
-     * @param string|null               $execution The execution it's part of, e.g. an agent's run (@experimental, M3-2)
-     * @param string|null               $purpose   What it's for, as the actor or caller says (@experimental, M3-2)
+     * @param string|null               $execution The execution it's part of, e.g. an agent's run (@experimental)
+     * @param string|null               $purpose   What it's for, as the actor or caller says (@experimental)
      */
     private function __construct(
         private string $name,

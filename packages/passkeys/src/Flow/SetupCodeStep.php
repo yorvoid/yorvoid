@@ -23,7 +23,7 @@ use YorvoID\Notifications\EmailVerification;
 use YorvoID\Passkeys\Flow\View\SetupCodeView;
 
 /**
- * Claims a fresh installation with its setup code (ATN-040), and signs the new owner in: inputs
+ * Claims a fresh installation with its setup code, and signs the new owner in: inputs
  * "code" and "email". The owner then adds a passkey. With EmailVerification, the owner's address gets a
  * link to confirm it, so that security notifications reach them.
  *

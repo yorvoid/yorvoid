@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace YorvoID\Policy;
 
 /**
- * A role: declared by its owner, or created in a realm at runtime (AUZ-003). A super role has every
- * ability that isn't strict (AUZ-004).
+ * A role: declared by its owner, or created in a realm at runtime. A super role has every
+ * ability that isn't strict.
  *
  * @api
  */

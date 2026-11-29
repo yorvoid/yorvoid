@@ -11,7 +11,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Secret;
 
 /**
- * Finishes a step-up with a passkey (ATN-072), with the browser's answer to the ceremony that
+ * Finishes a step-up with a passkey, with the browser's answer to the ceremony that
  * Passkeys::beginStepUp() began for the session: run from that session, and the handler checks the
  * answer. The proof is for the operation the ceremony was begun for, whatever the answer says.
  *

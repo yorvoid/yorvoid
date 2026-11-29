@@ -49,7 +49,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Core's side of a delegated decision, against fakes (D-47 R1, D1, D2): whatever the chain validator, a
+ * Core's side of a delegated decision, against fakes: whatever the chain validator, a
  * prover or a selector matcher says, a request under a delegation is never permitted more than its root
  * is now, and only core's UnderDelegation acts under one.
  */
@@ -182,7 +182,7 @@ final class DelegatedFitnessTest extends TestCase
     }
 
     /**
-     * M3-1's extended configuration: the anchor resolver is asked at every use, so a chain permitted a
+     * The extended configuration: the anchor resolver is asked at every use, so a chain permitted a
      * moment ago is refused once it denies, with no version changed.
      */
     public function testTheAnchorResolverIsAskedAtEveryUse(): void

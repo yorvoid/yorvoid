@@ -7,7 +7,7 @@ namespace YorvoID\Policy\Attribute;
 use YorvoID\Core\Authorization\Request;
 
 /**
- * Attributes of a request's resource or environment (AUZ-013), e.g. a page's classification or whether
+ * Attributes of a request's resource or environment, e.g. a page's classification or whether
  * the request comes from the office network. In Symfony, a service implementing it is collected by itself.
  *
  * @api

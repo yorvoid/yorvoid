@@ -19,7 +19,7 @@ use YorvoID\Core\Principal\UnknownPrincipal;
 use YorvoID\Policy\Roles;
 
 /**
- * Begins views as someone else (AUZ-023): checks the target, says what's beyond the viewer, and records
+ * Begins views as someone else: checks the target, says what's beyond the viewer, and records
  * it. Nothing is stored; the host holds the actor for as long as the view lasts.
  *
  * @api

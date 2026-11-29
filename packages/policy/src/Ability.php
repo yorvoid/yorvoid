@@ -8,7 +8,7 @@ use YorvoID\Core\Authorization\Delegable;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * An ability as its owner declares it (AUZ-001): what it's called, which roles have it unless the realm
+ * An ability as its owner declares it: what it's called, which roles have it unless the realm
  * changes that, and whether it's strict, i.e. a super role has it only when it's granted to that role.
  *
  * ```php
@@ -19,7 +19,7 @@ use YorvoID\Core\Exception\IntegratorError;
  */
 final readonly class Ability
 {
-    /** Dot-separated, its owner's namespace first, e.g. "acme.badges.issue" (AUZ-008) */
+    /** Dot-separated, its owner's namespace first, e.g. "acme.badges.issue" */
     public const string NAME = '/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:[-_][a-z0-9]+)*)+$/D';
 
     /** @var list<string> */
@@ -32,7 +32,7 @@ final readonly class Ability
      * @param bool           $recordsPermits Whether the decision log records its permits whatever it's configured to, e.g.
      *                                       for explaining someone else's access: their own refusals are recorded anyway
      * @param Delegable|null $delegable      To whom it may be delegated: if not given, not to agents when it's strict, to
-     *                                       anyone otherwise (06 §5.4, experimental)
+     *                                       anyone otherwise (experimental)
      *
      * @throws IntegratorError When the name or the label isn't valid
      */

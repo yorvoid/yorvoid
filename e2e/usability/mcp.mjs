@@ -1,4 +1,4 @@
-// A usability participant's only tools (M2-10): the driver's actions for their device, and their notes.
+// A usability participant's only tools: the driver's actions for their device, and their notes.
 // An MCP server on stdio, which the participant's Claude session is given and nothing else.
 //
 //   node usability/mcp.mjs <participant> <driver port>

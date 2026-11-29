@@ -8,8 +8,8 @@ use YorvoID\Core\Exception\IntegratorError;
 use YorvoID\Core\Secret;
 
 /**
- * The signing keys of an installation: exactly one active key signs, and every key in the ring verifies
- * (OPS-001). Rotating is: add a new verify-only key, make it active and the old one verify-only, and
+ * The signing keys of an installation: exactly one active key signs, and every key in the ring verifies.
+ * Rotating is: add a new verify-only key, make it active and the old one verify-only, and
  * remove the old one once nothing it signed needs checking.
  *
  * It holds MAC keys too (MacKey), apart by type: at most one is active and MACs, every one confirms what
@@ -17,7 +17,7 @@ use YorvoID\Core\Secret;
  *
  * Keys are kept as a JSON Web Key Set (RFC 7517: Ed25519 keys as in RFC 8037, P-256 keys as in RFC 7518
  * §6.2, MAC keys as "oct" keys with "alg": "HS256", RFC 7518 §6.4), with a "status" member
- * for each key, in an environment variable or a file only its owner can read (OPS-002); never in the
+ * for each key, in an environment variable or a file only its owner can read; never in the
  * database next to what they sign.
  *
  * @api
@@ -177,7 +177,7 @@ final readonly class KeyRing
     }
 
     /**
-     * Rotation's first step: the ring with a key added, e.g. a new verify-only one (OPS-003).
+     * Rotation's first step: the ring with a key added, e.g. a new verify-only one.
      */
     public function with(SigningKey $key): self
     {

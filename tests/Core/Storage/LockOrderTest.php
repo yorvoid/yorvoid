@@ -18,7 +18,7 @@ use YorvoID\Core\Storage\Migration\Migrator;
 use YorvoID\Core\Storage\StorageLocation;
 
 /**
- * Each transaction takes YorvoID's locks in the one order that can't deadlock (D-52): the realm's lock
+ * Each transaction takes YorvoID's locks in the one order that can't deadlock: the realm's lock
  * first or not at all, version rows only under it, nothing after the security log's head.
  */
 final class LockOrderTest extends TestCase

@@ -7,7 +7,7 @@ namespace YorvoID\IntentVerifier;
 use Psr\Clock\ClockInterface;
 
 /**
- * The verifier's keys and their changes (A-7), as spec/verifier/key_registry.qnt describes them: the
+ * The verifier's keys and their changes, as spec/verifier/key_registry.qnt describes them: the
  * first key with the bootstrap secret, at once; every later change signed by one of the keys, delayed,
  * cancellable, and never leaving the verifier without a key, counting the keys already leaving. It
  * works on the state inside the verifier's transaction; the signatures are checked before (IntentChecks).

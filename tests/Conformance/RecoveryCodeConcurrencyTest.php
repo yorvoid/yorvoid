@@ -31,7 +31,7 @@ use YorvoID\Throttle\Throttle;
 
 /**
  * Four requests present the same recovery code at the same moment, each in its own process: exactly one
- * recovers the account (ATN-025). Each finds the principal's set before any uses the code, so checking
+ * recovers the account. Each finds the principal's set before any uses the code, so checking
  * and then removing, without removing being the check, would let several through.
  */
 final class RecoveryCodeConcurrencyTest extends DatabaseTestCase

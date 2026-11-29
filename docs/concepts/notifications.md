@@ -1,6 +1,6 @@
 # Notifications
 
-People should hear about every change to how they sign in, and about sign-ins from new devices, so that someone else's change doesn't go unnoticed. YorvoID sends **security notifications** people can act on (UX-016): each says what happened, when and from where, and offers **"This wasn't me"**. They're in the `yorvoid/notifications` package, with the link that verifies an email address.
+People should hear about every change to how they sign in, and about sign-ins from new devices, so that someone else's change doesn't go unnoticed. YorvoID sends **security notifications** people can act on: each says what happened, when and from where, and offers **"This wasn't me"**. They're in the `yorvoid/notifications` package, with the link that verifies an email address.
 
 | Event | Email |
 |---|---|

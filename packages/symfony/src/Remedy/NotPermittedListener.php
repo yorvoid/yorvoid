@@ -14,7 +14,7 @@ use YorvoID\Symfony\LocalPath;
 use YorvoID\Symfony\Templates\FlowPages;
 
 /**
- * An operation the application didn't catch the refusal of, answered for the person (M2-10): what
+ * An operation the application didn't catch the refusal of, answered for the person: what
  * would satisfy it, or that it isn't permitted (403), or that it couldn't be checked (503). JSON for
  * requests that ask for it. Turn it off with yorvoid.remedies.pages: false.
  *

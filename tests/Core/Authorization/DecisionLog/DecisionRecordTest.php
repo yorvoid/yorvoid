@@ -69,13 +69,13 @@ final class DecisionRecordTest extends TestCase
         self::assertSame(hash('sha256', $record->json()), $record->hash());
         self::assertSame($record->json(), DecisionRecord::fromJson($record->json())->json());
 
-        // A consequence names the decision of the operation that caused it (D-50).
+        // A consequence names the decision of the operation that caused it.
         $caused = DecisionRecord::of($request, $decision, 'd-0');
         self::assertSame('d-0', $caused->toArray()['parent']);
         self::assertSame('d-0', DecisionRecord::fromJson($caused->json())->parent);
         self::assertNotSame($record->hash(), $caused->hash(), 'The parent is hashed.');
 
-        // What moved while it judged is hashed too (D-44).
+        // What moved while it judged is hashed too.
         $settled = DecisionRecord::of($request, Decision::deny('No permit applies: ana@example.com isn\'t an editor.', $decision->reasons, $decision->remedies)->identified('d-1', $request->at, new ReadSet(['relations' => 2, 'policy' => 7])));
         self::assertNotSame($record->hash(), $settled->hash(), 'What moved is hashed.');
         self::assertSame(['relations'], DecisionRecord::fromJson($record->json())->moved);
@@ -127,7 +127,7 @@ final class DecisionRecordTest extends TestCase
 
     /**
      * A record written before 0.5 (format 1) reads, and hashes as it was written: over exactly what it
-     * held, so the chain's citations of it still match (D-42).
+     * held, so the chain's citations of it still match.
      */
     public function testAFormatOneRecordStillReadsAndHashesAsWritten(): void
     {
@@ -140,7 +140,7 @@ final class DecisionRecordTest extends TestCase
     }
 
     /**
-     * A failed attempt (D-42): its outcome as the verdict, its subject as the resource, its details kept
+     * A failed attempt: its outcome as the verdict, its subject as the resource, its details kept
      * and read back.
      */
     public function testAnAttemptKeepsItsDetails(): void

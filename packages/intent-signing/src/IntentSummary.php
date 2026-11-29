@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\IntentSigning;
 
 /**
- * What the confirming page shows before someone signs an intent (INT-011): the operation in words, and
+ * What the confirming page shows before someone signs an intent: the operation in words, and
  * every parameter, in full.
  *
  * @api

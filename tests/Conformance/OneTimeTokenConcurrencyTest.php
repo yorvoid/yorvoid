@@ -20,7 +20,7 @@ use YorvoID\Tests\Support\Permits;
 
 /**
  * Four requests present the same one-time token at the same moment, each in its own process: exactly
- * one gets it (ATN-030), as the formal model's atomic consumption requires. Each finds the token before
+ * one gets it, as the formal model's atomic consumption requires. Each finds the token before
  * any uses it, so checking and then deleting, without deleting being the check, would let several
  * through.
  */

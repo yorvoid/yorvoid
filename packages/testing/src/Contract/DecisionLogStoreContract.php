@@ -13,7 +13,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\Ids;
 
 /**
- * What every DecisionLogStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must too.
+ * What every DecisionLogStore keeps: YorvoID's own pass these tests, and a store of your own must too.
  * Use it in a test case of yours, with the stores to check:
  *
  * ```php
@@ -48,7 +48,7 @@ trait DecisionLogStoreContract
     abstract protected function transactions(string $implementation): Transactions;
 
     /**
-     * A record added inside a caller's transaction, for the store to tell where (D-42): either it goes
+     * A record added inside a caller's transaction, for the store to tell where: either it goes
      * with a rollback, and no digest lists it, or the store wrote it apart, and a digest lists it.
      */
     #[DataProvider('implementations')]
@@ -145,7 +145,7 @@ trait DecisionLogStoreContract
     }
 
     /**
-     * What a digest covers (D-42): the records written since a time, up to another, by the store's own
+     * What a digest covers: the records written since a time, up to another, by the store's own
      * clock, in the order written, with the hash of what's stored; and how far a realm is digested.
      */
     #[DataProvider('implementations')]

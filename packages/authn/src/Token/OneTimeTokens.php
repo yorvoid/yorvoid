@@ -35,7 +35,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Core\Time;
 
 /**
- * One-time tokens (ATN-030), for links sent by email or handed over by an operator: invitations,
+ * One-time tokens, for links sent by email or handed over by an operator: invitations,
  * recovery links, password resets.
  *
  * A token is "selector.verifier": a 128-bit selector that finds it, and a 256-bit verifier kept only as
@@ -92,7 +92,7 @@ final readonly class OneTimeTokens implements OperationHandler
 
         return $this->transactions->run(function () use ($command, $origin, $actor): IssuedToken {
             // Two tokens issued at once are stored one after the other: with newestOnly, the later removes
-            // the earlier (D-52).
+            // the earlier.
             $this->principals->lock($command->realm, $command->principalId);
             $principal = $this->principals->get($command->realm, $command->principalId) ?? throw new UnknownPrincipal($command->realm, $command->principalId);
 
@@ -201,7 +201,7 @@ final readonly class OneTimeTokens implements OperationHandler
 
     /**
      * YorvoID's own purposes are its operations': a token for one is issued or revoked only as a
-     * consequence of the operation it belongs to (M2-13, H-3).
+     * consequence of the operation it belongs to.
      *
      * @param 'issue'|'revoke' $what
      *

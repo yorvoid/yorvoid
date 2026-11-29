@@ -128,7 +128,7 @@ $this->denyAccessUnlessGranted('acme.pages.publish', new ResourceRef('page', $pa
 
 ### Many at once
 
-A list that shows what each row allows, e.g. an "Edit" link on every page, asks for all of them at once with `Policy::decideMany()`. Each resource is decided as `decide()` would decide it, at one moment, and what the roles and relations need is read for all of them together: the queries don't grow with the number of resources (AUZ-032).
+A list that shows what each row allows, e.g. an "Edit" link on every page, asks for all of them at once with `Policy::decideMany()`. Each resource is decided as `decide()` would decide it, at one moment, and what the roles and relations need is read for all of them together: the queries don't grow with the number of resources.
 
 ```php
 $decisions = $policy->decideMany($session, 'acme.pages.edit', $realm, $pages, $origin);
@@ -186,7 +186,7 @@ Two rules hold for everyone but the host's operator:
   - a relation, as what it gives on its resource; a link (`parent`, or a relation others are inherited through) also as what it brings along ([links](#relations));
   - deleting a group or a role, as everything it takes away: the group's roles, and what's given to its members;
   - nobody sets their own security attributes ([attributes](#attributes)).
-- **Giving a strict ability or a super role takes a recent proof** of who one is (`StepUpForSensitiveChanges`, AUZ-052), whatever permits the change: a role, a relation, a rule or an `AbilityPolicy`. That's giving one directly, a role that has one, a group with such a role, a role copied from one, a reset that gives one back, or a relation that gives one, directly or through what follows from it. So does setting or removing a security attribute, whoever's it is: what it gives is the rules' that read it, which can't be weighed. Taking never waits for a proof. It asks a `StepUpCheck` (in Symfony, the session's step-up, within `step_up.window`), and a refusal carries a `StepUpRemedy`, or a `WaitRemedy` after a recovery. Without a `StepUpCheck`, it refuses them to everyone but the operator.
+- **Giving a strict ability or a super role takes a recent proof** of who one is (`StepUpForSensitiveChanges`), whatever permits the change: a role, a relation, a rule or an `AbilityPolicy`. That's giving one directly, a role that has one, a group with such a role, a role copied from one, a reset that gives one back, or a relation that gives one, directly or through what follows from it. So does setting or removing a security attribute, whoever's it is: what it gives is the rules' that read it, which can't be weighed. Taking never waits for a proof. It asks a `StepUpCheck` (in Symfony, the session's step-up, within `step_up.window`), and a refusal carries a `StepUpRemedy`, or a `WaitRemedy` after a recovery. Without a `StepUpCheck`, it refuses them to everyone but the operator.
 
 Both are forbids, `yorvoid.policy.no_escalation` and `yorvoid.policy.step_up`, and neither is optional, whatever permits the changes: an evaluator with the role permit or the relation permit but without both fails when it's built, and so does `Operations` with the role, group or relation changes (`PolicyChanges`, `GroupChanges`, `RelationChanges`) under an evaluator without both, or under an `Authorization` of your own, which can't be checked. So do attribute changes (`AttributeChanges`). The Symfony bundle adds them all.
 
@@ -259,7 +259,7 @@ They need `yorvoid.roles.manage`. Adding someone to a group gives them its roles
 
 ## Attributes
 
-Security attributes are what decisions may read about a principal (IDN-055), e.g. a department or a clearance, kept apart from profile data, which decisions never read. Their owner declares them in a service implementing `AttributeDeclarations` (`SecurityAttribute`: a namespaced name, a label, a type: string, integer, boolean or a list of strings). `SetAttribute` (`yorvoid.attribute.set`, ability `yorvoid.attributes.manage`) sets one or, with null, removes it. What an attribute decides is the application's rules', so nobody but the operator sets their own, setting anyone's takes a recent proof, and the ability is apart from managing accounts: no role has it until you give it, but a super role, since it isn't strict; the security log names the attribute, never its value. A deleted principal's attributes go.
+Security attributes are what decisions may read about a principal, e.g. a department or a clearance, kept apart from profile data, which decisions never read. Their owner declares them in a service implementing `AttributeDeclarations` (`SecurityAttribute`: a namespaced name, a label, a type: string, integer, boolean or a list of strings). `SetAttribute` (`yorvoid.attribute.set`, ability `yorvoid.attributes.manage`) sets one or, with null, removes it. What an attribute decides is the application's rules', so nobody but the operator sets their own, setting anyone's takes a recent proof, and the ability is apart from managing accounts: no role has it until you give it, but a super role, since it isn't strict; the security log names the attribute, never its value. A deleted principal's attributes go.
 
 A rule reads them through `Attributes`: the acting principal's (`principal()`), and the request's resource or environment (`resolve()`), which an `AttributeResolver` answers, e.g. whether a page is classified, or whether the request comes from the office. What isn't known throws `MissingAttribute`, and the decision is Indeterminate (`missing_data`), never a Permit. Any exception of yours implementing `MissingData` is read the same way.
 
@@ -397,7 +397,7 @@ What each element names:
 
 ### Why not
 
-`Policy::whyNot()` answers why an actor may not do something (AUZ-021): the decision and its explanation, the remedies, and what would permit it: the roles that have the ability in the realm, the super roles when it isn't strict, the relations to the resource that give it, and the forbids that held, which would refuse it whatever else changed. It never names who has those roles.
+`Policy::whyNot()` answers why an actor may not do something: the decision and its explanation, the remedies, and what would permit it: the roles that have the ability in the realm, the super roles when it isn't strict, the relations to the resource that give it, and the forbids that held, which would refuse it whatever else changed. It never names who has those roles.
 
 ```php
 use YorvoID\Core\Authorization\ResourceRef;
@@ -409,7 +409,7 @@ An actor asks about themselves. Asking about someone else in the realm takes `yo
 
 ### View-as
 
-An administrator can see the application as someone else sees it (AUZ-023), e.g. to check what a member may see. `ViewingAs` is that actor: it acts as the target, and the evaluator decides each request for the viewer and for the target, each as above, and intersects them. So the view never exceeds the viewer:
+An administrator can see the application as someone else sees it, e.g. to check what a member may see. `ViewingAs` is that actor: it acts as the target, and the evaluator decides each request for the viewer and for the target, each as above, and intersects them. So the view never exceeds the viewer:
 
 | Viewer | Target | View |
 |---|---|---|
@@ -467,7 +467,7 @@ In plain PHP, `Evaluator::builtIn(memo: new VersionMemo($clock))`, reset between
 - A decision that refuses is decided again, at the versions committed now: a refusal is recorded and acted on, so it's never pinned.
 - An operation, its consequences, a view as someone else and a batch never use it.
 
-So a role revoked by another process stops the next operation at once, and the next link shown within the max age: what a page shows can be that much older than what's committed. That's for showing only; an effect goes through an operation, or the guard (M3-3).
+So a role revoked by another process stops the next operation at once, and the next link shown within the max age: what a page shows can be that much older than what's committed. That's for showing only; an effect goes through an operation, or the guard.
 
 Give the evaluator and the cached stores one `DecisionScope`, so the stores read at the versions of the decision being judged, and the DBAL stores one `VersionStore`, so their versions are read together; in Symfony, the bundle does both. Without them, the stores read each version on its own: still correct, with more reads.
 
@@ -492,7 +492,7 @@ $relationStore = new CachedRelationStore(new DbalRelationStore($database, $versi
 $evaluator = Evaluator::builtIn($authority, $abilities, versions: [new PolicyVersion($policyStore), new RelationsVersion($relationStore)], scope: $scope);
 ```
 
-Given a shared PSR-6 pool, the cache keeps what was read for the other servers too, against the version it was read at. A change increments the version, so what was read before it is never read again, on any server; nothing waits for an entry to expire (D-10). Only data is kept, never decisions: those depend on the moment, the session's evidence and the attributes.
+Given a shared PSR-6 pool, the cache keeps what was read for the other servers too, against the version it was read at. A change increments the version, so what was read before it is never read again, on any server; nothing waits for an entry to expire. Only data is kept, never decisions: those depend on the moment, the session's evidence and the attributes.
 
 - **Keys** start with the installation's ID, then the realm: `yorvoid.v2.{installation}.{realm}.policy.{version}.assignments-{hash}`, where the hash is of the read's arguments, here the principal, so no two reads share an entry whatever their IDs hold. The ID is random, made by the migration and kept in the database (`Installation`), so installations sharing a pool never read each other's entries, though each has a realm "default" at version 1.
 - **A pool that fails** is passed over until the request ends, with a warning: the stores are read instead, slower and as correct.
@@ -518,7 +518,7 @@ What the decider allows is **Permit-offline**, a verdict of its own, not a Permi
 
 ### Offline limits
 
-How long a node may decide offline is measured by **elapsed time**, never the wall clock, so setting the clock back or forward can't stretch it (experimental, XP-14):
+How long a node may decide offline is measured by **elapsed time**, never the wall clock, so setting the clock back or forward can't stretch it (experimental):
 
 - **`Elapsed`** gives a mark (`Instant`) and, later, the nanoseconds since it. It has no "now": decisions still read the PSR clock. It returns null, never a guess or a negative duration, for a mark of another boot, of another process where marks are per process, or ahead of now.
 - **`BootTime`** is the one to use. On Linux it reads `/proc/uptime` with the boot's ID, so time the machine spends suspended counts. PHP's `hrtime()` doesn't count it (it reads `CLOCK_MONOTONIC`), so `BootTime` doesn't use it. Without `/proc`, marks are per process, for development only: under PHP-FPM every worker has its own, so each refuses the others' marks. `BootTime::boots()` says which it is.
@@ -538,16 +538,16 @@ $offline = new WithinOfflineLimit($decider, new BootTime(), static fn (Request $
 
 ## Ordered conditions
 
-A rule may depend on a fact on an ordered scale, e.g. a readiness level, with `OrderedConditions` (experimental, XP-15):
+A rule may depend on a fact on an ordered scale, e.g. a readiness level, with `OrderedConditions` (experimental):
 
 - **The fact** is an `OrderedFact` on a declared scale: `OrderedFact::known('readiness', 0, 3, $level)`, or `OrderedFact::unknown('readiness', 0, 3, $lastKnown)` when it isn't known now. **Higher is worse:** a scale that runs the other way (DEFCON 1 is the most severe) is mapped so that it does.
 - **The condition** is `OrderedCondition::atLeast($k)` or `atMost($k)`. `$conditions->forbid($fact, $condition, $detail)` refuses when it holds; `$conditions->permit(...)` permits when the requirement is met. Both answer as a rule does.
 - **By default, an unknown fact is missing data:** the rule can't tell, and the decision is Indeterminate (`missing_data`), as for any unknown.
 - **Pessimistic** (`new OrderedConditions(pessimistic: true)`; in Symfony, `ordered_conditions.pessimistic: true`), an unknown fact is decided at its worst, by two views taken from two requirements:
-  - **A forbid** applies if it applies at any value from the last known one up to the scale's highest (XP-15). This view assumes the fact hasn't fallen below its last known value while unknown.
-  - **A requirement** counts as unmet unless every value of the scale meets it (RDY-04: "a requirement satisfied by readiness counts as unmet"). This view assumes nothing, so assuming the worst is never a reason to meet one.
+  - **A forbid** applies if it applies at any value from the last known one up to the scale's highest. This view assumes the fact hasn't fallen below its last known value while unknown.
+  - **A requirement** counts as unmet unless every value of the scale meets it ("a requirement satisfied by readiness counts as unmet"). This view assumes nothing, so assuming the worst is never a reason to meet one.
   - **The asymmetry is deliberate:** each side is as strict as its requirement asks.
-- **A Deny with no history is the point:** pessimistic, an unknown fact with no last known value gives a Deny under a forbid on any value of the scale, not Indeterminate. That's deliberate (RDY-04), not a bug to fix.
+- **A Deny with no history is the point:** pessimistic, an unknown fact with no last known value gives a Deny under a forbid on any value of the scale, not Indeterminate. That's deliberate, not a bug to fix.
 
 ```php
 use YorvoID\Core\Authorization\OrderedFact;

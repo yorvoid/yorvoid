@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization\DecisionLog;
 
 /**
- * What a decision does when its record can't be written (AUD-006, AU-5). Either way the audit alert is
+ * What a decision does when its record can't be written (AU-5). Either way the audit alert is
  * raised ({@see \YorvoID\Core\Log\Event\AuditFailed}). The security log isn't concerned: an entry that
  * can't be written always fails the change it describes.
  *

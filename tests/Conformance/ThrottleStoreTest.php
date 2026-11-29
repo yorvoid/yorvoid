@@ -10,7 +10,7 @@ use YorvoID\Tests\Support\DatabaseTestCase;
 use YorvoID\Throttle\ThrottleStore;
 
 /**
- * Every ThrottleStore keeps the same promises (PLT-025).
+ * Every ThrottleStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class ThrottleStoreTest extends DatabaseTestCase

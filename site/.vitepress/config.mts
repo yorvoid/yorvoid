@@ -5,7 +5,7 @@ import { defineConfig } from 'vitepress';
 const repository = 'https://github.com/yorvoid/yorvoid';
 
 /**
- * YorvoID's documentation site (PLT-088). The pages are docs/, as they read on GitHub; this only
+ * YorvoID's documentation site. The pages are docs/, as they read on GitHub; this only
  * arranges them: tutorials per kind of application, how-to recipes, concepts, reference, guarantees.
  */
 export default defineConfig({

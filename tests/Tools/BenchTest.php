@@ -27,7 +27,7 @@ final class BenchTest extends TestCase
     }
 
     /**
-     * The gate measures without durability, main with it (M2-8, step 2): any of the three settings
+     * The gate measures without durability, main with it (step 2): any of the three settings
      * otherwise, or missing, fails the run.
      */
     public function testMeasuresOnlyWithTheDurabilityItsModeNeeds(): void

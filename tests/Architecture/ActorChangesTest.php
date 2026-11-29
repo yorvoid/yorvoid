@@ -8,10 +8,10 @@ use PHPUnit\Framework\TestCase;
 use YorvoID\Core\Authorization\Evaluator;
 
 /**
- * The evaluator keeps why an actor isn't proven beside the request (D-45). A request made for another
+ * The evaluator keeps why an actor isn't proven beside the request. A request made for another
  * actor, by by() or withActor(), is a new key, without it, unless the method that makes it is provenAs(),
  * which proves the actor, or copies the reason. A view-as lost it once: its sides were judged as if the
- * viewer were proven. Until the reason is a field of the Request, which by() copies (before M3-8), this
+ * viewer were proven. Until the reason is a field of the Request, which by() copies, this
  * reads every method of the evaluator for it.
  */
 final class ActorChangesTest extends TestCase

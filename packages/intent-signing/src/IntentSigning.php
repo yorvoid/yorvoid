@@ -22,12 +22,12 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * The console's side of signed intents (INT-010…012): sending a signed-in person to sign an intent the
+ * The console's side of signed intents: sending a signed-in person to sign an intent the
  * verifier prepared, and recording what became of it. The person signs on the signing page, at the
  * signing origin the privileged side serves (SigningPages): the console never sees the signature, and
  * shows nothing to sign.
  *
- * - Each request is limited per principal (20 an hour by default; T-INT-3), and recorded.
+ * - Each request is limited per principal (20 an hour by default), and recorded.
  * - Each result the verifier sends back is recorded; an operation that ran is announced with
  *   SignedOperationRan, for the notification through a channel the console doesn't control.
  *
@@ -53,8 +53,7 @@ final readonly class IntentSigning
 
     /**
      * Records that the session's principal is sent to sign an intent the verifier prepared: then send
-     * them to the signing page, SigningPages::url(). Ask only in response to the person's own action
-     * (T-INT-3).
+     * them to the signing page, SigningPages::url(). Ask only in response to the person's own action.
      *
      * @throws Throttled When the principal was asked too often
      */
@@ -96,7 +95,7 @@ final readonly class IntentSigning
     {
         $details = ['operation' => $intent->action, 'principal' => (string) $session->principalId, ...$details];
 
-        // A refused signature changed nothing: it's an attempt, outside the chain (D-42).
+        // A refused signature changed nothing: it's an attempt, outside the chain.
         Outcome::Success === $outcome
             ? $this->log->record($session->realm, $action, $outcome, $origin, $session->principalId, 'intent', $intent->nonce, $details)
             : $this->log->attempt($session->realm, $action, $outcome, $origin, $session->principalId, 'intent', $intent->nonce, $details);

@@ -17,7 +17,7 @@ use YorvoID\Passkeys\Flow\PasskeyFlows;
 
 /**
  * A refusal as a person is shown it: what it was, and what would satisfy it, each with what to do if
- * there's something to do now (M2-10). A Deny's reason and an Indeterminate's reasons stay in the log:
+ * there's something to do now. A Deny's reason and an Indeterminate's reasons stay in the log:
  * which rule refused would describe the policy to whoever asks.
  *
  * Waits come first, and while there's one, a step-up has no button: a proof made during the wait would

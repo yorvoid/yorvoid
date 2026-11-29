@@ -155,7 +155,7 @@ jobs:
           GIT_TOKEN: ${{ steps.token.outputs.token }}
 
   # After a version tag is split, or when run by hand for a tag: whether its packages install together
-  # from Packagist, as an application gets them (ADR-0005). It waits for Packagist to list the version.
+  # from Packagist, as an application gets them. It waits for Packagist to list the version.
   installs:
     name: Install the release from Packagist
     needs: split

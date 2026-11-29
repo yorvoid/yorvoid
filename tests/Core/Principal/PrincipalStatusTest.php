@@ -16,7 +16,7 @@ use YorvoID\Testing\Ids;
 final class PrincipalStatusTest extends TestCase
 {
     /**
-     * Every change IDN-004 allows, and no other: invited → active ⇄ suspended, and each of them → deleted.
+     * Every change of status allowed, and no other: invited → active ⇄ suspended, and each of them → deleted.
      */
     public function testAllowsExactlyTheSpecifiedChanges(): void
     {

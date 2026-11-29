@@ -8,7 +8,7 @@ use YorvoID\Core\Crypto\CryptoMode;
 use YorvoID\Core\Crypto\CryptoPolicy;
 
 /**
- * Which crypto mode is configured, and what OpenSSL offers (CRY-01): its version, whether only a FIPS
+ * Which crypto mode is configured, and what OpenSSL offers: its version, whether only a FIPS
  * provider is active, whether the kernel runs in FIPS mode. Available isn't approved: whether the
  * provider is validated is for the operator to check against its certificate.
  *

@@ -8,7 +8,7 @@ use Psr\EventDispatcher\StoppableEventInterface;
 
 /**
  * An "-ing" event, dispatched inside the operation's transaction before it takes effect, which a listener
- * can cancel (PLT-042): e.g. refuse a sign-in during maintenance, or refuse linking an account from
+ * can cancel: e.g. refuse a sign-in during maintenance, or refuse linking an account from
  * outside the organisation. Cancelling stops the other listeners and rolls the operation back.
  *
  * The reason is for the person who tried; the application decides how to show it.

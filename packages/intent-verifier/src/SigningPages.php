@@ -11,7 +11,7 @@ use Twig\Loader\FilesystemLoader;
  * The signing pages, served by the privileged side at the signing origin (e.g. https://sign.example.com),
  * never by the console: the only place an owner's signing passkeys are used, and the only view of what
  * they sign. Each page is built from the verifier's own copy of the intent, so the console can neither
- * show one thing and have another signed, nor ask for a signature itself (T-INT-3).
+ * show one thing and have another signed, nor ask for a signature itself.
  *
  * - /intents/{nonce}: the operation, every parameter in full, and the host's summary; signing it runs it
  *   (the $run closure), then the browser goes back to the console. Key changes, their cancellations and

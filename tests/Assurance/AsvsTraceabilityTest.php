@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * The ASVS traceability file (QA-002) keeps its own rules: every one of the standard's 345
+ * The ASVS traceability file keeps its own rules: every one of the standard's 345
  * requirements is listed once; a covered or partly covered one names tests that exist; one left to
  * the application names a docs page that exists; partly covered and not applicable ones say why.
  * (That the IDs match the official list is checked against OWASP's file by assurance/check-asvs.php.).

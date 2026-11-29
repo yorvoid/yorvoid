@@ -7,7 +7,7 @@ namespace YorvoID\Core\Exception;
 /**
  * A mistake in how an application uses or configures YorvoID, as opposed to something an end user did.
  *
- * Its message says what went wrong, how to fix it, and where the documentation explains it (PLT-085),
+ * Its message says what went wrong, how to fix it, and where the documentation explains it,
  * so the developer who sees it in a log or a stack trace can act on it without searching. Never shown
  * to end users.
  *

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * After a release: whether its packages install together from Packagist, as an application gets them
- * (ADR-0005). It installs every package Split pushes (.github/split.json) at that version into an empty
+ * After a release: whether its packages install together from Packagist, as an application gets them.
+ * It installs every package Split pushes (.github/split.json) at that version into an empty
  * project with Composer, and tries again until it does or 30 minutes have passed.
  *
  *   php tools/release/installs.php v0.4.0

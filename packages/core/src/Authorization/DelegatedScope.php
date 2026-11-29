@@ -9,7 +9,7 @@ use YorvoID\Core\Operation\DelegationId;
 use YorvoID\Core\Principal\PrincipalId;
 
 /**
- * What a valid chain of delegations lets its delegate do, now (06 §5.3): its leaf's actions, still
+ * What a valid chain of delegations lets its delegate do, now: its leaf's actions, still
  * delegable to the delegate, on its leaf's resources, for its purposes, inside its window, for its task,
  * with the proof it asks; and whose authority it is. The evaluator matches a request against it, and
  * decides the same request for the root: the actor never does more than the root may now.

@@ -8,7 +8,7 @@ use YorvoID\Core\Authorization\DecisionLog\DecisionRecord;
 
 /**
  * A decision record was written: an operation's decision, an ability's that was recorded, a refusal or
- * a failed attempt (D-42). For a SIEM, or the application's own audit: refusals and failed attempts
+ * a failed attempt. For a SIEM, or the application's own audit: refusals and failed attempts
  * aren't entries of the security log, so SecurityLogEntryRecorded doesn't carry them.
  *
  * Dispatched once the record is written: a refusal or an attempt waits for the end of the caller's

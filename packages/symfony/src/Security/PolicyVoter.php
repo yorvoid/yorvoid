@@ -49,7 +49,7 @@ final class PolicyVoter extends Voter
         [$resource, $object] = SubjectOf::isGranted($subject, $attribute);
         $decision = $this->policy->decide($this->session->get() ?? new Anonymous(), $attribute, $this->realm, $resource, $this->origins->of(), $object);
         // The reason stays in the decision log: Symfony shows the vote's in its exception's message, and which
-        // rule refused would describe the policy (L-9). A recorded decision is found by its ID.
+        // rule refused would describe the policy. A recorded decision is found by its ID.
         $vote?->addReason(null === $decision->hash ? \sprintf('YorvoID: %s.', $decision->verdict->name) : \sprintf('YorvoID: %s (decision %s).', $decision->verdict->name, $decision->id));
 
         return $decision->permits();

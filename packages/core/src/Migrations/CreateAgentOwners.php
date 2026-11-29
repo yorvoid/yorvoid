@@ -11,7 +11,7 @@ use YorvoID\Core\Storage\Migration\MigrationContext;
 use YorvoID\Core\Storage\SqlPlatform;
 
 /**
- * An agent's owner and profile (AGT-001): nullable columns on principals, and an index to find an
+ * An agent's owner and profile: nullable columns on principals, and an index to find an
  * owner's agents. No foreign key: principals are never removed (a deletion keeps a tombstone), so one
  * would refuse nothing. Refusing to delete an owner of agents is the decision's, and the handler's
  * under the realm's lock.

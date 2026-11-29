@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// yorvoid/intent-signing's messages in English, ICU MessageFormat. Message IDs are stable (PLT-050); change the
+// yorvoid/intent-signing's messages in English, ICU MessageFormat. Message IDs are stable; change the
 // wording through your own translations, never by editing this file.
 
 return [

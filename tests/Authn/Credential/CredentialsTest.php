@@ -65,7 +65,7 @@ use YorvoID\Tests\Support\Stack;
 use YorvoID\Tests\Support\TestOperations;
 
 /**
- * The credential registry on every implementation (IDN-013, ATN-005, ATN-027, SES-006).
+ * The credential registry on every implementation.
  */
 final class CredentialsTest extends DatabaseTestCase
 {
@@ -116,7 +116,7 @@ final class CredentialsTest extends DatabaseTestCase
 
         $this->clock->sleep(1);
 
-        // Before a passkey's ceremony begins: the operation that adds it is decided with the same requirement (G-8).
+        // Before a passkey's ceremony begins: the operation that adds it is decided with the same requirement.
         try {
             $credentials->requireStepUp($session, 'yorvoid.credential.add');
             self::fail('A session that proved nothing recently changed how its principal signs in.');
@@ -155,7 +155,7 @@ final class CredentialsTest extends DatabaseTestCase
         Permits::call($credentials->add(...), new AddCredential(new Realm('acme'), CredentialKind::Passkey, 'Laptop'), new Origin(OriginKind::Web), $recovered);
 
         $remedies = $this->refused(new RemoveCredential(new Realm('acme'), $phone->id), $recovered, 'A recovery code\'s proof removed a passkey.');
-        self::assertEquals([new StepUpRemedy(Duration::minutes(5), phishingResistant: true, operation: 'yorvoid.credential.remove')], $remedies, 'A refused decision, with what would satisfy it (G-8).');
+        self::assertEquals([new StepUpRemedy(Duration::minutes(5), phishingResistant: true, operation: 'yorvoid.credential.remove')], $remedies, 'A refused decision, with what would satisfy it.');
 
         self::assertCount(2, $credentials->of(new Realm('acme'), $owner->principalId));
         $this->decided(new RemoveCredential(new Realm('acme'), $phone->id), $owner);
@@ -503,7 +503,7 @@ final class CredentialsTest extends DatabaseTestCase
     }
 
     /**
-     * Runs the command as the session through Operations, which decides its step-up (G-8).
+     * Runs the command as the session through Operations, which decides its step-up.
      *
      * @param Command<mixed> $command
      */

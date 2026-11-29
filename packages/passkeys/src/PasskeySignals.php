@@ -6,7 +6,7 @@ namespace YorvoID\Passkeys;
 
 /**
  * What the browser tells the person's passkey provider about their account, through the WebAuthn
- * signal API (ATN-008): which of its passkeys still work here, and the name to show for them. The
+ * signal API: which of its passkeys still work here, and the name to show for them. The
  * browser client sends both after signing in and after adding a passkey.
  *
  * @api

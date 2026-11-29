@@ -8,7 +8,7 @@ use YorvoID\Core\Realm;
 
 /**
  * The realms' versions of what decisions read, one counter per realm and source, e.g. "policy" and
- * "relations" (D-44): the stores that hold authority bump their source's in the transaction of each
+ * "relations": the stores that hold authority bump their source's in the transaction of each
  * change, and a decision reads every source's at once, in one statement. A source never bumped is at 0.
  *
  * @spi

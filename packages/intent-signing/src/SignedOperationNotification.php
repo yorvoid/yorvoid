@@ -8,7 +8,7 @@ use YorvoID\IntentSigning\Event\SignedOperationRan;
 use YorvoID\Notifications\SecurityNotifications;
 
 /**
- * Emails the principal after each operation they signed ran (INT-012), with its summary in their
+ * Emails the principal after each operation they signed ran, with its summary in their
  * language and "This wasn't me": register it as a listener of SignedOperationRan.
  *
  * @api

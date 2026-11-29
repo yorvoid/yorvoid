@@ -31,7 +31,7 @@ use YorvoID\Tests\Support\DatabaseTestCase;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Fault injection (XP-02): a store that can't be reached makes a decision Indeterminate with the reason
+ * Fault injection: a store that can't be reached makes a decision Indeterminate with the reason
  * store_unreachable, told apart from contention, errors and missing data.
  */
 final class StoreReachabilityTest extends DatabaseTestCase

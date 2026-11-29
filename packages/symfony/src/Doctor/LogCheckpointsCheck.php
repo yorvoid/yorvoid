@@ -10,7 +10,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Symfony\Key\KeyFiles;
 
 /**
- * Whether the security log's checkpoints are taken (AUD-003): without them, someone who can write the
+ * Whether the security log's checkpoints are taken: without them, someone who can write the
  * database can cut entries off the end, or rewrite the chain, unnoticed. Outside development only.
  *
  * @internal

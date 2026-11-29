@@ -11,7 +11,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\Race;
 
 /**
- * What every SecurityLogStore keeps among processes at the same moment (PLT-025): appends never fork a
+ * What every SecurityLogStore keeps among processes at the same moment: appends never fork a
  * realm's chain, each entry gets its own number and links to the one before, and lock() makes changes
  * that depend on what the realm holds take turns.
  *

@@ -35,10 +35,10 @@ use YorvoID\Core\Secret;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * Recovery links issued by an operator (ATN-033): someone with access to the server (and so the final
+ * Recovery links issued by an operator: someone with access to the server (and so the final
  * authority anyway) gives a person who lost access a short-lived link. Opening it ends all of their
  * sessions, since whoever else had one may be why they lost access, starts the cool-down, and starts a
- * new session (ATN-029). Each use is announced with RecoveryLinkUsed, for a notification.
+ * new session. Each use is announced with RecoveryLinkUsed, for a notification.
  *
  * A recovery link is a one-time token for the purpose "yorvoid.recovery_link", not bound to an email
  * address: the operator hands it over directly.
@@ -117,7 +117,7 @@ final readonly class RecoveryLinks implements OperationHandler
             }
 
             $permit->about($used->principalId);
-            // Once the link names its principal: two recoveries of one account at once take turns (D-52).
+            // Once the link names its principal: two recoveries of one account at once take turns.
             $this->principals->lock($realm, $used->principalId);
             $permit->cause($this->sessions->endAll(...), new EndSessions($realm, $used->principalId, SessionEndReason::Recovered), $origin, $used->principalId);
             $permit->cause($this->stepUp->startCoolDown(...), new StartCoolDown($realm, $used->principalId), $origin);

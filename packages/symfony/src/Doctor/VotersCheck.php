@@ -6,7 +6,7 @@ namespace YorvoID\Symfony\Doctor;
 
 /**
  * Which of the application's Symfony voters the bundle wrapped: none of them can grant a declared
- * ability, whatever the access decision strategy (M-7), and their refusals count where it weighs them.
+ * ability, whatever the access decision strategy, and their refusals count where it weighs them.
  *
  * @internal
  */

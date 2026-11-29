@@ -40,11 +40,11 @@ A ring with no active key, or more than one, is refused when it's loaded.
 
 In code, each step is a new ring: `$ring->with(SigningKey::generate('2026-11', KeyStatus::VerifyOnly))`, `$ring->activating('2026-11')`, `$ring->without('2026-10')`; `$ring->toFile($path)` writes it for its owner only, replacing the old file at once. With the Symfony bundle, `yorvoid:keys:rotate` takes the next step each time it runs and says what comes next; its first run creates the ring (see [Symfony](symfony.md#console-commands)).
 
-What's in flight doesn't notice a rotation: what the old key signed verifies until the old key is removed, and sessions and one-time tokens are random secrets kept as hashes, not signatures. Intents are signed by people's passkeys, and the verifier's keys rotate by intents ([signed intents](signed-intents.md)); an intent prepared before a rotation is signed by whichever key the verifier has then. Tests keep all of this so (OPS-045).
+What's in flight doesn't notice a rotation: what the old key signed verifies until the old key is removed, and sessions and one-time tokens are random secrets kept as hashes, not signatures. Intents are signed by people's passkeys, and the verifier's keys rotate by intents ([signed intents](signed-intents.md)); an intent prepared before a rotation is signed by whichever key the verifier has then. Tests keep all of this so.
 
 ## A ring for each realm
 
-By default every realm signs with the one ring. Where realms are tenants that mustn't share keys (one's rotation or compromise mustn't touch another's, and a tenant that leaves takes its keys), give each realm a ring of its own (D-40):
+By default every realm signs with the one ring. Where realms are tenants that mustn't share keys (one's rotation or compromise mustn't touch another's, and a tenant that leaves takes its keys), give each realm a ring of its own:
 
 ```php
 use YorvoID\Core\Key\KeyRing;

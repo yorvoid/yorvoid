@@ -11,7 +11,7 @@ use YorvoID\PhpstanRules\StoreCallRule;
 use YorvoID\PhpstanRules\YorvoIDCode;
 
 /**
- * The rule for an application's code (AR-01): a planted call to a store fails, a decorator and YorvoID's
+ * The rule for an application's code: a planted call to a store fails, a decorator and YorvoID's
  * store contracts may call one. In a process of its own, as the repository's own rules' tests.
  *
  * @extends RuleTestCase<StoreCallRule>

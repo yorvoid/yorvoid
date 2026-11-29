@@ -9,9 +9,9 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * An authentication session, kept server-side (SES-001): whose it is, how they proved it, on what
+ * An authentication session, kept server-side: whose it is, how they proved it, on what
  * device, and until when. The client holds only its token; the application's own PHP session holds
- * only that token (SES-008).
+ * only that token.
  *
  * @api
  */

@@ -12,8 +12,8 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * Holds a principal's sensitive operations for the configured cool-down, after an account recovery
- * (ATN-029). Only a recovery causes it: RecoverWithCode, RedeemRecoveryCode and UseRecoveryLink.
+ * Holds a principal's sensitive operations for the configured cool-down, after an account recovery.
+ * Only a recovery causes it: RecoverWithCode, RedeemRecoveryCode and UseRecoveryLink.
  *
  * @implements Command<void>
  *

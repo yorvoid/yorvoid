@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * Runs the benchmarks (M2-8): every public bench*() method of the tools/bench/*Bench.php classes, in one
+ * Runs the benchmarks: every public bench*() method of the tools/bench/*Bench.php classes, in one
  * process, each measured as its #[Measure] says (the method's, else the class's):
  *
  *   php tools/bench/run.php --out=var/bench/run.json [--filter=Class::subject] [--iterations=N]

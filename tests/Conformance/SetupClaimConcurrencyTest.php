@@ -28,8 +28,8 @@ use YorvoID\Tests\Support\Permits;
 use YorvoID\Throttle\Throttle;
 
 /**
- * A setup code claims a realm only while it has no active principal (ATN-034), also when another
- * principal is created at the same moment, e.g. by an invitation accepted (architecture audit A-10).
+ * A setup code claims a realm only while it has no active principal, also when another
+ * principal is created at the same moment, e.g. by an invitation accepted.
  * The claim asks, then pauses before it creates the owner; another principal is created in that pause.
  * Either the claim made the realm's first principal, or it was refused: never an owner after someone else.
  */

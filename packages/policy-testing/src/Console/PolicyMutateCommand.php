@@ -15,7 +15,7 @@ use YorvoID\PolicyTesting\PolicyResult;
 use YorvoID\PolicyTesting\PolicySuite;
 
 /**
- * Breaks the policy one change at a time and reports what no case catches (AUZ-045); fails below the
+ * Breaks the policy one change at a time and reports what no case catches; fails below the
  * score asked for, or when a case fails on the policy itself. With --format=json, for CI.
  *
  * @internal

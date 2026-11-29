@@ -10,7 +10,7 @@ use YorvoID\Testing\Contract\RecoveryCodeStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every RecoveryCodeStore keeps the same promises (PLT-025).
+ * Every RecoveryCodeStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class RecoveryCodeStoreTest extends DatabaseTestCase

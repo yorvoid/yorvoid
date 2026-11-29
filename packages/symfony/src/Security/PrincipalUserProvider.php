@@ -14,7 +14,7 @@ use YorvoID\Core\Principal\Principals;
 use YorvoID\Core\Realm;
 
 /**
- * Loads the application's user for a principal ID (PLT-011): the user provider of a firewall whose
+ * Loads the application's user for a principal ID: the user provider of a firewall whose
  * people YorvoID signs in ("yorvoid" in security.yaml's providers). The user comes from
  * PrincipalUsers, so it's a PrincipalUser or the application's own, and is loaded again on every
  * request; a principal that isn't active any more isn't found.
@@ -35,7 +35,7 @@ final readonly class PrincipalUserProvider implements UserProviderInterface
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
-        // The request's session already loaded its principal, in the same request (PERF-07).
+        // The request's session already loaded its principal, in the same request.
         $held = $this->current?->principal();
         $principal = null !== $held && (string) $held->id === $identifier ? $held : (Id::isValid($identifier) ? $this->principals->get($this->realm, PrincipalId::fromString($identifier)) : null);
 

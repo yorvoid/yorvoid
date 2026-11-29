@@ -12,7 +12,7 @@ use YorvoID\Core\Storage\RetryableConflict;
 /**
  * A request whose work conflicted with another transaction, and wasn't YorvoID's to run again (it ran
  * in the application's own transaction), or conflicted every time: 503 with Retry-After, which a client
- * may try again on. Nothing of it was committed (D-52).
+ * may try again on. Nothing of it was committed.
  *
  * @internal
  */

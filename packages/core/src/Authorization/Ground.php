@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * What an element's truth rests on (AUZ-020), for explainers to build their own text from: a role and
+ * What an element's truth rests on, for explainers to build their own text from: a role and
  * how it has the ability, a relation, a rule, an attribute (by name, never its value), evidence, or the
  * actor's authority. Not prose: the truth's detail is the text for developers.
  *

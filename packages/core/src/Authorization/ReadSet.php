@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * What a decision read (D-44): each source's version, read before the elements judged, and the sources
+ * What a decision read: each source's version, read before the elements judged, and the sources
  * that changed while they judged. A decision that read a moved source read data at least as new as its
  * versions, never older; whatever acts on it checks again, so it's never wrong in the dangerous direction.
  *

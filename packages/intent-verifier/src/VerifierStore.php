@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * Where the verifier keeps its state (INT-007, INT-009): itself, surviving restarts.
+ * Where the verifier keeps its state: itself, surviving restarts.
  *
  * Use FileVerifierStore (InMemoryVerifierStore in tests). One of your own must pass yorvoid/testing's
  * VerifierStoreContract and VerifierStoreConcurrencyContract, and keep the state out of the console's

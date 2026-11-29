@@ -1,6 +1,6 @@
 # The development image: PHP's command line with the extensions YorvoID and its tools need.
 # YorvoID is a library, so there is no web server; tests and tools run in this container.
-# Pinned by digest, so a build is the same until Dependabot proposes the next one (STATIC-08).
+# Pinned by digest, so a build is the same until Dependabot proposes the next one.
 # Every supported PHP version is a stage; PHP_VERSION picks one (8.5 for development, 8.4 in CI's job
 # for the oldest versions YorvoID supports). Dependabot proposes each stage's next patch and digest.
 ARG PHP_VERSION=8.5

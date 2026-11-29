@@ -16,8 +16,7 @@ use PHPStan\Type\Type;
 /**
  * Refuses an @api class whose surface names an @internal class: a parameter, a return type or a
  * property, native or in the docblock. The compatibility promise covers the @api class, so
- * integrators would depend on a class the promise lets change in any release (architecture audit
- * A-1). A member that is itself @internal, like a constructor only the container calls, is outside
+ * integrators would depend on a class the promise lets change in any release. A member that is itself @internal, like a constructor only the container calls, is outside
  * the promise and may.
  *
  * @implements Rule<InClassNode>

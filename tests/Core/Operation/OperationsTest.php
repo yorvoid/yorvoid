@@ -73,7 +73,7 @@ final class OperationsTest extends TestCase
 
     /**
      * A principal YorvoID verified acts only in what that causes: an application can't run an operation as
-     * anyone by naming them (D-45, L-4; verify-1's forged administrator).
+     * anyone by naming them (verify-1's forged administrator).
      */
     public function testAnActingPrincipalRunsNoOperation(): void
     {
@@ -84,7 +84,7 @@ final class OperationsTest extends TestCase
     }
 
     /**
-     * Only YorvoID's own work is the System, which the operator acts as from anywhere (ARC-0016).
+     * Only YorvoID's own work is the System, which the operator acts as from anywhere.
      */
     public function testOnlyYorvoIDMakesASystemOrigin(): void
     {
@@ -99,7 +99,7 @@ final class OperationsTest extends TestCase
 
     /**
      * An origin read back from a record is for reading: as an operation's origin, it makes nobody the
-     * operator, System or not (D-45, R1).
+     * operator, System or not.
      */
     public function testARestoredOriginMakesNobodyTheOperator(): void
     {
@@ -201,7 +201,7 @@ final class OperationsTest extends TestCase
         self::assertSame('acme.badge.record', $consequence->operation);
         self::assertSame(AuthorizedBy::Consequence, $consequence->basis);
         self::assertSame($permit, $consequence->parent);
-        self::assertNotSame($permit->decisionId, $consequence->decisionId, 'A consequence has a decision of its own, under its parent\'s (D-50).');
+        self::assertNotSame($permit->decisionId, $consequence->decisionId, 'A consequence has a decision of its own, under its parent\'s.');
         self::assertSame($operator, $consequence->actor);
     }
 
@@ -518,7 +518,7 @@ final class OperationsTest extends TestCase
         try {
             $this->operations($policy)->run($command, $actor, $origin);
         } catch (NotPermitted $refused) {
-            // A refusal changes nothing: the chain has no entry, its decision record is its trace (D-42).
+            // A refusal changes nothing: the chain has no entry, its decision record is its trace.
             self::assertSame([], array_filter($this->entries(), static fn (LogEntry $entry): bool => $refused->operation === $entry->action), 'The refusal is in the chain.');
             self::assertSame($refused->operation, $this->record($refused->decision)->name);
             self::assertSame([], $this->badges->permits, 'Nothing ran.');

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Policy;
 
 /**
- * A realm's changes to the declared defaults (AUZ-002): roles given an ability they don't have by
+ * A realm's changes to the declared defaults: roles given an ability they don't have by
  * default, and roles that lost one they have by default. Only differences are kept: giving a role back
  * an ability it has by default leaves nothing, so a change of the defaults later still reaches every
  * role nobody changed. Lists are sorted, so equal changes are equal however they were made.

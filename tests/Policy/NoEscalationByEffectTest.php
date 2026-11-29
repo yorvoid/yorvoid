@@ -32,8 +32,8 @@ use YorvoID\Tests\Policy\Fixtures\StubStepUpCheck;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * M2-13: no-escalation weighs a change by what it does, not by what it says. The attacks of the
- * authz audit (H-1, H-2, M-3, M-6) are kept as regression tests.
+ * No-escalation weighs a change by what it does, not by what it says. The attacks of the
+ * authz audit are kept as regression tests.
  */
 final class NoEscalationByEffectTest extends DatabaseTestCase
 {
@@ -50,7 +50,7 @@ final class NoEscalationByEffectTest extends DatabaseTestCase
         $world->asOperator(new AddGroupMember($world->realm, 'admins', self::subject($admin)));
         $mine = GroupRelations::members('mine');
 
-        // H-1: a raw relation joins no group, nor puts one within another, nor takes anyone out.
+        // A raw relation joins no group, nor puts one within another, nor takes anyone out.
         $raw = [
             new AddRelation($world->realm, GroupRelations::group('admins'), GroupRelations::MEMBER, self::subject($manager)),
             new AddRelation($world->realm, GroupRelations::group('admins'), GroupRelations::MEMBER, $mine),
@@ -93,7 +93,7 @@ final class NoEscalationByEffectTest extends DatabaseTestCase
         $mine = new ResourceRef('page', 'mine');
         $victim = new ResourceRef('page', 'victim');
 
-        // H-2, the relations half: the relater's view of the drafts of its own page would follow to the victim.
+        // The relations half: the relater's view of the drafts of its own page would follow to the victim.
         $relater = $this->manager($world);
         $world->asOperator(new AddRelation($world->realm, $mine, 'editor', self::subject($relater)));
         $this->refused($world, $relater, new AddRelation($world->realm, $victim, 'parent', new Subject($mine)), 'They\'d change what they don\'t hold themselves on page:victim: acme.pages.view_drafts.');
@@ -197,7 +197,7 @@ final class NoEscalationByEffectTest extends DatabaseTestCase
         $roles = $this->manager($world, 'member');
         $x = new ResourceRef('page', 'x');
 
-        // M-6: the super role of every admin.
+        // The super role of every admin.
         $world->asOperator(new CreateGroup($world->realm, 'admins', 'Admins'));
         $world->asOperator(new AssignGroupRole($world->realm, 'admins', 'admin'));
         $this->refused($world, $roles, new DeleteGroup($world->realm, 'admins'), '"admin" is a super role: only someone with one gives it or takes it.');
@@ -242,7 +242,7 @@ final class NoEscalationByEffectTest extends DatabaseTestCase
         $accounts = $world->principal('member');
         $other = $world->principal();
 
-        // M-3: not even to remove one.
+        // Not even to remove one.
         foreach (['research', null] as $value) {
             $this->refused($world, $attributes, new SetAttribute($world->realm, self::id($attributes), 'acme.department', $value), 'Nobody sets their own security attributes.');
         }

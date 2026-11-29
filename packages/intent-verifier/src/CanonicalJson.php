@@ -7,7 +7,7 @@ namespace YorvoID\IntentVerifier;
 /**
  * The JSON Canonicalization Scheme (RFC 8785) for the values intents hold: objects, lists, strings,
  * integers, booleans and null. One value has exactly one encoding, so a signature over it means one
- * thing (T-INT-5).
+ * thing.
  *
  * Within that subset the encoding is RFC 8785's exactly: no whitespace, object members sorted by the
  * UTF-16 code units of their names, strings escaped as ECMAScript does. Numbers other than integers
@@ -77,7 +77,7 @@ final class CanonicalJson
         $sorted = [];
 
         foreach (array_keys($members) as $name) {
-            // Checked before sorting: a name that isn't UTF-8 would sort as another (FUZZ-07).
+            // Checked before sorting: a name that isn't UTF-8 would sort as another.
             if (!mb_check_encoding((string) $name, 'UTF-8')) {
                 throw new ConfigurationError('A member\'s name isn\'t UTF-8.');
             }

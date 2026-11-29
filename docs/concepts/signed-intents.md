@@ -55,10 +55,10 @@ $verifier = new Verifier(
 );
 ```
 
-- **The policy lists every operation** the verifier runs, with its parameters and their types (strings, integers, booleans), and whether it needs a signature. An operation that isn't listed isn't run, and one with other parameters isn't prepared (INT-008). A string holds only what a person can see on the signing page: no control or format characters (zero-width, bidirectional), no private-use or unassigned ones, no line breaks. Key labels are held to the same rule.
-- **The state file** holds the keys, the changes to them waiting, the prepared intents and registrations, and the bootstrap secret's hash. Each change holds an exclusive lock, so processes take turns, and it survives restarts: a nonce works once, also across them (INT-009). It must be a regular file, not a link, owned by the verifier's user and readable by no one else (`chmod 600`); otherwise the verifier refuses it. So must the log. Keep the state in `FileVerifierStore` (`InMemoryVerifierStore` in tests). The state decides which keys sign, so a `VerifierStore` of your own must keep it on the verifier's side, out of the console's reach, with the checks the file store makes, and must pass `yorvoid/testing`'s `VerifierStoreContract` and `VerifierStoreConcurrencyContract`; a `VerifierLog` of your own must pass `VerifierLogContract`. The contracts can't test the console's reach: that part is yours to keep. At most 1,000 intents and registrations wait at once (`Verifier::MAX_WAITING`): expired ones make room, and another is refused (`Refusal::TooManyWaiting`).
+- **The policy lists every operation** the verifier runs, with its parameters and their types (strings, integers, booleans), and whether it needs a signature. An operation that isn't listed isn't run, and one with other parameters isn't prepared. A string holds only what a person can see on the signing page: no control or format characters (zero-width, bidirectional), no private-use or unassigned ones, no line breaks. Key labels are held to the same rule.
+- **The state file** holds the keys, the changes to them waiting, the prepared intents and registrations, and the bootstrap secret's hash. Each change holds an exclusive lock, so processes take turns, and it survives restarts: a nonce works once, also across them. It must be a regular file, not a link, owned by the verifier's user and readable by no one else (`chmod 600`); otherwise the verifier refuses it. So must the log. Keep the state in `FileVerifierStore` (`InMemoryVerifierStore` in tests). The state decides which keys sign, so a `VerifierStore` of your own must keep it on the verifier's side, out of the console's reach, with the checks the file store makes, and must pass `yorvoid/testing`'s `VerifierStoreContract` and `VerifierStoreConcurrencyContract`; a `VerifierLog` of your own must pass `VerifierLogContract`. The contracts can't test the console's reach: that part is yours to keep. At most 1,000 intents and registrations wait at once (`Verifier::MAX_WAITING`): expired ones make room, and another is refused (`Refusal::TooManyWaiting`).
 - **Restoring the state file from a backup** brings back intents that were signed since. Before it takes an intent, the verifier asks the log whether its nonce was used (`VerifierLog::usedNonce()`), so none is signed twice. Restore the state, never the log: the log must go on from where it was. A log of your own implements `usedNonce()` too.
-- **The log** records what was prepared, registered, verified and refused, and every change to the keys, as JSON lines in a hash chain: `isIntact()` tells whether an entry was changed or reordered (INT-010). Appending reads only its last line, and `isIntact()` a line at a time. `rotate($archive, $now)` moves the entries to an archive and starts the file again, linked to the archive's last entry: rotate it, e.g. monthly, and keep the archives. Someone who can write the file can still rewrite it whole; keep a copy elsewhere if that matters. The console keeps its side in YorvoID's security log.
+- **The log** records what was prepared, registered, verified and refused, and every change to the keys, as JSON lines in a hash chain: `isIntact()` tells whether an entry was changed or reordered. Appending reads only its last line, and `isIntact()` a line at a time. `rotate($archive, $now)` moves the entries to an archive and starts the file again, linked to the archive's last entry: rotate it, e.g. monthly, and keep the archives. Someone who can write the file can still rewrite it whole; keep a copy elsewhere if that matters. The console keeps its side in YorvoID's security log.
 
 ## The signing pages
 
@@ -122,35 +122,35 @@ $signing->request($session, $prepared->intent, $origin);
 return new RedirectResponse(SigningPages::url($config, $prepared));
 ```
 
-- **The intent** is the operation in canonical form (RFC 8785): action, parameters, audience, nonce, issued-at, expires-at (INT-001). The challenge is its domain-separated SHA-256 hash (INT-002), so one signature means one operation (T-INT-5).
+- **The intent** is the operation in canonical form (RFC 8785): action, parameters, audience, nonce, issued-at, expires-at. The challenge is its domain-separated SHA-256 hash, so one signature means one operation.
 - **The verifier keeps the intent** it prepared, under its nonce, and the signing page shows it from there: nobody can change the operation after it was prepared.
 - **A nonce works once**, signed or not: a refused attempt uses it up. Unsigned intents expire after 5 minutes (configurable); `purge()` forgets them. A nonce the verifier didn't make (not 24 base64url characters) is refused and logged by a short hash of it, whatever its size.
 - **The answer** must be a `webauthn.get` assertion from a signing origin exactly as configured, byte for byte, and not from a frame: what the WebAuthn library leaves unchecked, the verifier checks itself.
-- **User verification is required**, checked before anything else; the signature, origin, relying party and signature counter are checked by web-auth/webauthn-lib, against the verifier's own keys (INT-004).
-- **The algorithm** of the key that signed is recorded (INT-015).
+- **User verification is required**, checked before anything else; the signature, origin, relying party and signature counter are checked by web-auth/webauthn-lib, against the verifier's own keys.
+- **The algorithm** of the key that signed is recorded.
 - A refusal throws `IntentRefused`, with `$refusal` saying why; the signing page says it in words.
 
 Without the signing pages, `prepared($nonce)` gives an intent waiting to be signed, with its WebAuthn options, and `verify($nonce, $assertion)` checks the answer: build your own page at the signing origin the same way.
 
 ## The verifier's keys
 
-The verifier accepts signatures only from passkeys of its own relying party, registered at its signing origin (INT-005, INT-006):
+The verifier accepts signatures only from passkeys of its own relying party, registered at its signing origin:
 
 - **Adding a key** starts with its registration: `prepareRegistration($label)` gives the creation options, and `finishRegistration($id, $attestation)` checks the authenticator's answer and prepares the "add key" intent from it. One of the verifier's keys signs it (`addKey()`). Nobody can hand the verifier a public key of their own: `prepare()` refuses an "add key".
 - **Removing a key** is `yorvoid.verifier.remove_key`, signed (`removeKey()`). The last key can't be removed.
-- **Every change waits** (INT-013, INT-017): it takes effect after `keyChangeDelay`, a day by default, and the owners are told when it's asked for. Until then any key can cancel it (`yorvoid.verifier.cancel_key_change`, `cancelKeyChange()`), a key being removed still signs, and one being added doesn't yet. `applyKeyChanges()` applies due changes; every call does it first, and you can run it on a schedule. `keyChanges()` lists those waiting.
+- **Every change waits**: it takes effect after `keyChangeDelay`, a day by default, and the owners are told when it's asked for. Until then any key can cancel it (`yorvoid.verifier.cancel_key_change`, `cancelKeyChange()`), a key being removed still signs, and one being added doesn't yet. `applyKeyChanges()` applies due changes; every call does it first, and you can run it on a schedule. `keyChanges()` lists those waiting.
 - **The first key** comes with a **bootstrap secret**: the host's root creates it (`createBootstrapSecret()`, e.g. from a console command), valid for an hour by default, and the owner types it on the signing page, never into the console. The new passkey signs its own addition (`prepareRegistration($label, bootstrap: true)`, then `bootstrap($secret, $nonce, $assertion)`). The first key is added at once; the secret works once.
-- **If every key is lost**, the host's root creates a new bootstrap secret: the way back in (INT-016). With keys still there, the new key waits like any change, so their owners can cancel it.
+- **If every key is lost**, the host's root creates a new bootstrap secret: the way back in. With keys still there, the new key waits like any change, so their owners can cancel it.
 
 For reviewers: `Verifier` is the API, over two internal parts. `IntentChecks` checks what the browser answers: the nonce taken once, the assertion over the intent's challenge, a registration's attestation. `KeyRegistry` keeps the keys and their changes as the formal model `spec/verifier/key_registry.qnt` describes them, and the tests replay the model's executions against it.
 
 ## Telling the owners
 
-The verifier's `VerifierNotifier` hears of every operation verified and every change to the keys: asked for, cancelled, taken effect, and every bootstrap secret created. Implement it on the privileged side, e.g. an email the privileged process sends itself: a channel the console doesn't control (INT-012). If it throws, the call fails, and an operation whose notice couldn't be sent doesn't run. When an entry of the verifier's log can't be written, the notifier hears of that too (`audit_failed`, with what failed in `$error`), and the call fails as it would without the notice (AUD-006). `CollectingNotifier` keeps notices in memory, for tests or to send them afterwards.
+The verifier's `VerifierNotifier` hears of every operation verified and every change to the keys: asked for, cancelled, taken effect, and every bootstrap secret created. Implement it on the privileged side, e.g. an email the privileged process sends itself: a channel the console doesn't control. If it throws, the call fails, and an operation whose notice couldn't be sent doesn't run. When an entry of the verifier's log can't be written, the notifier hears of that too (`audit_failed`, with what failed in `$error`), and the call fails as it would without the notice. `CollectingNotifier` keeps notices in memory, for tests or to send them afterwards.
 
 ## The console's side
 
-The console is where the person is signed in. `IntentSigning`, in the `yorvoid/intent-signing` package, records each request and what became of it in YorvoID's security log (INT-010):
+The console is where the person is signed in. `IntentSigning`, in the `yorvoid/intent-signing` package, records each request and what became of it in YorvoID's security log:
 
 ```php
 use YorvoID\IntentSigning\IntentSigning;
@@ -163,9 +163,9 @@ $signing->request($session, $prepared->intent, $origin);   // before sending the
 $signing->ran($session, $verified->intent, $verified->key->id(), $origin);   // or refused($session, $intent, $refusal, $origin)
 ```
 
-- Ask for a signature only in response to the person's own action. Requests are limited per principal: 20 an hour by default (T-INT-3).
+- Ask for a signature only in response to the person's own action. Requests are limited per principal: 20 an hour by default.
 - `ran()` announces the operation with `SignedOperationRan`; `SignedOperationNotification` emails the person about it, in their language, with "This wasn't me" ([notifications](notifications.md)). The verifier's own notifier tells them too, independently of the console.
-- A delay or an undo window for destructive operations (INT-013) belongs to the operation itself: e.g. a removed site kept for 30 days before it's deleted.
+- A delay or an undo window for destructive operations belongs to the operation itself: e.g. a removed site kept for 30 days before it's deleted.
 
 ### Summaries
 

@@ -32,8 +32,8 @@ use YorvoID\Tests\Support\RootsHold;
 use YorvoID\Tests\Support\Stack;
 
 /**
- * A parent revoked while a child is passed on from it, in two processes, each order, both isolations
- * (D-52): both take the realm's lock first, so whichever comes second waits and then sees the other.
+ * A parent revoked while a child is passed on from it, in two processes, each order, both isolations:
+ * both take the realm's lock first, so whichever comes second waits and then sees the other.
  * A child is never left usable under a revoked parent: issued after the revocation, it's refused; issued
  * before it, its chain no longer holds.
  */

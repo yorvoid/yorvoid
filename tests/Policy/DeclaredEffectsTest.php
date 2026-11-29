@@ -42,7 +42,7 @@ use YorvoID\Tests\Support\TestPrincipal;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * A change of authority is weighed by what its declared effect gives and takes (D-51): one whose effect
+ * A change of authority is weighed by what its declared effect gives and takes: one whose effect
  * nothing declares, or can't be computed, is never taken for one that gives nothing.
  */
 final class DeclaredEffectsTest extends TestCase

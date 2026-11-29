@@ -7,7 +7,7 @@ namespace YorvoID\Core\Crypto;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Which algorithms YorvoID uses (CRY-01). Every mode signs and hashes through OpenSSL, so the mode
+ * Which algorithms YorvoID uses. Every mode signs and hashes through OpenSSL, so the mode
  * changes which algorithms are allowed, not which code runs:
  *
  * - Standard: ES256, EdDSA and RS256 for passkeys and the intent verifier's keys.

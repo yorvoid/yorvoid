@@ -41,7 +41,7 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Invitations by email (IDN-020, ATN-032): an invited principal, and a one-time link sent to its
+ * Invitations by email: an invited principal, and a one-time link sent to its
  * address. Opening the link and accepting activates the principal and verifies the address; the person
  * then chooses how they sign in (a passkey).
  *
@@ -57,7 +57,7 @@ final readonly class Invitations implements OperationHandler
     private Limit $emailLimit;
 
     /**
-     * @param Limit|null $emailLimit How often an invitation may be sent again to the same person (ATN-043): once every
+     * @param Limit|null $emailLimit How often an invitation may be sent again to the same person: once every
      *                               2 minutes if not given, so a resend button can't flood their inbox
      */
     public function __construct(
@@ -125,7 +125,7 @@ final readonly class Invitations implements OperationHandler
         $permit->use($command);
 
         $this->transactions->run(function () use ($command, $permit, $origin): void {
-            // It deletes the principal: the realm's lock first, as every change of status takes (D-52).
+            // It deletes the principal: the realm's lock first, as every change of status takes.
             $this->transactions->lockRealm($command->realm);
             $principal = $this->invited($command->realm, $command->principalId);
             $permit->cause($this->tokens->revoke(...), new RevokeTokens($principal->realm, $principal->id, self::PURPOSE), $origin);
@@ -158,7 +158,7 @@ final readonly class Invitations implements OperationHandler
         $token = $command->token;
 
         return $this->transactions->run(function () use ($command, $realm, $token, $permit, $origin): ?StartedSession {
-            // It makes the principal active: the realm's lock first, as every change of status takes (D-52).
+            // It makes the principal active: the realm's lock first, as every change of status takes.
             $this->transactions->lockRealm($realm);
 
             if (null === $this->peek($realm, $token)) {

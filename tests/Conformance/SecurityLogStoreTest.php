@@ -19,7 +19,7 @@ use YorvoID\Testing\Contract\SecurityLogStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every SecurityLogStore keeps the same promises (PLT-025).
+ * Every SecurityLogStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class SecurityLogStoreTest extends DatabaseTestCase

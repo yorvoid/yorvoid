@@ -7,7 +7,7 @@ namespace YorvoID\PolicyTesting\Mutation;
 use YorvoID\PolicyTesting\PolicyResult;
 
 /**
- * What the cases caught (AUZ-045): each mutant, the case that caught it, or that none did.
+ * What the cases caught: each mutant, the case that caught it, or that none did.
  *
  * @api
  *

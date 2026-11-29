@@ -39,7 +39,7 @@ use YorvoID\Tests\Support\TrustedActors;
 
 /**
  * Each checkpoint's digest covers the decision records written apart from a caller's transaction since
- * the last (D-42): a record changed or removed afterwards no longer matches, a pruned window is kept by
+ * the last: a record changed or removed afterwards no longer matches, a pruned window is kept by
  * its digest, and a record written inside a caller's transaction is left to its citation (I2).
  */
 final class DecisionDigestsTest extends DatabaseTestCase
@@ -124,7 +124,7 @@ final class DecisionDigestsTest extends DatabaseTestCase
 
     /**
      * A failed attempt and a refusal in a transaction of the application's that commits: written once
-     * it has ended, apart, so the next digest covers them, and a deletion is reported (C1 of G-4).
+     * it has ended, apart, so the next digest covers them, and a deletion is reported.
      */
     #[DataProvider('platforms')]
     public function testWhatIsWrittenAfterTheApplicationsCommitIsDigested(string $platform): void
@@ -159,7 +159,7 @@ final class DecisionDigestsTest extends DatabaseTestCase
     /**
      * Without YorvoID's middleware the end of the application's transaction can't be seen, so a refusal
      * is written at once, inside it: left to the store to tell, it's not digested, and a transaction that
-     * stays open across a digest isn't taken for a forgery (C5 of G-4).
+     * stays open across a digest isn't taken for a forgery.
      */
     public function testARefusalWrittenInsideATransactionWithoutTheMiddlewareIsntTakenForAForgery(): void
     {
@@ -189,7 +189,7 @@ final class DecisionDigestsTest extends DatabaseTestCase
     /**
      * On a connection of its own (decision_log.connection), a refusal inside the application's open
      * transaction is written at once and apart: another process sees it before the commit, and the next
-     * digest covers it (C1 of G-4).
+     * digest covers it.
      */
     public function testARefusalOnTheDecisionLogsOwnConnectionIsWrittenAtOnceAndDigested(): void
     {

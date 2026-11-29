@@ -6,7 +6,7 @@ namespace YorvoID\Tests\Support\Itf;
 
 /**
  * Reads executions of a Quint model in ITF (the Informal Trace Format), as spec/traces.mjs writes them:
- * the checker's own output, for the tests to replay against the code (A-8).
+ * the checker's own output, for the tests to replay against the code.
  *
  * Values decode as: "#bigint" an int, "#map" a PHP array when its keys are strings or ints and a list of
  * [key, value] otherwise, "#set" and "#tup" a list, a variant ({tag, value}) an ItfVariant, and a

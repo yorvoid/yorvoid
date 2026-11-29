@@ -39,7 +39,7 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Setup codes on every implementation (ATN-034).
+ * Setup codes on every implementation.
  */
 final class SetupCodesTest extends DatabaseTestCase
 {

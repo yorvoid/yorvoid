@@ -9,7 +9,7 @@ use Psr\Log\LoggerInterface;
 use YorvoID\Core\Log\Event\AuditFailed;
 
 /**
- * Raises the alert for an audit record that couldn't be written (AUD-006): a critical log entry, then
+ * Raises the alert for an audit record that couldn't be written: a critical log entry, then
  * the event. Neither needs the database, and a listener that fails is reported, never thrown: what the
  * failure led to, refusing or going on, stands.
  *
@@ -51,7 +51,7 @@ final readonly class AuditAlarm
 
     /**
      * What waits for the end of a transaction, guarded: a failure raises the alert and goes no further,
-     * so it never replaces the caller's own outcome or stops what waits after it (D-42).
+     * so it never replaces the caller's own outcome or stops what waits after it.
      *
      * @param \Closure(): void $callback
      *

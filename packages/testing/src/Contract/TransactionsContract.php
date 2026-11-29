@@ -16,7 +16,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\Ids;
 
 /**
- * What every Transactions keeps (PLT-025): all or nothing, after-commit callbacks only after the outermost
+ * What every Transactions keeps: all or nothing, after-commit callbacks only after the outermost
  * commit, a failed nested unit undoing only itself, and retrying() running work that conflicted again. A principal store that takes part in the
  * transactions shows what was kept:
  *
@@ -218,7 +218,7 @@ trait TransactionsContract
 
     /**
      * What waits for the end runs after a commit and after a rollback, outside the transaction, so it
-     * outlasts the caller's outcome; outside a transaction, at once (D-42).
+     * outlasts the caller's outcome; outside a transaction, at once.
      */
     #[DataProvider('implementations')]
     public function testWhatWaitsForTheEndRunsCommittedOrRolledBack(string $implementation): void
@@ -268,7 +268,7 @@ trait TransactionsContract
 
     /**
      * A callback for the end that fails doesn't stop the others, and doesn't replace the caller's own
-     * outcome: the implementation raises its audit alert instead (D-42).
+     * outcome: the implementation raises its audit alert instead.
      */
     #[DataProvider('implementations')]
     public function testAFailingCallbackForTheEndGoesNoFurther(string $implementation): void
@@ -388,7 +388,7 @@ trait TransactionsContract
     }
 
     /**
-     * The realm's lock is for inside a transaction, and taking it again there takes nothing more (D-52).
+     * The realm's lock is for inside a transaction, and taking it again there takes nothing more.
      */
     #[DataProvider('implementations')]
     public function testARealmLocksInsideATransactionAndAgain(string $implementation): void

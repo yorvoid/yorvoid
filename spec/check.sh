@@ -43,25 +43,25 @@ alloy() { java -jar /opt/alloy/alloy.jar exec -q -c '*' -o /tmp/alloy -f -t json
 
 # Decisions: the precedence table (Alloy; its own "expect" annotations are checked by exec).
 holds "decisions/precedence.als (Alloy)" alloy decisions/precedence.als
-# Delegation and attenuation (M3-1): I3 on every dimension, the root re-evaluated now, nothing
+# Delegation and attenuation: I3 on every dimension, the root re-evaluated now, nothing
 # non-delegable passed on; its broken variants (no root check, id narrowing reversed) are expected
 # counterexamples within the file ("expect 1").
 holds "delegation/attenuation.als (Alloy)" alloy delegation/attenuation.als
 # The PHP check of one link (yorvoid/delegation's Attenuation) replays the model's sample of links; regenerate
 # it with "node delegation/fixtures.mjs > delegation/fixtures.json".
 holds "delegation: the links the PHP tests check are the model's" sh -c 'node delegation/fixtures.mjs | cmp -s - delegation/fixtures.json'
-# Joins (M3-1): each of R01-R24 and J01-J20 (but R19 and J20, the guard's) exists and has its outcome;
-# no cross-branch substitution, the input grants never authority, P1-P3, in both configurations
-# (XP-16); evidence accepted unbound, input grants taken as synthesis authority and the join's added
+# Joins: each of R01-R24 and J01-J20 (but R19 and J20, the guard's) exists and has its outcome;
+# no cross-branch substitution, the input grants never authority, P1-P3, in both configurations;
+# evidence accepted unbound, input grants taken as synthesis authority and the join's added
 # restrictions ignored are the expected counterexamples ("expect 1").
 holds "joins/joins.als (Alloy)" alloy joins/joins.als
 
-# Delegation chains over time (M3-1), in Quint: no use is accepted while a link is revoked or expired or
+# Delegation chains over time, in Quint: no use is accepted while a link is revoked or expired or
 # the root lost the authority. "versioned" is YorvoID's cache (every link's version, the authority's
 # version, the chain's earliest expiry) and must be safe; NO_REUSE is a witness that its entries answer,
 # so that isn't by definition. Three broken caches must break it: no versions, no expiry check, the
 # leaf's version only (an ancestor's revocation missed). "checked" recomputes every time: the reference
-# M3-2 replays. Apalache for 5 steps (the leaf-only miss takes 5), simulation for 25.
+# The delegation tests replay. Apalache for 5 steps (the leaf-only miss takes 5), simulation for 25.
 holds "delegation chains: typecheck (Quint)" quint typecheck delegation/chains.qnt
 holds "delegation chains: the versioned cache never accepts an invalid chain (Quint, Apalache)" quint verify --main=versioned --invariant=SAFETY --max-steps=5 delegation/chains.qnt
 violated "delegation chains: a cache without versions accepts a revoked chain (Quint, Apalache)" "\[violation\]" quint verify --main=unversioned --invariant=SAFE --max-steps=5 delegation/chains.qnt
@@ -78,7 +78,7 @@ done
 TRACES_CHAINS='node traces.mjs delegation/chains.qnt checked 100 14 0xc4a1d5'
 holds "delegation chains: the executions to replay are the model's" sh -c "$TRACES_CHAINS | cmp -s - delegation/traces.itf.json"
 
-# The guard (M3-1), in Quint: I5 (no guarded effect commits on revoked authority) and P4 (a single-use
+# The guard, in Quint: I5 (no guarded effect commits on revoked authority) and P4 (a single-use
 # permit consumed once, by its effect), under READ COMMITTED and REPEATABLE READ. Broken: reading before
 # the lock; a lock that doesn't write, under REPEATABLE READ (safe under READ COMMITTED, as checked); a
 # revoker that doesn't take the lock; consuming without a compare-and-swap; a permit not bound to its
@@ -98,12 +98,12 @@ violated "guard: a permit not bound to its effect is used by another (Quint, Apa
 for witness in NO_EFFECT NO_REVOCATION NO_CONFLICT; do
 	violated "guard: $witness is reached (Quint, simulation)" "\[violation\]" quint run --main=guardRr --invariant=$witness --max-samples=20000 --max-steps=20 --seed=42 guard/guard.qnt
 done
-# The executions M3-3's PHP tests will replay, under both isolation levels:
+# The executions the guard's PHP tests will replay, under both isolation levels:
 # "node traces.mjs guard/guard.qnt guardRc 100 14 0x9a4d0 > guard/traces-rc.itf.json" (and guardRr, traces-rr).
 holds "guard: the executions to replay are the model's (READ COMMITTED)" sh -c "node traces.mjs guard/guard.qnt guardRc 100 14 0x9a4d0 | cmp -s - guard/traces-rc.itf.json"
 holds "guard: the executions to replay are the model's (REPEATABLE READ)" sh -c "node traces.mjs guard/guard.qnt guardRr 100 14 0x9a4d0 | cmp -s - guard/traces-rr.itf.json"
 
-# Budgets along a delegation chain (M3-1), in Quint: no delegation's uses or reservations exceed its
+# Budgets along a delegation chain, in Quint: no delegation's uses or reservations exceed its
 # limit, a use is refused only when its leaf has no room, and an ended delegation gives back what it
 # didn't consume. "reserve" is YorvoID's: a limit reserved from the delegator when issued, a use charged
 # to its leaf in one compare-and-swap. Broken: checking then charging, issuing without reserving,
@@ -125,24 +125,24 @@ done
 for witness in NO_USE NO_REFUSAL NO_RETURN NO_DEEP_USE; do
 	violated "budgets: $witness is reached (Quint, simulation)" "\[violation\]" quint run --main=reserve --invariant=$witness --max-samples=20000 --max-steps=20 --seed=42 budgets/budgets.qnt
 done
-# The executions M3-3's PHP tests will replay: "node traces.mjs budgets/budgets.qnt reserve 100 14 0xb6d9e7 > budgets/traces.itf.json".
+# The executions the budget's PHP tests will replay: "node traces.mjs budgets/budgets.qnt reserve 100 14 0xb6d9e7 > budgets/traces.itf.json".
 holds "budgets: the executions to replay are the model's" sh -c "node traces.mjs budgets/budgets.qnt reserve 100 14 0xb6d9e7 | cmp -s - budgets/traces.itf.json"
 # The requests that tests/Core/Authorization/PrecedenceFixturesTest.php decides with the PHP evaluator
 # must be the model's: regenerate them with "node decisions/fixtures.mjs > decisions/fixtures.json".
 holds "decisions: the fixtures the PHP tests decide are the model's (default configuration)" sh -c 'node decisions/fixtures.mjs | cmp -s - decisions/fixtures.json'
-# The extended configuration (XP-16): every M2 extension point engaged; "node decisions/fixtures.mjs
-# extended > decisions/fixtures-extended.json". The default's are unchanged by it (MP-1, DefaultIsTheTable).
+# The extended configuration: every extension point engaged; "node decisions/fixtures.mjs
+# extended > decisions/fixtures-extended.json". The default's are unchanged by it (DefaultIsTheTable).
 holds "decisions: the fixtures the PHP tests decide are the model's (extended configuration)" sh -c 'node decisions/fixtures.mjs extended | cmp -s - decisions/fixtures-extended.json'
-# Ordered conditions (XP-15) in both configurations; "node decisions/fixtures.mjs ordered >
+# Ordered conditions in both configurations; "node decisions/fixtures.mjs ordered >
 # decisions/fixtures-ordered.json".
 holds "decisions: the fixtures the PHP tests decide are the model's (ordered conditions)" sh -c 'node decisions/fixtures.mjs ordered | cmp -s - decisions/fixtures-ordered.json'
 # Beside them, a seeded sample of 10000 requests of 3 and 4 elements, which the model decides one by one
 # (enumerating 4 would be about 1.4M); "node decisions/ordered-sample.mjs > decisions/fixtures-ordered-sample.json".
 holds "decisions: the sample of larger ordered requests is the model's" sh -c 'node decisions/ordered-sample.mjs | cmp -s - decisions/fixtures-ordered-sample.json'
-# MP-1: the default configuration's fixtures are the enterprise behaviour, so they don't change when an
+# The default configuration's fixtures are the enterprise behaviour, so they don't change when an
 # extension point is added. A change to them is a change of the default, and needs this hash changed too,
 # in review.
-holds "decisions: the default configuration's fixtures are unchanged (MP-1)" sh -c 'echo "818929b131d3830eb4911f8cf9b341779bda21ccc58a7c79dc2735f37d45ec4c  decisions/fixtures.json" | sha256sum -c -'
+holds "decisions: the default configuration's fixtures are unchanged" sh -c 'echo "818929b131d3830eb4911f8cf9b341779bda21ccc58a7c79dc2735f37d45ec4c  decisions/fixtures.json" | sha256sum -c -'
 
 # One-time tokens, in Quint: Apalache checks every execution up to the bound (10 steps, beyond the
 # model's longest execution of 9 steps), and simulation runs random executions.
@@ -180,7 +180,7 @@ holds "setup claim: one owner, the first principal (Quint, simulation)" quint ru
 TRACES_SETUP='node traces.mjs setup/setup_claim.qnt atomic 100 14 0x5e7c1a1'
 holds "setup claim: the executions the PHP tests replay are the model's" sh -c "$TRACES_SETUP | cmp -s - setup/traces.itf.json"
 
-# An offline limit (XP-14), in Quint: measured by elapsed time it never permits past the limit, whatever
+# An offline limit, in Quint: measured by elapsed time it never permits past the limit, whatever
 # the wall clock and reboots do; measured by the wall clock it does, and only when that's set back.
 holds "offline limit: typecheck (Quint)" quint typecheck offline/elapsed.qnt
 holds "offline limit: elapsed time never permits past it (Quint, Apalache)" quint verify --main=elapsedLimit --invariant=SAFE --max-steps=12 offline/elapsed.qnt

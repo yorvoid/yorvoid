@@ -22,7 +22,7 @@ use YorvoID\Tests\Support\Permits;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * Every operation the bundle knows runs through Operations, and only with a permit (D-38): each has
+ * Every operation the bundle knows runs through Operations, and only with a permit: each has
  * one handler, and each handler takes the command, a Permit and the origin, and uses the permit.
  */
 final class OperationsWiringTest extends TestCase

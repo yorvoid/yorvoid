@@ -11,7 +11,7 @@ use YorvoID\Core\Realm;
 /**
  * Whether a chain's root holds an ability now, on a resource or in the whole realm, decided as the
  * evaluator decides it for the root, with none of the root's evidence: what passing a delegation on
- * checks of its root (06 §5.3). A truth, never a decision a permit could be issued on.
+ * checks of its root. A truth, never a decision a permit could be issued on.
  *
  * @api
  *

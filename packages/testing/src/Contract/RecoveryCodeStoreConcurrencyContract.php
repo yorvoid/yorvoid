@@ -12,7 +12,7 @@ use YorvoID\Testing\Ids;
 use YorvoID\Testing\Race;
 
 /**
- * What every RecoveryCodeStore keeps among requests at the same moment (ATN-025): of several that use the same code, exactly one does. Using it must be one atomic step.
+ * What every RecoveryCodeStore keeps among requests at the same moment: of several that use the same code, exactly one does. Using it must be one atomic step.
  *
  * Its processes get their stores from your factory file (see Race), so it needs a database processes
  * share: a store in memory can't run it. Use it besides RecoveryCodeStoreContract:

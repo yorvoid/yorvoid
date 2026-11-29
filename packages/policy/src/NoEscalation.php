@@ -23,7 +23,7 @@ use YorvoID\Relations\Subject;
 use YorvoID\Relations\TooDeep;
 
 /**
- * Nobody gives or takes what they don't hold themselves (M2-13): each change is weighed by what it
+ * Nobody gives or takes what they don't hold themselves: each change is weighed by what it
  * gives and takes, to anyone, directly or through what follows from it (its declared effect), and refused when they
  * couldn't give or take that directly: a role whose abilities they don't all have, a super role unless
  * they have one, an ability they lack. Nobody sets their own security attributes either: what they
@@ -87,7 +87,7 @@ final readonly class NoEscalation implements ForbidElement, ChecksCatalogue
 
         $effect = $this->effects->effectOf($request);
 
-        // A change of authority whose effect nothing declares is never taken for one that gives nothing (D-51).
+        // A change of authority whose effect nothing declares is never taken for one that gives nothing.
         if (null === $effect) {
             return Truth::unknown(IndeterminateReason::EvaluationError, \sprintf('Nothing declares what %s gives and takes.', $request->name()));
         }

@@ -18,7 +18,7 @@ use YorvoID\Symfony\Security\PrincipalUserProvider;
 
 /**
  * Signs the person in to the firewall from their YorvoID session: the one a flow started, in the
- * request after. The YorvoID session decides who is signed in; the firewall follows it (SES-008).
+ * request after. The YorvoID session decides who is signed in; the firewall follows it.
  * Put it in your firewall with YorvoID's other authenticators.
  *
  * @api

@@ -10,14 +10,14 @@ use Psr\Log\NullLogger;
 use YorvoID\Core\Realm;
 
 /**
- * What decisions read, kept against the version of the realm's data it was read at (AUZ-031, D-10):
+ * What decisions read, kept against the version of the realm's data it was read at:
  * once for the request, and in a shared pool if one is given. A change increments the version, so
  * what was read before it is never asked for again, on any server; nothing waits for an entry to
  * expire. Only data is kept, never a decision: those depend on the moment and the evidence.
  *
- * A pool's keys start with the installation and the realm (QA-015), so neither installations sharing
+ * A pool's keys start with the installation and the realm, so neither installations sharing
  * a pool nor realms read each other's entries. A pool that fails is passed over, with a warning: the
- * store is read instead, which is slower and as correct (OPS-041).
+ * store is read instead, which is slower and as correct.
  *
  * The pool is trusted as the database is: what's in it decides who holds which role.
  *
@@ -55,7 +55,7 @@ final class VersionedCache implements ForgetsWhatItRead
      * What $load gives at this version of the realm's data in the area, read once.
      *
      * The read's arguments are encoded here, never by the caller: as JSON, so two different lists never
-     * share an entry, whatever the strings hold (M-4).
+     * share an entry, whatever the strings hold.
      *
      * @template T
      *
@@ -117,7 +117,7 @@ final class VersionedCache implements ForgetsWhatItRead
     }
 
     /**
-     * Forgets what the request read: between requests, and between a worker's messages (PLT-030).
+     * Forgets what the request read: between requests, and between a worker's messages.
      */
     public function reset(): void
     {

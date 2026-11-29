@@ -15,7 +15,7 @@ use YorvoID\IntentVerifier\VerifierStore;
 
 /**
  * The verifier's state in one JSON file, readable only by its owner: the keys and the changes to them
- * waiting to take effect, the intents waiting for a signature (so a nonce works once, also across restarts: INT-009), and the bootstrap secret's hash.
+ * waiting to take effect, the intents waiting for a signature (so a nonce works once, also across restarts), and the bootstrap secret's hash.
  * Each transaction holds an exclusive lock on the file, so processes on the same host take turns.
  *
  * Keep it where only the verifier's user can write, e.g. /var/lib/acme-verifier/state.json.

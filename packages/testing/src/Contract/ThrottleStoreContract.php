@@ -9,7 +9,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Throttle\ThrottleStore;
 
 /**
- * What every ThrottleStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must too.
+ * What every ThrottleStore keeps: YorvoID's own pass these tests, and a store of your own must too.
  * Use it in a test case of yours, with the stores to check:
  *
  * ```php

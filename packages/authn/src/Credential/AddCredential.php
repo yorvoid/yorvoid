@@ -10,7 +10,7 @@ use YorvoID\Core\Operation\Operation;
 use YorvoID\Core\Realm;
 
 /**
- * Adds a credential to the signed-in principal's own account (ATN-027). Packages that keep a kind of
+ * Adds a credential to the signed-in principal's own account. Packages that keep a kind of
  * credential (passkeys, passwords) run it as a consequence of their own operation, e.g. registering a
  * passkey, with their own record in the same transaction.
  *

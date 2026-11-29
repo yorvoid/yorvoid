@@ -14,7 +14,7 @@ use YorvoID\Core\Principal\PrincipalStatus;
 use YorvoID\Core\Realm;
 
 /**
- * One decision the policy must give (AUZ-043): who the actor is, what it asks, and what the policy
+ * One decision the policy must give: who the actor is, what it asks, and what the policy
  * answers. Given the actor's roles, groups, relations, attributes and status; asks an ability, on a
  * resource, about a subject; then permits, denies or can't decide.
  *

@@ -8,7 +8,7 @@ use YorvoID\Core\Authorization\ResourceRef;
 use YorvoID\Core\Realm;
 
 /**
- * One relation (AUZ-011): the subject has the relation to the object, e.g. principal:ada is an editor of
+ * One relation: the subject has the relation to the object, e.g. principal:ada is an editor of
  * page:42, or site:42's parent is server:1.
  *
  * @api

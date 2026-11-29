@@ -59,7 +59,7 @@ use YorvoID\Symfony\Security\PrincipalUsers;
 use YorvoID\Symfony\Twig\YorvoIDExtension;
 
 /**
- * YorvoID in a Symfony application (PLT-010…014): its services from the configuration under
+ * YorvoID in a Symfony application: its services from the configuration under
  * "yorvoid:", its events through Symfony's dispatcher, its emails through Symfony Mailer, its messages
  * through Symfony's translator, and its console commands. It never defines a firewall: the
  * authenticators go into the application's own.
@@ -107,9 +107,9 @@ final class YorvoIDBundle extends AbstractBundle
             ->scalarNode('keep')->defaultValue('90d')->info('How long the decision log keeps a decision: yorvoid:purge\'s default, and how long a retired MAC key is kept to confirm what it MACed')->end()
             ->scalarNode('digest_grace')->defaultValue('1m')->info('How long a decision record may take to be written after it\'s decided, e.g. a request\'s buffered records: yorvoid:log:checkpoint digests records older than that')->end();
         $children->arrayNode('crypto')->addDefaultsIfNotSet()->children()
-            ->enumNode('mode')->values(['standard', 'fips'])->defaultValue('standard')->info('Which algorithms YorvoID uses: standard, or fips, only with OpenSSL\'s FIPS provider alone active, which it checks at boot (CRY-01)')->end();
+            ->enumNode('mode')->values(['standard', 'fips'])->defaultValue('standard')->info('Which algorithms YorvoID uses: standard, or fips, only with OpenSSL\'s FIPS provider alone active, which it checks at boot')->end();
         $children->arrayNode('audit')->addDefaultsIfNotSet()->children()
-            ->enumNode('on_failure')->values(['continue', 'refuse'])->defaultValue('continue')->info('What a decision whose record can\'t be written does: continue, or refuse, so that nothing is permitted without its record (AUD-006). The alert is raised either way')->end();
+            ->enumNode('on_failure')->values(['continue', 'refuse'])->defaultValue('continue')->info('What a decision whose record can\'t be written does: continue, or refuse, so that nothing is permitted without its record. The alert is raised either way')->end();
         $children->arrayNode('authorization')->addDefaultsIfNotSet()->children()
             ->enumNode('version_memo')->values(['none', 'request'])->defaultValue('none')->info('request: an ability\'s permit for showing, e.g. is_granted() for a link, is decided at the versions the request first read, rather than reading them again each time. Never an operation\'s, a view-as\'s, a batch\'s or a refusal; such a permit is recorded as pinned, and can be as old as version_memo_max_age')->end()
             ->scalarNode('version_memo_max_age')->defaultValue('2s')->info('How long the memo keeps the versions it read, at most: what a page shows is never older than that, in a long command or worker too')->end();
@@ -177,7 +177,7 @@ final class YorvoIDBundle extends AbstractBundle
         }
 
         // A pool of its own, not cache.app: what's in it decides who holds which role. A relation of a
-        // reserved type, or one that isn't declared, is the request's mistake: a 400, never a 500 (M2-13).
+        // reserved type, or one that isn't declared, is the request's mistake: a 400, never a 500.
         if ($builder->hasExtension('framework')) {
             $builder->prependExtensionConfig('framework', ['cache' => ['pools' => [self::CACHE_POOL => ['adapter' => 'cache.app']]]]);
             $builder->prependExtensionConfig('framework', ['exceptions' => [
@@ -303,7 +303,7 @@ final class YorvoIDBundle extends AbstractBundle
 
     /**
      * Symfony's dumper (dump(), the profiler, the debug toolbar) reads an object's properties, not its
-     * __debugInfo(): it shows a Secret redacted only with this caster (PLT-053).
+     * __debugInfo(): it shows a Secret redacted only with this caster.
      */
     public function boot(): void
     {
@@ -311,7 +311,7 @@ final class YorvoIDBundle extends AbstractBundle
             AbstractCloner::$defaultCasters[Secret::class] = [SecretCaster::class, 'cast'];
         }
 
-        // The FIPS mode refuses to start unless OpenSSL runs with its FIPS provider alone (CRY-01).
+        // The FIPS mode refuses to start unless OpenSSL runs with its FIPS provider alone.
         if ('fips' === $this->container?->getParameter('yorvoid.crypto.mode')) {
             $this->container->get(CryptoPolicy::class);
         }

@@ -66,7 +66,7 @@ use YorvoID\Core\Time;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Passkeys (ATN-001…003, ATN-005, ATN-006): registering them, signing in with them, listing them.
+ * Passkeys: registering them, signing in with them, listing them.
  * WebAuthn's checks are web-auth/webauthn-lib's; YorvoID keeps the ceremonies, the policy and the
  * records.
  *
@@ -77,8 +77,8 @@ use YorvoID\Throttle\Throttled;
  *   YorvoID's own and kept server-side, so a browser can't lower the requirement (the downgrade fixed
  *   in webauthn-lib 5.3.1, GHSA-h4fw-6r7f-w494, is tested against).
  * - A ceremony works once and expires; its challenge is 256 random bits.
- * - Registering needs a session that proved who it is recently (ATN-027).
- * - A step-up (ATN-072) proves it again with one of the session's principal's passkeys, bound to that
+ * - Registering needs a session that proved who it is recently.
+ * - A step-up proves it again with one of the session's principal's passkeys, bound to that
  *   session: the ceremony is the session's, and the proof is added to it.
  *
  * @api
@@ -101,7 +101,7 @@ final readonly class Passkeys implements OperationHandler
         private ClockInterface $clock = new NativeClock(),
     ) {
         // Only "none" attestation, the library's default: what matters is the passkey, not which device made
-        // it (ATN-004 adds that).
+        // it (a later release adds that).
         $this->serializer = new WebauthnSerializerFactory(new AttestationStatementSupportManager())->create();
     }
 
@@ -182,7 +182,7 @@ final readonly class Passkeys implements OperationHandler
             $existing = $this->store->of($session->realm, $session->principalId);
 
             // Adding the credential locked the principal, so this sees a first passkey registered at the same
-            // time, under another user handle: one handle per principal, so this one starts again (D-52).
+            // time, under another user handle: one handle per principal, so this one starts again.
             if ([] !== $existing && $existing[0]->userHandle !== $record->userHandle) {
                 throw new PasskeyRefused(Refusal::CeremonyExpired);
             }
@@ -244,7 +244,7 @@ final readonly class Passkeys implements OperationHandler
     }
 
     /**
-     * Begins a step-up (ATN-072): the session's principal confirms it's them with one of their passkeys,
+     * Begins a step-up: the session's principal confirms it's them with one of their passkeys,
      * for what a refusal asked, e.g. StepUpRequired::$requirement. A requirement of two factors asks the
      * authenticator for user verification whatever the policy.
      *
@@ -306,7 +306,7 @@ final readonly class Passkeys implements OperationHandler
     }
 
     /**
-     * What the browser tells the person's passkey provider about the session's account (ATN-008): null
+     * What the browser tells the person's passkey provider about the session's account: null
      * if it has no passkeys yet, so there's nothing to tell.
      */
     public function signals(Session $session): ?PasskeySignals
@@ -336,7 +336,7 @@ final readonly class Passkeys implements OperationHandler
      */
     private function usable(array $passkeys): array
     {
-        // Each principal's credentials in one query, not one per passkey (PERF-08).
+        // Each principal's credentials in one query, not one per passkey.
         $active = [];
 
         foreach ($passkeys as $passkey) {
@@ -462,7 +462,7 @@ final readonly class Passkeys implements OperationHandler
         }
 
         // Recorded at once, and only over a lower counter: of two answers with the same counter at the same
-        // time, one passes (PK-05).
+        // time, one passes.
         if (!$counter->suspected && !$this->store->update(new Passkey($passkey->credentialId, $passkey->realm, $passkey->principalId, $passkey->webauthnId, $passkey->publicKey, $passkey->userHandle, $record->counter, $passkey->transports, $passkey->aaguid, $passkey->backupEligible, true === $record->backupStatus, true === $record->uvInitialized, $passkey->attestationType))) {
             $counter->suspected = true;
         }
@@ -471,7 +471,7 @@ final readonly class Passkeys implements OperationHandler
             if (ClonePolicy::DisablePasskey === $this->policy->clonePolicy) {
                 // A consequence of the sign-in or step-up that found it out, about the passkey's principal.
                 // Once the caller's transaction has ended, committed or rolled back with the refusal below,
-                // in a transaction of its own, so neither undoes it (ARC-0058, D-42, D-43). If it fails, the
+                // in a transaction of its own, so neither undoes it. If it fails, the
                 // audit alert is raised and the passkey stays active until an operator acts.
                 $permit->about($passkey->principalId);
                 $disable = new DisableCredential($passkey->realm, $credential->id, $passkey->principalId, 'signature counter didn\'t go up: the passkey may have been copied');
@@ -577,7 +577,7 @@ final readonly class Passkeys implements OperationHandler
 
     /**
      * What the library leaves: the answer must be for this kind of ceremony (WebAuthn §7.1 step 7, §7.2
-     * step 11), and not from a frame on another site, which browsers don't always say (PK-03, PK-04).
+     * step 11), and not from a frame on another site, which browsers don't always say.
      */
     private static function requireClientData(CollectedClientData $clientData, string $type): void
     {

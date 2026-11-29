@@ -7,7 +7,7 @@ namespace YorvoID\Symfony\Flow;
 use YorvoID\Flows\Flow;
 
 /**
- * Changes YorvoID's flows (PLT-070): insert, replace or remove steps. Every service implementing it
+ * Changes YorvoID's flows: insert, replace or remove steps. Every service implementing it
  * is given every flow, in turn.
  *
  * @api

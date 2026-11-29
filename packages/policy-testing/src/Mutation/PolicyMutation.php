@@ -11,7 +11,7 @@ use YorvoID\PolicyTesting\PolicyTests;
 use YorvoID\PolicyTesting\PolicyUnderTest;
 
 /**
- * Policy mutation testing (AUZ-045, after XACMUT, Bertolino et al., 2013, and Xu et al., 2018): breaks
+ * Policy mutation testing (after XACMUT, Bertolino et al., 2013, and Xu et al., 2018): breaks
  * the policy one change at a time and runs the cases against each, to find the changes no case
  * catches, i.e. the decisions the cases don't pin down.
  *

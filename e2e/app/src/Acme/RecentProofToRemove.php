@@ -15,7 +15,7 @@ use YorvoID\Core\Operation\AuthorizedBy;
 /**
  * Acme Team's own policy element: anyone signed in removes a project, with a proof of who they are from
  * the last 5 minutes. Without one, the refusal's remedy is a step-up; just after a recovery, a wait.
- * (A generic "these operations need a recent proof" element is M3's.).
+ * A generic "these operations need a recent proof" element comes later.
  */
 final readonly class RecentProofToRemove implements PermitElement
 {

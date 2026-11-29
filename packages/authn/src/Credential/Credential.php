@@ -8,7 +8,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * A way a principal proves who they are, in the registry every kind shares (IDN-013): a passkey, a
+ * A way a principal proves who they are, in the registry every kind shares: a passkey, a
  * password, an authenticator app, a set of recovery codes. What's secret about it is kept by its own
  * package; the registry holds what people see in "your sign-in methods".
  *

@@ -66,7 +66,7 @@ final readonly class DbalPolicyStore implements PolicyStore, KeepsVersionsIn
 
     public function saveRole(Realm $realm, string $name, string $label): void
     {
-        // Every change increments the version first (PolicyStore): caches are fresh by construction (SS-05).
+        // Every change increments the version first (PolicyStore): caches are fresh by construction.
         $this->bump($realm);
         if (0 === $this->database->connection->update($this->table(self::ROLE_TABLE), ['label' => $label], ['realm' => $realm->name, 'name' => $name])) {
             $this->database->connection->insert($this->table(self::ROLE_TABLE), ['realm' => $realm->name, 'name' => $name, 'label' => $label]);

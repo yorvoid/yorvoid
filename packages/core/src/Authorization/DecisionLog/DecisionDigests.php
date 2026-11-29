@@ -15,7 +15,7 @@ use YorvoID\Core\Storage\Row;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * Digests of the decision records in each realm's chain (D-42): refusals and failed attempts have no
+ * Digests of the decision records in each realm's chain: refusals and failed attempts have no
  * chain entry of their own, so one entry, taken before each checkpoint, covers every record written
  * apart from a caller's transaction since the last. The checkpoint signs the chain, so it covers the
  * digest, and the digest every record in its window.
@@ -129,7 +129,7 @@ final readonly class DecisionDigests
 
     /**
      * Whether each entry of the realm's chain that cites a decision cites one the decision log has: a
-     * Permit, with the hash cited (D-50). An entry citing a decision that isn't there was permitted by
+     * Permit, with the hash cited. An entry citing a decision that isn't there was permitted by
      * a decision point that records nothing, e.g. a second Operations; one written before the records
      * were pruned is passed over.
      *

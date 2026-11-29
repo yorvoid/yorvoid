@@ -8,8 +8,8 @@ use YorvoID\Core\Exception\IntegratorError;
 use YorvoID\Policy\Ability;
 
 /**
- * An attribute of principals that decisions may read (IDN-055), e.g. a department or a clearance; kept
- * apart from profile data (D-05), which decisions never read.
+ * An attribute of principals that decisions may read, e.g. a department or a clearance; kept
+ * apart from profile data, which decisions never read.
  *
  * @api
  */

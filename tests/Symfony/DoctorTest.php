@@ -18,7 +18,7 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * yorvoid:doctor (PLT-081): what it finds in an application's setup, and how it says to fix it.
+ * yorvoid:doctor: what it finds in an application's setup, and how it says to fix it.
  *
  * Each test in a process of its own: the doctor renders the flow pages, and Twig names compiled
  * templates after their path in the project, the same in every test.

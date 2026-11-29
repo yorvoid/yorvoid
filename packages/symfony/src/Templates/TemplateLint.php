@@ -9,7 +9,7 @@ use Dom\HTMLDocument;
 
 /**
  * Checks the flow pages as the application renders them, its own templates included, for what each
- * step needs (UX-014): the fields and their names, autocomplete tokens, labels, problems people can
+ * step needs: the fields and their names, autocomplete tokens, labels, problems people can
  * find, the passkey ceremony's hooks, and the copy that mustn't go, like a signing page's summary.
  * The server's checks never depend on it: it's for the people using the pages.
  *

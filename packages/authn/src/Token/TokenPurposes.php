@@ -9,7 +9,7 @@ use YorvoID\Core\Operation\Permit;
 /**
  * YorvoID's own token purposes, "yorvoid" and "yorvoid.*", and the operations they belong to: a token
  * for one is issued or revoked only as a consequence of its owner, so nobody mints a recovery link
- * without the ability to issue one, nor for longer than it allows (M2-13, H-3).
+ * without the ability to issue one, nor for longer than it allows.
  *
  * @internal
  */

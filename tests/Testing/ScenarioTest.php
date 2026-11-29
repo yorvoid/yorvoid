@@ -36,7 +36,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * The test helpers integrators use (PLT-084), in an application as one would set it up.
+ * The test helpers integrators use, in an application as one would set it up.
  */
 final class ScenarioTest extends TestCase
 {

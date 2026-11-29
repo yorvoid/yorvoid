@@ -43,7 +43,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\ValidAuthority;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The decision log (AUZ-040, ADR-09): every decision identified with the versions it read, an
+ * The decision log: every decision identified with the versions it read, an
  * operation's recorded before it runs and cited by what it records, abilities' kept for the request.
  */
 final class DecisionLogTest extends TestCase
@@ -116,7 +116,7 @@ final class DecisionLogTest extends TestCase
         $record = $this->store->find($this->realm, $permit->decisionId);
         self::assertNotNull($record);
         self::assertSame(['operation', 'acme.badge.issue', (string) $ana, 'permit', 'self', ['web', 'request-1'], ['policy' => 3]], [$record->kind, $record->name, $record->actor, $record->verdict, $record->basis, $record->origin, $record->versions]);
-        // The consequence is decided by the same path, and recorded under the operation's decision (D-50).
+        // The consequence is decided by the same path, and recorded under the operation's decision.
         $caused = $this->store->find($this->realm, $badges->permits[1]->decisionId);
         self::assertNotNull($caused);
         self::assertSame(['operation', 'acme.badge.record', 'permit', 'consequence', $permit->decisionId], [$caused->kind, $caused->name, $caused->verdict, $caused->basis, $caused->parent]);
@@ -158,7 +158,7 @@ final class DecisionLogTest extends TestCase
         $record = $this->store->find($this->realm, (string) $decision->id);
         self::assertSame('deny', $record?->verdict);
         self::assertSame($record->hash(), $decision->hash);
-        self::assertSame([], $this->entries(), 'A refusal changes nothing: the chain has no entry for it (D-42).');
+        self::assertSame([], $this->entries(), 'A refusal changes nothing: the chain has no entry for it.');
     }
 
     public function testAnOperationThatFailsStopsCitingItsDecision(): void

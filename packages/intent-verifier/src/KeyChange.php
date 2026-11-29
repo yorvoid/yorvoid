@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * A change to the verifier's keys, signed and waiting to take effect (INT-013, INT-017): the owners are
+ * A change to the verifier's keys, signed and waiting to take effect: the owners are
  * told when it's asked for, any current key can cancel it until then, and it applies on its own once
  * due. A key being removed keeps signing until then; a key being added doesn't sign yet.
  *

@@ -7,7 +7,7 @@ namespace YorvoID\Policy;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Every declared ability and role, checked when YorvoID is built (PLT-004): names are unique, and default
+ * Every declared ability and role, checked when YorvoID is built: names are unique, and default
  * roles are declared. The role permit checks that every operation's ability is declared.
  *
  * @api

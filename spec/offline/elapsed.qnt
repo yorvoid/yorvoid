@@ -1,4 +1,4 @@
-// An offline limit (XP-14, XP-03, MP-4): a node keeps deciding offline only while less than LIMIT has
+// An offline limit: a node keeps deciding offline only while less than LIMIT has
 // passed since its link was lost. Time really passes (real), the wall clock can be set back or forward,
 // and the machine can reboot, which restarts the elapsed clock and makes old marks unmeasurable.
 //

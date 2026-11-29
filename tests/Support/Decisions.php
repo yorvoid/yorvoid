@@ -17,7 +17,7 @@ use YorvoID\Core\Operation\Verdict;
 
 /**
  * Decisions of any verdict for tests of what reads them: only the Evaluator makes one that permits
- * otherwise (D-50), and this stays in the repository's tests, never in a package.
+ * otherwise, and this stays in the repository's tests, never in a package.
  */
 final class Decisions
 {

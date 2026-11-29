@@ -20,7 +20,7 @@ parameters:
         - tests/PhpstanRules/data/*
     tmpDir: var/cache/phpstan
 
-    # Secrets come only from a cryptographically secure generator (PLT-053). These functions are
+    # Secrets come only from a cryptographically secure generator. These functions are
     # predictable, so YorvoID's code never calls them, not even for things that look harmless.
     disallowedFunctionCalls:
         -
@@ -34,19 +34,19 @@ parameters:
                 - 'array_rand()'
                 - 'shuffle()'
                 - 'str_shuffle()'
-            message: 'is predictable; use random_bytes() or random_int() (PLT-053)'
+            message: 'is predictable; use random_bytes() or random_int()'
         -
             function:
                 - 'md5()'
                 - 'sha1()'
                 - 'crc32()'
-            message: 'is not a secure hash; use hash() with SHA-256 or stronger, or hash_hmac() (D-13)'
+            message: 'is not a secure hash; use hash() with SHA-256 or stronger, or hash_hmac()'
         -
             function:
                 - 'var_dump()'
                 - 'print_r()'
                 - 'error_log()'
-            message: 'can leak secrets into output or logs; use a PSR-3 logger and never log secrets (AUD-004)'
+            message: 'can leak secrets into output or logs; use a PSR-3 logger and never log secrets'
             # Tests use them to check that secrets stay hidden.
             allowIn:
                 - tests/*
@@ -56,15 +56,15 @@ parameters:
                 - 'strcasecmp()'
                 - 'strncmp()'
                 - 'strncasecmp()'
-            message: 'compares in variable time; use hash_equals() for anything secret, or === otherwise (PLT-053)'
+            message: 'compares in variable time; use hash_equals() for anything secret, or === otherwise'
 
     # The verifier's state is read and written only through Verifier::transaction(), which applies the
     # key changes that are due first: so no call ever sees a change that's due and not applied, e.g. the
-    # first key between its bootstrap and its apply (M2-7, spec/README.md).
+    # first key between its bootstrap and its apply (spec/README.md).
     disallowedMethodCalls:
         -
             method: 'YorvoID\IntentVerifier\VerifierStore::transaction()'
-            message: 'skips applying the due key changes; go through Verifier::transaction() (M2-7)'
+            message: 'skips applying the due key changes; go through Verifier::transaction()'
             allowInMethods:
                 - 'YorvoID\IntentVerifier\Verifier::transaction()'
             allowIn:

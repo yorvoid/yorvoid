@@ -1,6 +1,6 @@
 # Test your policy
 
-State the decisions your policy must give, and check them on every change, in CI too (AUZ-043). The tests run on your policy as production builds it, with only YorvoID's stores in memory: your declarations, roles, rules, relations, attributes and your own permits and forbids, decided by YorvoID's evaluator. The package is for development only, and experimental in 0.x:
+State the decisions your policy must give, and check them on every change, in CI too. The tests run on your policy as production builds it, with only YorvoID's stores in memory: your declarations, roles, rules, relations, attributes and your own permits and forbids, decided by YorvoID's evaluator. The package is for development only, and experimental in 0.x:
 
 ```bash
 composer require --dev yorvoid/policy-testing
@@ -136,7 +136,7 @@ vendor/bin/yorvoid-policy test --bootstrap=tests/policy.php
 
 ## Mutation testing
 
-Passing cases say the policy gives the decisions they ask about; they don't say whether they ask about enough. Mutation testing (AUZ-045) breaks the policy one change at a time and runs your cases against each change, the mutant. A mutant that no case catches is a decision your cases don't pin down: a role that could have an ability it shouldn't, a forbid nothing relies on.
+Passing cases say the policy gives the decisions they ask about; they don't say whether they ask about enough. Mutation testing breaks the policy one change at a time and runs your cases against each change, the mutant. A mutant that no case catches is a decision your cases don't pin down: a role that could have an ability it shouldn't, a forbid nothing relies on.
 
 ```bash
 bin/console yorvoid:policy:mutate --env=yorvoid_policy

@@ -29,7 +29,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * Records decisions apart from the security log (AUZ-040, ADR-09):
+ * Records decisions apart from the security log:
  *
  * - **An operation's decision** is written at once, before the operation runs, in a statement of its
  *   own: the security-log entries of what it permits cite it, and a change rolled back still has it.
@@ -58,7 +58,7 @@ final class DecisionLog implements AttemptLog
     /**
      * @param float        $sampleRate   With PermitRecording::Sampled, the share of requests whose permits are recorded, from 0 to 1
      * @param list<string> $alwaysRecord Abilities whose permits are recorded whatever the configuration, e.g. explaining someone else's access
-     * @param AuditFailure $onFailure    What a decision whose record can't be written does (AUD-006)
+     * @param AuditFailure $onFailure    What a decision whose record can't be written does
      *
      * @throws IntegratorError When the rate isn't between 0 and 1
      */
@@ -130,7 +130,7 @@ final class DecisionLog implements AttemptLog
 
             if (!self::permits($decision) && ($operation || AuditFailure::Refuse === $this->onFailure)) {
                 // A refusal changes nothing: it's written outside the caller's transaction, and its
-                // failure raises the alert rather than replace the refusal (D-42).
+                // failure raises the alert rather than replace the refusal.
                 $refused[] = $records[$i];
                 $refusedAt[$i] = $i;
             } elseif ($operation || AuditFailure::Refuse === $this->onFailure) {
@@ -181,7 +181,7 @@ final class DecisionLog implements AttemptLog
     }
 
     /**
-     * Keeps a failed attempt or a refusal outside the chain, outside the caller's transaction (D-42):
+     * Keeps a failed attempt or a refusal outside the chain, outside the caller's transaction:
      * SecurityLog::attempt() checked it.
      */
     public function attempt(Realm $realm, string $action, Outcome $outcome, Origin $origin, ?PrincipalId $actor, ?string $subjectType, ?string $subjectId, array $details): void
@@ -205,7 +205,7 @@ final class DecisionLog implements AttemptLog
 
     /**
      * Removes the records older than that, in every realm: the security-log entries that cite them keep
-     * their hashes, and reconstructing such a decision reports it as pruned (AUD-007).
+     * their hashes, and reconstructing such a decision reports it as pruned.
      *
      * @return int How many were removed
      */
@@ -223,7 +223,7 @@ final class DecisionLog implements AttemptLog
     }
 
     /**
-     * Writes records outside the caller's transaction (D-42): at once on a store with a connection of
+     * Writes records outside the caller's transaction: at once on a store with a connection of
      * its own, or with no transaction open; otherwise once the caller's transaction has ended, committed
      * or rolled back. A write that fails raises the audit alert, and nothing else.
      *
@@ -327,7 +327,7 @@ final class DecisionLog implements AttemptLog
     /**
      * Whether an ability's Permit for this request is recorded: by the ability's own declaration
      * (recordsPermits), or by the configuration. The evaluator asks it to know whether the decision's
-     * read set is checked after judging (D-44).
+     * read set is checked after judging.
      *
      * @internal
      */

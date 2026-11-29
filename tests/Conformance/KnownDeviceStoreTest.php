@@ -9,7 +9,7 @@ use YorvoID\Testing\Contract\KnownDeviceStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every KnownDeviceStore keeps the same promises (PLT-025).
+ * Every KnownDeviceStore keeps the same promises.
  */
 final class KnownDeviceStoreTest extends DatabaseTestCase
 {

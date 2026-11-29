@@ -2,7 +2,7 @@
  * Decision precedence: the outcome of an authorization decision from the conditions of the policy
  * elements that match a request and the validity of the authority behind it.
  *
- * Source: requirements 06 §3 (the precedence table). The PHP evaluator (M2) is tested against the
+ * Source: the precedence table. The PHP evaluator is tested against the
  * outcome function below, so this file is the specification, not a description of the code.
  *
  * Checked: every property below holds for all combinations of up to 6 matching elements (exhaustive
@@ -30,7 +30,7 @@ one sig Valid, Invalid, AuthorityUnknown extends Authority {}
 abstract sig Outcome {}
 one sig Permit, Deny, Indeterminate extends Outcome {}
 
--- The precedence table of 06 §3, first matching row wins, for elements with these effects and values.
+-- The precedence table, first matching row wins, for elements with these effects and values.
 fun table[es: set Element, eff: Element -> Effect, v: Element -> Value, a: Authority]: one Outcome {
     (some e: es | e.eff = ForbidEffect and e.v = True) => Deny                      -- 1
     else (some e: es | e.eff = ForbidEffect and e.v = Unknown) => Indeterminate     -- 2
@@ -61,7 +61,7 @@ pred resolvesAuthority[a, b: Authority] {
     a = AuthorityUnknown implies b in Valid + Invalid else b = a
 }
 
-/* P1 (06 §10): a Permit never relies on an unknown: however the unknowns turn out, it stays a Permit.
+/* P1: a Permit never relies on an unknown: however the unknowns turn out, it stays a Permit.
  * So Indeterminate can't be "rounded up" to Permit by any fallback that guesses. */
 assert PermitDoesntDependOnUnknowns {
     all es, rs: set Element, m: es -> rs, a, b: Authority |
@@ -70,7 +70,7 @@ assert PermitDoesntDependOnUnknowns {
 }
 check PermitDoesntDependOnUnknowns for 6 Element expect 0
 
-/* P3 (06 §10): adding a forbid never turns a refusal into a Permit. */
+/* P3: adding a forbid never turns a refusal into a Permit. */
 assert AddingAForbidNeverPermits {
     all es: set Element, e: Element, a: Authority |
         (e.effect = ForbidEffect and outcome[es, a] != Permit) implies outcome[es + e, a] != Permit
@@ -103,15 +103,15 @@ assert PermitNeedsEverything {
 check PermitNeedsEverything for 6 Element expect 0
 
 /* The outcome depends only on the set of matching elements, never on their order: by construction,
- * the function above takes a set. The evaluator must be equivalent to it (M2's model-based tests). */
+ * the function above takes a set. The evaluator must be equivalent to it (the model-based tests). */
 
 /* Indeterminate is honest: when it's reported, the unknowns could make the outcome a Permit.
  *
- * This doesn't hold, by design of 06 §3, and the counterexample is documented here rather than
+ * This doesn't hold, by design, and the counterexample is documented here rather than
  * hidden: an unknown forbid with no permit that could apply gives Indeterminate, although every
  * resolution gives Deny. Row 2 reports "something couldn't be evaluated" as an operational signal
  * even when it can't change the result. Whether row 2 should give Deny when no permit could apply
- * is open question Q-09. */
+ * is an open question. */
 assert IndeterminateOnlyWhenItCouldMatter {
     -- "Some resolution of the unknowns permits", stated first-order (Alloy can't search for the
     -- resolution itself): a permit that holds or might, no forbid that surely holds, and an
@@ -129,7 +129,7 @@ run SomePermit { some es: set Element, a: Authority | outcome[es, a] = Permit } 
 run SomeDeny { some es: set Element, a: Authority | outcome[es, a] = Deny } for 3 Element expect 1
 run SomeIndeterminate { some es: set Element, a: Authority | outcome[es, a] = Indeterminate } for 3 Element expect 1
 
-/* Permit-offline (XP-03, P1′): an outcome of its own, which an OfflineDecider may give while a store is
+/* Permit-offline (P1′): an outcome of its own, which an OfflineDecider may give while a store is
  * unreachable. The table's outcome is Indeterminate first; the offline path is asked only when every
  * reason for that is an unreachable store (never for an unknown forbid: unknown_forbid is a reason of
  * its own), for an operation that accepts it, where a permit could have applied, and the decider holds.
@@ -186,9 +186,9 @@ run SomePermitOffline {
     some es, u: set Element, a: Authority, au: Flag | offlineOutcome[es, a, u, au, On, On, On] = PermitOffline
 } for 6 Element expect 1
 
-/* The two configurations (XP-16, MP-1): the extension points at their default (enterprise), and all
- * engaged (extended). The points are offline decisions (XP-03): an OfflineDecider registered, for an
- * operation that accepts Permit-offline; and the pessimistic mode of ordered conditions (XP-15, M2-11),
+/* The two configurations: the extension points at their default (enterprise), and all
+ * engaged (extended). The points are offline decisions: an OfflineDecider registered, for an
+ * operation that accepts Permit-offline; and the pessimistic mode of ordered conditions,
  * below. */
 abstract sig ExtensionPoint {}
 one sig OfflineDecisions, PessimisticOrdering extends ExtensionPoint {}
@@ -197,7 +197,7 @@ fun decide[es: set Element, a: Authority, unreachable: set Element, authorityUnr
     offlineOutcome[es, a, unreachable, authorityUnreachable, (OfflineDecisions in engaged => On else Off), On, holds]
 }
 
-/* MP-1: with nothing engaged, the decision is the table, whatever stores are unreachable. */
+/* With nothing engaged, the decision is the table, whatever stores are unreachable. */
 assert DefaultIsTheTable {
     all es, u: set Element, a: Authority, au, h: Flag | decide[es, a, u, au, h, none] = outcome[es, a]
 }
@@ -266,14 +266,14 @@ fact extendedFixture {
 
 run fixturesExtended { one ExtendedRequest and no Request and no OrderedRequest and no Ordered } for 4 Element
 
-/* Ordered conditions (XP-15, M2-11): a rule whose condition is on an ordered fact, e.g. "readiness ≥ 2",
+/* Ordered conditions: a rule whose condition is on an ordered fact, e.g. "readiness ≥ 2",
  * on a bounded scale, higher being worse (here 0..3). The fact is known (now), or unknown with or without
  * a last known value. A rule answers as RuleElements makes it the evaluator's elements: a forbid rule is
  * a forbid that holds when its condition does; a permit rule, a permit that holds when its requirement
  * is met; and either, when it can't tell, an unknown forbid. In the default configuration an unknown fact
  * can't be told (missing data); with PessimisticOrdering engaged, it's decided at every value it may
  * have, from the last known one to the top of the scale: a forbid applies if it applies at any. A
- * requirement counts as unmet (RDY-04) unless it's met at every value of the scale: assuming the worst
+ * requirement counts as unmet unless it's met at every value of the scale: assuming the worst
  * of the fact is no reason to meet one, even one that a worse value would meet. */
 abstract sig Level {}
 one sig L0, L1, L2, L3 extends Level {}
@@ -355,7 +355,7 @@ run SomePermitOfflineWithAnOrderedRule {
 -- How permissive an outcome is.
 fun permissiveness: Outcome -> Int { Deny -> 0 + Indeterminate -> 1 + PermitOffline -> 1 + Permit -> 2 }
 
-/* R2 (XP-15, RDY-04), in the extended configuration: with the fact unknown, the decision is never more
+/* R2, in the extended configuration: with the fact unknown, the decision is never more
  * permissive than at any value the fact may have; in particular never a Permit that one of them denies. */
 assert UnknownIsNoMorePermissive {
     all es: set Element, a: Authority, last: lone Level, l: possible[none, last] |
@@ -371,7 +371,7 @@ assert DefaultUnknownIsNoMorePermissive {
 }
 check DefaultUnknownIsNoMorePermissive for 4 Element expect 1
 
-/* MP-1, in the default configuration: a rule on an unknown fact can't tell, so unless a forbid that holds
+/* In the default configuration: a rule on an unknown fact can't tell, so unless a forbid that holds
  * decides it, the decision is Indeterminate (missing data, in the evaluator's reasons). */
 assert DefaultUnknownOrderedIsIndeterminate {
     all es: set Element, a: Authority, last: lone Level |
@@ -395,7 +395,7 @@ assert WithoutOrderedRulesItsTheTable {
 check WithoutOrderedRulesItsTheTable for 4 Element expect 0
 
 -- Engaged, an unknown fact with no history is a Deny under a forbid on any value: the mode's point, not a
--- bug (RDY-04).
+-- bug.
 run NoHistoryDenies {
     some e: Ordered | e.effect = ForbidEffect and decideOrdered[e, Valid, none, none, ExtensionPoint] = Deny
 } for 1 Element expect 1

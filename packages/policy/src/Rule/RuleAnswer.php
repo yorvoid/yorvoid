@@ -9,7 +9,7 @@ use YorvoID\Core\Authorization\IndeterminateReason;
 
 /**
  * What a rule says about one request. "Can't tell" counts as a refusal that can't be ruled out: the
- * decision is Indeterminate, never a Permit (AUZ-007).
+ * decision is Indeterminate, never a Permit.
  *
  * @api
  */

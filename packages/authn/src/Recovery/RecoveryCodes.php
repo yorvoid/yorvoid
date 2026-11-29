@@ -49,7 +49,7 @@ use YorvoID\Core\Time;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Recovery codes (ATN-025, ATN-026, ATN-029): codes a person saves when they set up their account, each
+ * Recovery codes: codes a person saves when they set up their account, each
  * of which gets them back in once if they lose their passkeys.
  *
  * - 10 by default, each 120 random bits, written as 24 characters of Crockford's base 32 in groups of
@@ -120,7 +120,7 @@ final readonly class RecoveryCodes implements OperationHandler
 
         return $this->transactions->run(function () use ($session, $permit, $origin): array {
             // Two new sets at once are made one after the other: the later replaces the earlier, and only
-            // one set works; and only one of two first sets adds the credential (D-52).
+            // one set works; and only one of two first sets adds the credential.
             $this->principals->lock($session->realm, $session->principalId);
             $credential = $this->credential($session->realm, $session->principalId);
 
@@ -252,7 +252,7 @@ final readonly class RecoveryCodes implements OperationHandler
      */
     private function useCode(Realm $realm, PrincipalId $principalId, string $hash, Permit $permit, Origin $origin, ?string $device, ?string $address, ?Secret $deviceCookie): ?StartedSession
     {
-        // Two recoveries of one account at once take turns: each sees the other's cool-down and sessions (D-52).
+        // Two recoveries of one account at once take turns: each sees the other's cool-down and sessions.
         $this->principals->lock($realm, $principalId);
 
         $credential = $this->credential($realm, $principalId);

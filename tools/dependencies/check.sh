@@ -1,5 +1,5 @@
 #!/bin/sh
-# Each package uses only what its composer.json requires (REPOS-03): composer-dependency-analyser, run on
+# Each package uses only what its composer.json requires: composer-dependency-analyser, run on
 # every package as if it were the root, with the monorepo's vendor directory.
 set -eu
 

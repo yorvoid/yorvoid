@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Delegation;
 
 /**
- * Whether a delegation is within its parent, on every dimension (06 §5.2, M3-1): what issuing it
+ * Whether a delegation is within its parent, on every dimension: what issuing it
  * checks, and every use checks again for the whole chain. Its reason when it isn't, else null.
  *
  * @api

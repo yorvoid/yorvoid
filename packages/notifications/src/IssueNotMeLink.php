@@ -16,7 +16,7 @@ use YorvoID\Core\Realm;
 
 /**
  * Issues the token of a security notification's "this wasn't me" link: YorvoID's own doing, as the
- * host's operator, and the only way to issue one (M2-13).
+ * host's operator, and the only way to issue one.
  *
  * @implements Command<IssuedToken>
  *

@@ -137,7 +137,7 @@ final class CachedPolicyStoreTest extends TestCase
         $version = $inner->version($other);
         self::assertSame($version, $store->version($other));
         $inner->bump($other);
-        self::assertSame($version + 1, $store->version($other), 'Read as it is now, never kept for a request (D-44).');
+        self::assertSame($version + 1, $store->version($other), 'Read as it is now, never kept for a request.');
         self::assertSame($version, $scope->within($other, ['policy' => $version], static fn (): int => $store->version($other)), 'Inside a decision, the version it read before judging.');
         self::assertSame($version + 1, $scope->within($this->realm, ['policy' => $version], static fn (): int => $store->version($other)), 'Only in its realm.');
         self::assertSame($version + 1, $scope->within($other, ['relations' => $version], static fn (): int => $store->version($other)), 'Only for the sources it read.');
@@ -179,7 +179,7 @@ final class CachedPolicyStoreTest extends TestCase
         }
 
         $inner->add($tuple);
-        self::assertSame($inner->version($this->realm), $store->version($this->realm), 'Read as it is now, never kept for a request (D-44).');
+        self::assertSame($inner->version($this->realm), $store->version($this->realm), 'Read as it is now, never kept for a request.');
 
         foreach ([
             static fn (CachedRelationStore $store) => $store->add($tuple),

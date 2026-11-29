@@ -53,7 +53,7 @@ final class RequestOrigins
 
     /**
      * An API's request carries a bearer token or is on an API path; a proxy's Basic auth doesn't make a
-     * page an API. The request says it itself, so a rule may only narrow by it (D-45).
+     * page an API. The request says it itself, so a rule may only narrow by it.
      */
     private function kind(Request $request): OriginKind
     {

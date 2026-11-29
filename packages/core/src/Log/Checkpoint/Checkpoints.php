@@ -24,7 +24,7 @@ use YorvoID\Core\Log\Verification;
 use YorvoID\Core\Realm;
 
 /**
- * Takes checkpoints of the security log, and verifies the log against them (AUD-003). Take one
+ * Takes checkpoints of the security log, and verifies the log against them. Take one
  * regularly, e.g. every few minutes from cron: what's recorded after the last one has only the chain's
  * protection until the next.
  *
@@ -32,7 +32,7 @@ use YorvoID\Core\Realm;
  * Ed25519 to ES256 keys anchors each realm, so that under a FIPS provider without EdDSA, where the
  * Ed25519 checkpoints can't be checked, the anchor covers what they did. It certifies the tail after the
  * last Ed25519 checkpoint just as any new checkpoint does. A checkpoint that can't be signed raises the
- * audit alert (AUD-006): a missing checkpoint is a lost audit record.
+ * audit alert: a missing checkpoint is a lost audit record.
  *
  * @api
  */

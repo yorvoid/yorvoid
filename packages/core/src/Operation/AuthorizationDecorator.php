@@ -11,7 +11,7 @@ use YorvoID\Core\Event\Origin;
  * An Authorization around another, which it forwards everything to: extend it and override what you
  * add to, usually decide() and decideConsequence(), e.g. to trace or to refuse more. It can narrow the
  * inner decision, returning it or a Decision::deny() or Decision::indeterminate() of its own, but not
- * permit: a Permit comes only from the Evaluator (D-50).
+ * permit: a Permit comes only from the Evaluator.
  *
  * ```php
  * final class Traced extends AuthorizationDecorator

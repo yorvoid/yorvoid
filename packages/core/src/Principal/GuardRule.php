@@ -6,7 +6,7 @@ namespace YorvoID\Core\Principal;
 
 /**
  * An invariant that every change to a principal must keep, whichever command, page or console command
- * makes it (IDN-016): "at least one active owner", Quire's "the last administrator can't be suspended".
+ * makes it: "at least one active owner", Quire's "the last administrator can't be suspended".
  *
  * A rule sees the change after it's written, inside its transaction, while other changes in the realm
  * wait: so two administrators suspending the last two owners at the same moment can't both succeed.

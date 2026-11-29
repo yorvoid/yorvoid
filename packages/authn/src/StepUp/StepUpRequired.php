@@ -7,9 +7,9 @@ namespace YorvoID\Authn\StepUp;
 use YorvoID\Core\Exception\YorvoIDException;
 
 /**
- * The session hasn't proved who it is recently enough, or strongly enough, for the operation (ATN-070):
+ * The session hasn't proved who it is recently enough, or strongly enough, for the operation:
  * a session taken over hours ago mustn't be able to add the attacker's passkey. The requirement is the
- * remedy (D-07): ask the person to confirm it's them, e.g. with Passkeys::beginStepUp() for its
+ * remedy: ask the person to confirm it's them, e.g. with Passkeys::beginStepUp() for its
  * operation, then retry.
  *
  * @api

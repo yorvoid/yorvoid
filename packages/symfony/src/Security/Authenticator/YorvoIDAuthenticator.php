@@ -26,8 +26,8 @@ use YorvoID\Symfony\Security\RequestOrigins;
 use YorvoID\Throttle\Throttled;
 
 /**
- * What YorvoID's authenticators share (PLT-010): each handles one route of YorvoID's, starts a
- * YorvoID session, keeps only its token in the PHP session (SES-008), sets the device cookie, and
+ * What YorvoID's authenticators share: each handles one route of YorvoID's, starts a
+ * YorvoID session, keeps only its token in the PHP session, sets the device cookie, and
  * answers in JSON. Put them in your own firewall; YorvoID defines none.
  *
  * @internal

@@ -8,8 +8,7 @@ use YorvoID\Core\Authorization\ResourceRef;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Which resources a delegation covers: a type, and a conjunction of conditions on it (M3-1's selector
- * language). A child delegation's selector is within its parent's when it has the same type and the
+ * Which resources a delegation covers: a type, and a conjunction of conditions on it. A child delegation's selector is within its parent's when it has the same type and the
  * parent's conditions, with more, or with a smaller set of IDs in place of the parent's: syntactic, so
  * decidable, and incomplete on purpose (an equivalent selector written differently is refused).
  *

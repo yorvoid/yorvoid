@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use YorvoID\IntentVerifier\VerifierLog;
 
 /**
- * What every VerifierLog keeps (INT-010): a nonce counts as used by any entry with it but its
+ * What every VerifierLog keeps: a nonce counts as used by any entry with it but its
  * "prepared" one, at or after the time asked for, also for another instance over the same log. Entries
  * before that time may be ignored, so the contract doesn't ask about them.
  *

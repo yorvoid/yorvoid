@@ -13,7 +13,7 @@ use YorvoID\Core\Operation\ConcernsResource;
 /**
  * What isGranted() was given for a declared ability, as the resource and the subject the policy decides
  * on: only what says which resource it is about, or that it is about none. Anything else is refused,
- * rather than decided with no resource, where a forbid or a rule on the resource wouldn't apply (H-5).
+ * rather than decided with no resource, where a forbid or a rule on the resource wouldn't apply.
  *
  * @internal
  */

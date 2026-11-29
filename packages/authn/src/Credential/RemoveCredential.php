@@ -11,7 +11,7 @@ use YorvoID\Core\Operation\SelfOperation;
 use YorvoID\Core\Realm;
 
 /**
- * Removes a credential from the signed-in principal's own account (ATN-005).
+ * Removes a credential from the signed-in principal's own account.
  *
  * @implements SelfOperation<null>
  *
@@ -21,7 +21,7 @@ use YorvoID\Core\Realm;
 final readonly class RemoveCredential implements SelfOperation
 {
     /**
-     * @param bool $endOtherSessions Whether the principal's other sessions end too (SES-006), e.g. because the
+     * @param bool $endOtherSessions Whether the principal's other sessions end too, e.g. because the
      *                               passkey was on a lost phone
      */
     public function __construct(

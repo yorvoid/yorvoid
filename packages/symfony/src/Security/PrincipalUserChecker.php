@@ -10,7 +10,7 @@ use Symfony\Component\Security\Core\User\UserCheckerInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
- * Refuses principals that aren't active, e.g. suspended ones (PLT-011): the user checker of a
+ * Refuses principals that aren't active, e.g. suspended ones: the user checker of a
  * firewall whose users are PrincipalUsers.
  *
  * @api

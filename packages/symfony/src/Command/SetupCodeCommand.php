@@ -21,7 +21,7 @@ use YorvoID\Core\Operation\Operator;
 use YorvoID\Core\Realm;
 
 /**
- * Prints a setup code that claims a fresh realm (ATN-034): whoever installs the application runs it.
+ * Prints a setup code that claims a fresh realm: whoever installs the application runs it.
  *
  * @internal
  */

@@ -38,8 +38,8 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * Rotating the signing keys with yorvoid:keys:rotate (OPS-003), with sessions and tokens in flight
- * (OPS-045): what the old key signed keeps verifying until it's removed, and nothing people hold stops
+ * Rotating the signing keys with yorvoid:keys:rotate, with sessions and tokens in flight:
+ * what the old key signed keeps verifying until it's removed, and nothing people hold stops
  * working. Sessions and one-time tokens are random secrets kept as hashes, not signed, so no rotation
  * reaches them; this test keeps it so. Intents in flight while the verifier's keys rotate are in
  * VerifierTest.

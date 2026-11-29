@@ -10,8 +10,8 @@ use YorvoID\Symfony\Factories;
 
 /**
  * Whether the configuration reaches the assurance level its session preset targets (NIST SP 800-63B-4,
- * docs/security/assurance-levels.md). Passkeys, which YorvoID always offers, are phishing-resistant
- * (ATN-062); what can fall short is user verification, session lifetimes, and synced passkeys at AAL3.
+ * docs/security/assurance-levels.md). Passkeys, which YorvoID always offers, are phishing-resistant;
+ * what can fall short is user verification, session lifetimes, and synced passkeys at AAL3.
  *
  * @internal
  */

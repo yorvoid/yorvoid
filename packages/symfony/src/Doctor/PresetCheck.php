@@ -11,7 +11,7 @@ use YorvoID\Symfony\Limits;
 use YorvoID\Symfony\Presets;
 
 /**
- * Where the application's settings are weaker than its preset's (PLT-090). Stronger ones are fine: a
+ * Where the application's settings are weaker than its preset's. Stronger ones are fine: a
  * preset is a starting point, not a ceiling.
  *
  * @internal

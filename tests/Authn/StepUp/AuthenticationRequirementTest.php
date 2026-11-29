@@ -14,7 +14,7 @@ use YorvoID\Core\Duration;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * What a sensitive operation needs (ATN-070, ATN-071).
+ * What a sensitive operation needs.
  */
 final class AuthenticationRequirementTest extends TestCase
 {

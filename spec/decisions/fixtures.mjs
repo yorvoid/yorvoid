@@ -3,8 +3,8 @@
 // (tests/Core/Authorization/PrecedenceFixturesTest.php):
 //
 //   node decisions/fixtures.mjs > decisions/fixtures.json                    the default configuration
-//   node decisions/fixtures.mjs extended > decisions/fixtures-extended.json  the extended one (XP-16)
-//   node decisions/fixtures.mjs ordered > decisions/fixtures-ordered.json    ordered conditions (XP-15)
+//   node decisions/fixtures.mjs extended > decisions/fixtures-extended.json  the extended one
+//   node decisions/fixtures.mjs ordered > decisions/fixtures-ordered.json    ordered conditions
 //
 // Each fixture is [elements, authority, outcome]: an element is P (permit) or F (forbid) with + (holds),
 // - (fails) or ? (unknown), e.g. "F?,P+", and the authority holds, fails or is unknown. In the extended

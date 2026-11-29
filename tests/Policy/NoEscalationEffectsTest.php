@@ -40,7 +40,7 @@ use YorvoID\Tests\Policy\Fixtures\PolicyWorld;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * M2-13: what no-escalation weighs a link and a deleted group by, on a schema with more to follow than
+ * What no-escalation weighs a link and a deleted group by, on a schema with more to follow than
  * Acme's: folders hold documents, which hold comments.
  *
  * - folder: parent; owner, inherited through parent; member, implied by owner and guest; guest, implied by member

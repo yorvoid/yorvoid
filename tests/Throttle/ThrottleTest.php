@@ -17,7 +17,7 @@ use YorvoID\Throttle\Throttled;
 use YorvoID\Throttle\ThrottleStore;
 
 /**
- * Throttling on every implementation (ATN-040, ATN-041).
+ * Throttling on every implementation.
  */
 final class ThrottleTest extends DatabaseTestCase
 {

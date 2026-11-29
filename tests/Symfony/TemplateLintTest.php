@@ -23,7 +23,7 @@ use YorvoID\Symfony\YorvoIDBundle;
 use YorvoID\Translation\Translator;
 
 /**
- * Each of the lint's rules, on pages written by hand (UX-014).
+ * Each of the lint's rules, on pages written by hand.
  */
 final class TemplateLintTest extends TestCase
 {

@@ -45,7 +45,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Storage\StoreUnreachable;
 
 /**
- * Decides with the policy's elements and the actor's authority, by the precedence of 06 §3, the first
+ * Decides with the policy's elements and the actor's authority, by the precedence table, the first
  * row that applies:
  *
  *   1. a forbid holds                → Deny, with what would lift it if nothing else would refuse
@@ -101,20 +101,20 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     /**
      * @param iterable<PolicyElement>    $elements  The policy: permits and forbids
      * @param OfflineDecider|null        $offline   Asked while a store is unreachable, for the operations that accept it
-     * @param iterable<VersionSource>    $versions  What each decision records the version of (AUZ-009)
+     * @param iterable<VersionSource>    $versions  What each decision records the version of
      * @param IdGenerator                $ids       Each decision's ID
-     * @param DecisionLog|null           $decisions Where decisions are recorded (AUZ-040); without it, nowhere
-     * @param iterable<ProvesActors>     $actors    What proves actors beyond core's own, e.g. sessions (StoredSessions, D-45)
+     * @param DecisionLog|null           $decisions Where decisions are recorded; without it, nowhere
+     * @param iterable<ProvesActors>     $actors    What proves actors beyond core's own, e.g. sessions (StoredSessions)
      * @param DecisionScope|null         $scope     The one the cached stores read in, so that they read at the versions a
-     *                                              decision read before judging (D-44); its own, if not given
-     * @param AttributeMacs|null         $macs      How the attributes a decision read are recorded (M-9); without one, those
+     *                                              decision read before judging; its own, if not given
+     * @param AttributeMacs|null         $macs      How the attributes a decision read are recorded; without one, those
      *                                              that aren't public are withheld
      * @param VersionMemo|null           $memo      Opt-in: an ability's permit, for showing, decided at the versions the request
      *                                              first read (pinned); off without one
      * @param ValidatesChains|null       $chains    What validates a delegation's chain at a use; without one, an actor under a
      *                                              delegation decides nothing (Indeterminate)
      * @param iterable<MatchesSelectors> $selectors What matches a delegation's conditions core can't: attributes, relations
-     * @param ResolvesRootAnchors|null   $anchors   An outside authority over a chain's root, asked at every use (M3-6)
+     * @param ResolvesRootAnchors|null   $anchors   An outside authority over a chain's root, asked at every use
      * @param StepUpCheck|null           $stepUp    What checks the proof a delegation asks of its delegate
      *
      * @throws IntegratorError When an element is neither a permit nor a forbid, two share a name, a
@@ -194,8 +194,8 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * Every evaluator holds one's own account to the self-service policy, whatever permits the change
-     * (M2-13, H-4): with the self-service permit's policy, or none, which refuses, without one.
+     * Every evaluator holds one's own account to the self-service policy, whatever permits the change:
+     * with the self-service permit's policy, or none, which refuses, without one.
      *
      * @param array<string, PolicyElement> $list
      *
@@ -254,7 +254,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
      *                                                authority check's, if it's PrincipalAuthority, when not given
      * @param ValidatesChains|null       $chains      What validates delegations' chains (yorvoid/delegation)
      * @param iterable<MatchesSelectors> $selectors   What matches a delegation's conditions on attributes and relations
-     * @param ResolvesRootAnchors|null   $anchors     An outside authority over a chain's root (M3-6)
+     * @param ResolvesRootAnchors|null   $anchors     An outside authority over a chain's root
      * @param StepUpCheck|null           $stepUp      What checks the proof a delegation asks of its delegate
      */
     public static function builtIn(
@@ -301,12 +301,12 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
 
     public function decide(OperationDescription $operation, Command $command, Actor $actor, Origin $origin): Decision
     {
-        // For this command and this actor only: Operations issues on it once (D-50).
+        // For this command and this actor only: Operations issues on it once.
         return self::bound($this->evaluate(Request::forOperation($operation, $command, $actor, $origin, $this->clock->now())), $command, $actor);
     }
 
     /**
-     * A consequence of a permitted operation (D-50): the parent's decision holds, so its permits and
+     * A consequence of a permitted operation: the parent's decision holds, so its permits and
      * the authority check aren't asked again, and neither are the forbids, except those that apply to
      * consequences (AppliesToConsequences). The actor is proven again, its versions are read, and it's
      * recorded under the parent.
@@ -359,7 +359,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
 
     /**
      * Whether the actor holds an ability on each of these resources, decided as one by one, at one
-     * moment: the elements that preload read what the batch needs at once (AUZ-030, AUZ-032).
+     * moment: the elements that preload read what the batch needs at once.
      *
      * @param list<array{ResourceRef|null, object|null}> $asked Each resource with its subject, as decideAbility() takes them
      *
@@ -457,7 +457,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * The actor as recorded, or why it isn't one (D-45): core proves its own actors, a ProvesActors the
+     * The actor as recorded, or why it isn't one: core proves its own actors, a ProvesActors the
      * others; one nothing proves is unknown. A view-as is proven by its viewer.
      */
     private function proveActor(Actor $actor): Actor|Truth
@@ -468,7 +468,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
             return $viewer instanceof Truth ? $viewer : new ViewingAs($viewer, $actor->target);
         }
 
-        // Core unwraps a delegation itself (D-47 R1): the actor that authenticated is proven as itself; its
+        // Core unwraps a delegation itself: the actor that authenticated is proven as itself; its
         // chain is validated when the request is judged.
         if ($actor instanceof UnderDelegation) {
             $as = $this->proveActor($actor->as);
@@ -482,7 +482,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
         }
 
         // The host's operator is proven by its origin (OperatorPermit); no one, by nothing; a principal a
-        // permit acts as, by the permit (Permit::cause()), and in a decision it proves nothing (L-4).
+        // permit acts as, by the permit (Permit::cause()), and in a decision it proves nothing.
         if ($actor instanceof Operator || $actor instanceof Anonymous || $actor instanceof ActingPrincipal) {
             return $actor;
         }
@@ -534,7 +534,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * Judges at the versions read before (D-44): the stores read at them, and what moved while it judged
+     * Judges at the versions read before: the stores read at them, and what moved while it judged
      * is read after. Identified, with that read set.
      *
      * @param \Closure(): Decision $judge
@@ -565,7 +565,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * A checked read set, with the attributes the decision read as its record holds them (M-9): only a
+     * A checked read set, with the attributes the decision read as its record holds them: only a
      * checked one, since nothing reads an unchecked one's.
      *
      * @param array<string, array{string|int|bool|list<string>, bool}> $attributes By name, the value and whether it's public
@@ -615,7 +615,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * Whether what moved while the decision judged is checked, by reading the versions again (D-44): the
+     * Whether what moved while the decision judged is checked, by reading the versions again: the
      * one place that says so. It is, wherever something uses the decision beyond showing it: an
      * operation's decision, which a permit and its consequences carry; a refusal and a Permit-offline,
      * which are always recorded; a view as someone else; an ability's Permit the log records. Only an
@@ -688,7 +688,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
 
     /**
      * Who the elements decide for: the actor, or both sides of a view-as. A viewer that isn't proven views
-     * nothing: each side is judged by why it isn't (D-45).
+     * nothing: each side is judged by why it isn't.
      *
      * @return non-empty-list<Request>
      */
@@ -761,7 +761,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
             }
         }
 
-        // An actor that isn't what it claims has no authority to check (D-45).
+        // An actor that isn't what it claims has no authority to check.
         $authority = $this->unproven[$request] ?? self::safely(fn (): Truth => $this->authority->check($request));
         $reasons[] = new Reason('authority', 'authority', $authority);
         $decision = $this->precedence($request, $forbids, $authority, $permits, $reasons);
@@ -783,7 +783,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * A request by an actor under a delegation (06 §5.3, D-47): its chain valid now, the request within
+     * A request by an actor under a delegation: its chain valid now, the request within
      * the leaf's scope, the root permitted the same request now, and no forbid on it. The actor's own
      * permits don't count, and the root's evidence can't be shown for it: the delegation's own proof,
      * shown by the actor that authenticated, is the only evidence. So it's never more than the root may.
@@ -856,7 +856,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
             return [$scope, null];
         }
 
-        // The validator answers for this delegation and this actor, or it isn't believed (D-47 R1).
+        // The validator answers for this delegation and this actor, or it isn't believed.
         if (!$scope->leaf->equals($actor->delegation) || !$scope->delegate->equals($delegate)) {
             return [Truth::unknown(IndeterminateReason::ConflictingRecords, 'The chain validated isn\'t the one asked for, or not for this actor.')->grounded(Ground::authority('inconsistent_chain')), null];
         }
@@ -871,7 +871,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
 
         $asRoot = $request->by(new ActingPrincipal($request->realm, $scope->root));
 
-        // Only a proven actor's request gets here; copied all the same, as every actor change does (D-45).
+        // Only a proven actor's request gets here; copied all the same, as every actor change does.
         if (isset($this->unproven[$request])) {
             $this->unproven[$asRoot] = $this->unproven[$request];
         }
@@ -1129,7 +1129,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
 
         $couldPermit = [] !== $permits['holds'] || [] !== $permits['unknown'];
 
-        // 2. Reported even when nothing could permit it (Q-09): the unknown is an operational signal.
+        // 2. Reported even when nothing could permit it: the unknown is an operational signal.
         if ([] !== $forbids['unknown']) {
             return Decision::indeterminate(
                 self::why([IndeterminateReason::UnknownForbid], $forbids['unknown']),
@@ -1233,7 +1233,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
 
     /**
      * A decision of any verdict: only here, since Decision's constructor is private to everything else,
-     * so that nothing but the evaluator permits (D-50).
+     * so that nothing but the evaluator permits.
      *
      * @param list<Reason>              $reasons
      * @param list<Remedy>              $remedies

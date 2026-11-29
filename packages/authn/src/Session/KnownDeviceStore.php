@@ -8,7 +8,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * The devices each principal has signed in from, by the SHA-256 hash of their device cookie (SES-012).
+ * The devices each principal has signed in from, by the SHA-256 hash of their device cookie.
  *
  * @api
  *

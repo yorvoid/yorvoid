@@ -14,7 +14,7 @@ use YorvoID\PolicyTesting\PolicySuite;
 use YorvoID\PolicyTesting\PolicyTests;
 
 /**
- * Runs the policy's cases and reports each (AUZ-043); fails when one doesn't pass. With
+ * Runs the policy's cases and reports each; fails when one doesn't pass. With
  * --format=json, for CI.
  *
  * @internal

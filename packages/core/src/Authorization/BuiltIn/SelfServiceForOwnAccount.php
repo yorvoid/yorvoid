@@ -15,7 +15,7 @@ use YorvoID\Core\Operation\SelfServicePolicy;
 /**
  * Someone changing their own account shows what the self-service policy asks of it, whatever permits the
  * change, e.g. their role: a manager who recovered an account doesn't move its email address during the
- * hold (M2-13, H-4). Every evaluator has it. The operator, the final authority, has no account of its own.
+ * hold. Every evaluator has it. The operator, the final authority, has no account of its own.
  *
  * @internal
  */

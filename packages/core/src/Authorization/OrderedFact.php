@@ -7,7 +7,7 @@ namespace YorvoID\Core\Authorization;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * A fact on an ordered scale (XP-15), e.g. a readiness level: its scale, and its value when it's known,
+ * A fact on an ordered scale, e.g. a readiness level: its scale, and its value when it's known,
  * else the last value that was. Higher is worse, by convention: a host whose scale runs the other way
  * (DEFCON 1 is the most severe) maps it so that it does.
  *

@@ -22,7 +22,7 @@ use YorvoID\Tests\Policy\Fixtures\PolicyWorld;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * Decisions (OPS-042): an editor of a server publishes one of its sites' pages, the role found three
+ * Decisions: an editor of a server publishes one of its sites' pages, the role found three
  * levels up (page → site → server). Cached: as the request's second decision, with the shared pool
  * warm. Uncached: nothing cached, every read from PostgreSQL. A batch of 100 pages at once. And 100
  * cached decisions one by one in one request, as a page that shows 100 links decides them: each reads
