@@ -1,7 +1,7 @@
 # The tools that check YorvoID's formal models, pinned and verified, so that a check gives the same
 # answer on every machine and in CI, and nothing is downloaded while models run.
 # Debian 13: Apalache needs Java 21, and Quint's evaluator glibc 2.39 or later.
-FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
+FROM node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates curl openjdk-21-jre-headless \
