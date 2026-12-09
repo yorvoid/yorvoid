@@ -84,6 +84,8 @@ A request about no resource, such as an ability in the whole realm or creating a
 
 Neither waits for a proof: taking authority back never escalates.
 
+Deleting a principal revokes every delegation issued by or to it, as one of the deletion's consequences, with the reason `principal_deleted`: register `RevokeDelegationsOfDeletedPrincipals` as a listener of `PrincipalStatusChanging` (the Symfony bundle does). What was passed on from them stops at its next use, as after any revocation. Without the listener, those chains already fail, since a deleted principal isn't active; the listener keeps the records true. Suspending revokes nothing: the chains fail while the principal is suspended, and hold again after.
+
 ## The abilities
 
 The package names its abilities (`DelegationAbilities::NAMES`); whatever installs it declares them. The Symfony bundle does. In plain PHP, declare them with the rest of your policy:

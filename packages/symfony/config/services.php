@@ -84,6 +84,7 @@ use YorvoID\Delegation\DelegationEffects;
 use YorvoID\Delegation\Delegations;
 use YorvoID\Delegation\DelegationStore;
 use YorvoID\Delegation\DelegationsVersion;
+use YorvoID\Delegation\RevokeDelegationsOfDeletedPrincipals;
 use YorvoID\Delegation\Storage\DbalDelegationStore;
 use YorvoID\Flows\Flows;
 use YorvoID\Flows\FlowStore;
@@ -422,6 +423,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(ForgetRolesOfDeletedPrincipals::class)->tag('kernel.event_listener', ['event' => PrincipalStatusChanging::class]);
     $services->set(ForgetRelationsOfDeletedPrincipals::class)->tag('kernel.event_listener', ['event' => PrincipalStatusChanging::class]);
     $services->set(ForgetAttributesOfDeletedPrincipals::class)->tag('kernel.event_listener', ['event' => PrincipalStatusChanging::class]);
+    $services->set(RevokeDelegationsOfDeletedPrincipals::class)->tag('kernel.event_listener', ['event' => PrincipalStatusChanging::class]);
     $services->set(RemovePasskeyWithCredential::class)->tag('kernel.event_listener', ['event' => CredentialRemoving::class]);
 
     // Security: the user, the request's YorvoID session, the authenticators, the endpoints.

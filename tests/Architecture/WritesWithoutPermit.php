@@ -177,6 +177,7 @@ final class WritesWithoutPermit
         'YorvoID\\Delegation\\DelegationsVersion::name' => ['read', 'reads'],
         'YorvoID\\Delegation\\DelegationsVersion::version' => ['read', 'reads'],
         'YorvoID\\Delegation\\DelegationsVersion::versionStore' => ['read', 'reads'],
+        'YorvoID\\Delegation\\RevokeDelegationsOfDeletedPrincipals::__invoke' => ['event', 'a listener: YorvoID makes the event, inside the operation that causes it', 'YorvoID\\Core\\Principal\\Event\\PrincipalStatusChanging'],
         'YorvoID\\Policy\\Attribute\\AttributeSelectors::answers' => ['read', 'reads'],
         'YorvoID\\Policy\\Attribute\\AttributeSelectors::match' => ['read', 'reads'],
         'YorvoID\\Policy\\AbilityActions::actions' => ['read', 'reads'],
