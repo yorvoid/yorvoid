@@ -69,6 +69,9 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # Symfony's components move together, so a pull request never mixes two of its minors.
+      symfony:
+        patterns: ["symfony/*"]
       minor-and-patch:
         update-types: [minor, patch]
 
