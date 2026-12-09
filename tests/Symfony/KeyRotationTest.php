@@ -34,6 +34,7 @@ use YorvoID\Core\Principal\PrincipalKind;
 use YorvoID\Core\Principal\Principals;
 use YorvoID\Core\Realm;
 use YorvoID\Tests\Support\Permits;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -46,9 +47,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 #[Group('ed25519-keys')]
 final class KeyRotationTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -127,7 +127,7 @@ final class KeyRotationTest extends TestCase
         self::assertSame(Command::FAILURE, $status);
         self::assertStringContainsString('YorvoID has no key file to rotate: set yorvoid.keys.file', $display);
 
-        $this->kernel?->shutdown();
+        $this->kernel()->shutdown();
         $this->kernel = null;
         new Filesystem()->remove($this->directory.'/cache');
         $this->boot();
@@ -320,8 +320,8 @@ final class KeyRotationTest extends TestCase
     private function boot(bool|array $keys = true): ContainerInterface
     {
         $this->kernel = new TestKernel($this->directory, \is_array($keys) ? $keys : ($keys ? ['keys' => ['file' => $this->file()]] : []));
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->kernel()->boot();
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
 
         return $container;
@@ -334,8 +334,7 @@ final class KeyRotationTest extends TestCase
      */
     private function command(string $name, array $input = []): array
     {
-        \assert(null !== $this->kernel);
-        $tester = new CommandTester(new Application($this->kernel)->find($name));
+        $tester = new CommandTester(new Application($this->kernel())->find($name));
         $status = $tester->execute($input, ['decorated' => false]);
 
         // The display's lines wrap; the text doesn't.

@@ -31,6 +31,7 @@ use YorvoID\Symfony\Security\SubjectOf;
 use YorvoID\Tests\Support\SubjectShapes;
 use YorvoID\Tests\Symfony\App\FailingInserts;
 use YorvoID\Tests\Symfony\App\HelpDraft;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\LockedPage;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
@@ -41,9 +42,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class VoterRequestsTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -174,7 +174,7 @@ final class VoterRequestsTest extends TestCase
         self::assertSame(['YorvoID: Deny.'], self::reasons($unrecorded), 'Its record couldn\'t be written: nothing to point to.');
 
         FailingInserts::$tables = [];
-        $this->kernel?->shutdown();
+        $this->kernel()->shutdown();
         $this->directory .= '-all';
         $checker = $this->checker(['audit' => ['on_failure' => 'refuse'], 'decision_log' => ['permits' => 'all', 'connection' => 'audit']]);
         \assert($checker instanceof AuthorizationChecker);
@@ -198,7 +198,7 @@ final class VoterRequestsTest extends TestCase
     private function checker(array $yorvoid = []): AuthorizationCheckerInterface
     {
         $this->kernel = new TestKernel($this->directory, $yorvoid);
-        $this->kernel->boot();
+        $this->kernel()->boot();
         $database = $this->container()->get(Database::class);
         \assert($database instanceof Database);
         new Migrator($database, Migrations::all())->migrate();
@@ -210,7 +210,7 @@ final class VoterRequestsTest extends TestCase
 
     private function container(): ContainerInterface
     {
-        $container = $this->kernel?->getContainer()->get('test.service_container');
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
 
         return $container;

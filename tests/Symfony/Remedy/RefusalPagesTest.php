@@ -44,6 +44,7 @@ use YorvoID\Symfony\Migrations;
 use YorvoID\Symfony\Remedy\NotPermittedListener;
 use YorvoID\Symfony\Twig\YorvoIDExtension;
 use YorvoID\Tests\Support\Permits;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -53,9 +54,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class RefusalPagesTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -264,11 +264,10 @@ final class RefusalPagesTest extends TestCase
         // Not the main request, or not a refusal: not YorvoID's to answer.
         $listener = $container->get(NotPermittedListener::class);
         \assert($listener instanceof NotPermittedListener);
-        \assert(null !== $this->kernel);
-        $event = new ExceptionEvent($this->kernel, Request::create('/fragment'), HttpKernelInterface::SUB_REQUEST, $refused);
+        $event = new ExceptionEvent($this->kernel(), Request::create('/fragment'), HttpKernelInterface::SUB_REQUEST, $refused);
         $listener($event);
         self::assertNull($event->getResponse());
-        $event = new ExceptionEvent($this->kernel, Request::create('/projects'), HttpKernelInterface::MAIN_REQUEST, new \RuntimeException('Something else.'));
+        $event = new ExceptionEvent($this->kernel(), Request::create('/projects'), HttpKernelInterface::MAIN_REQUEST, new \RuntimeException('Something else.'));
         $listener($event);
         self::assertNull($event->getResponse());
     }
@@ -287,8 +286,8 @@ final class RefusalPagesTest extends TestCase
     private function boot(array $yorvoid = []): ContainerInterface
     {
         $this->kernel = new TestKernel($this->directory, $yorvoid);
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->kernel()->boot();
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
         $database = $container->get(Database::class);
         \assert($database instanceof Database);
@@ -329,13 +328,12 @@ final class RefusalPagesTest extends TestCase
 
     private function answer(ContainerInterface $container, NotPermitted $refused, Request $request): Response
     {
-        \assert(null !== $this->kernel);
         $dispatcher = $container->get('event_dispatcher');
         \assert($dispatcher instanceof EventDispatcherInterface);
         $stack = $container->get('request_stack');
         \assert($stack instanceof RequestStack);
         $stack->push($request);
-        $event = new ExceptionEvent($this->kernel, $request, HttpKernelInterface::MAIN_REQUEST, $refused);
+        $event = new ExceptionEvent($this->kernel(), $request, HttpKernelInterface::MAIN_REQUEST, $refused);
         $dispatcher->dispatch($event, KernelEvents::EXCEPTION);
         $stack->pop();
 

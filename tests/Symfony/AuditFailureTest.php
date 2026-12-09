@@ -27,6 +27,7 @@ use YorvoID\Core\Storage\Database;
 use YorvoID\Core\Storage\Migration\Migrator;
 use YorvoID\Symfony\Migrations;
 use YorvoID\Tests\Symfony\App\FailingInserts;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -36,9 +37,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class AuditFailureTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     /** @var list<AuditFailed> */
     private array $alerts = [];
@@ -118,7 +118,7 @@ final class AuditFailureTest extends TestCase
         self::assertFalse($checker->isGranted('acme.pages.publish'), 'A refusal, waiting for the end of the request.');
         self::assertCount(0, $this->alerts);
 
-        $resetter = $this->kernel?->getContainer()->get('services_resetter');
+        $resetter = $this->kernel()->getContainer()->get('services_resetter');
         \assert($resetter instanceof ResetInterface);
         $resetter->reset();
         self::assertSame([[AuditFailed::DECISION_LOG, false]], array_map(static fn (AuditFailed $alert): array => [$alert->log, $alert->refused], $this->alerts()));
@@ -130,8 +130,8 @@ final class AuditFailureTest extends TestCase
     private function boot(array $yorvoid): ContainerInterface
     {
         $this->kernel = new TestKernel($this->directory, $yorvoid);
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->kernel()->boot();
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
         $database = $container->get(Database::class);
         \assert($database instanceof Database);

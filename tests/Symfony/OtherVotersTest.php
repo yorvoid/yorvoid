@@ -26,6 +26,7 @@ use YorvoID\Symfony\Security\AbstainOnYorvoIDAbilities;
 use YorvoID\Symfony\Security\PolicyVoter;
 use YorvoID\Tests\Symfony\App\DeniesPageOne;
 use YorvoID\Tests\Symfony\App\GrantsAcme;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -34,9 +35,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class OtherVotersTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -58,7 +58,7 @@ final class OtherVotersTest extends TestCase
             self::assertFalse($checker->isGranted('acme.pages.publish'), $strategy.': no role of theirs has it.');
             self::assertTrue($checker->isGranted('acme.pages.view', new ResourceRef('page', 'open')), $strategy.': YorvoID permits it.');
             self::assertTrue($checker->isGranted('acme_custom'), $strategy.': its own attribute, not a declared ability, is its to grant.');
-            $this->kernel?->shutdown();
+            $this->kernel()->shutdown();
             $this->directory .= '-'.$strategy;
         }
     }
@@ -102,7 +102,7 @@ final class OtherVotersTest extends TestCase
 
             self::assertFalse($checker->isGranted('acme.pages.view', new ResourceRef('page', 'locked')), $how.': its grant is inside the wrapper, whatever the priority.');
             self::assertTrue($checker->isGranted('acme_custom'), $how.': it still grants the application\'s own.');
-            $this->kernel?->shutdown();
+            $this->kernel()->shutdown();
             $this->directory .= '-next';
         }
     }
@@ -150,7 +150,7 @@ final class OtherVotersTest extends TestCase
             \assert($check instanceof VotersCheck);
             self::assertStringStartsWith('other voters can\'t grant a declared ability; their refusals count where the strategy weighs them (', $check->summary());
             self::assertStringContainsString(GrantsAcme::class, $check->summary(), 'The doctor names each wrapped voter by its own class.');
-            $this->kernel?->shutdown();
+            $this->kernel()->shutdown();
             $this->directory .= '-next';
         }
     }
@@ -180,7 +180,7 @@ final class OtherVotersTest extends TestCase
      */
     private function wrapped(): array
     {
-        $wrapped = $this->kernel?->getContainer()->getParameter('yorvoid.voters.wrapped');
+        $wrapped = $this->kernel()->getContainer()->getParameter('yorvoid.voters.wrapped');
         \assert(\is_array($wrapped));
 
         return array_values(array_map(strval(...), array_filter($wrapped, \is_string(...))));
@@ -188,7 +188,7 @@ final class OtherVotersTest extends TestCase
 
     private function container(): ContainerInterface
     {
-        $container = $this->kernel?->getContainer()->get('test.service_container');
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
 
         return $container;
