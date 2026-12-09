@@ -4,7 +4,7 @@
 # Every supported PHP version is a stage; PHP_VERSION picks one (8.5 for development, 8.4 in CI's job
 # for the oldest versions YorvoID supports). Dependabot proposes each stage's next patch and digest.
 ARG PHP_VERSION=8.5
-FROM php:8.4.27-cli@sha256:d63e8b80cd4c6cfd01cfa7c910522e299cdc7ca1a2b6d6563db48df3c17e6c55 AS php-8.4
+FROM php:8.4.28-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01 AS php-8.4
 FROM php:8.5.12-cli@sha256:50956f094e90a716d43bea28087d447555ad80510e386ab8c9c10d8c70d781a9 AS php-8.5
 FROM php-${PHP_VERSION}
 
