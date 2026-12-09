@@ -30,6 +30,7 @@ use YorvoID\Symfony\Security\Authenticator\SignInRefused;
 use YorvoID\Symfony\Security\CurrentSession;
 use YorvoID\Symfony\Security\Json;
 use YorvoID\Symfony\Security\SignInEntryPoint;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -37,9 +38,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class SecurityUnitTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -97,8 +97,7 @@ final class SecurityUnitTest extends TestCase
     public function testTheEntryPointSendsPagesToSignInAndJsonA401(): void
     {
         $this->service(Sessions::class);
-        \assert(null !== $this->kernel);
-        $router = $this->kernel->getContainer()->get('router');
+        $router = $this->kernel()->getContainer()->get('router');
         \assert($router instanceof UrlGeneratorInterface);
         $entryPoint = new SignInEntryPoint($router);
 
@@ -242,10 +241,10 @@ final class SecurityUnitTest extends TestCase
     {
         if (null === $this->kernel) {
             $this->kernel = new TestKernel($this->directory.'/app');
-            $this->kernel->boot();
+            $this->kernel()->boot();
         }
 
-        $service = $this->kernel->getContainer()->get($id);
+        $service = $this->kernel()->getContainer()->get($id);
         \assert($service instanceof $id);
 
         return $service;

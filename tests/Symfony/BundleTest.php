@@ -67,6 +67,7 @@ use YorvoID\Symfony\Command\MigrateCommand;
 use YorvoID\Symfony\Security\CurrentSession;
 use YorvoID\Symfony\Security\RequestOrigins;
 use YorvoID\Tests\Support\Permits;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\Throttle\Limit;
 
@@ -76,9 +77,8 @@ use YorvoID\Throttle\Limit;
  */
 final class BundleTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -213,7 +213,7 @@ final class BundleTest extends TestCase
         self::assertFalse($container->has(SecurityNotifications::class));
         self::assertFalse($container->has(EmailVerification::class), 'Without a mailer, nothing sends the link.');
         self::assertTrue($this->boot(fresh: true)->has(EmailVerification::class));
-        self::assertTrue($this->kernel?->getContainer()->has(EmailVerification::class), 'The application can send a link again.');
+        self::assertTrue($this->kernel()->getContainer()->has(EmailVerification::class), 'The application can send a link again.');
     }
 
     public function testATokenRefusalWarnsInTheApplicationsLogger(): void
@@ -580,8 +580,8 @@ final class BundleTest extends TestCase
         }
 
         $this->kernel = new TestKernel($this->directory, $yorvoid, $translations);
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->kernel()->boot();
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
 
         return $container;

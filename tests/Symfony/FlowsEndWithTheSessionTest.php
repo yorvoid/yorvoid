@@ -31,6 +31,7 @@ use YorvoID\Passkeys\Passkeys;
 use YorvoID\Passkeys\RegisterPasskey;
 use YorvoID\Symfony\Flow\SessionFlowStore;
 use YorvoID\Tests\Support\Permits;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
@@ -40,9 +41,8 @@ use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
  */
 final class FlowsEndWithTheSessionTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -67,7 +67,7 @@ final class FlowsEndWithTheSessionTest extends TestCase
             $browser->request('GET', $url);
             self::assertSame(404, $browser->getResponse()->getStatusCode(), $how.': the next person in the browser.');
             self::assertCount(0, $browser->getCrawler()->filter('[data-yorvoid-recovery-codes] code'));
-            $this->kernel?->shutdown();
+            $this->kernel()->shutdown();
             $this->directory .= '-next';
         }
     }
@@ -170,7 +170,7 @@ final class FlowsEndWithTheSessionTest extends TestCase
     private function browser(bool $keepsData = false): KernelBrowser
     {
         $this->kernel = new TestKernel($this->directory, keepsData: $keepsData);
-        $this->kernel->boot();
+        $this->kernel()->boot();
         new CommandTester(new Application($this->kernel)->find('yorvoid:migrate'))->execute([]);
 
         return $this->otherBrowser();
@@ -186,7 +186,7 @@ final class FlowsEndWithTheSessionTest extends TestCase
 
     private function container(): ContainerInterface
     {
-        $container = $this->kernel?->getContainer()->get('test.service_container');
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
 
         return $container;

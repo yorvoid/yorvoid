@@ -22,6 +22,7 @@ use YorvoID\Symfony\Templates\TemplateLint;
 use YorvoID\Symfony\Templates\TemplatePublisher;
 use YorvoID\Symfony\Templates\TemplateStatus;
 use YorvoID\Symfony\Templates\Violation;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -34,9 +35,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 #[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
 final class TemplatesTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -232,8 +232,7 @@ final class TemplatesTest extends TestCase
         self::assertSame(Command::INVALID, $status);
         self::assertStringContainsString('Name the templates to publish, or a flow.', $output);
         self::assertStringContainsString('* recovery_link', $output);
-        \assert(null !== $this->kernel);
-        self::assertStringContainsString("{% extends '@!YorvoID/flow/passkey.html.twig' %}", new Application($this->kernel)->find('yorvoid:templates:publish')->getHelp());
+        self::assertStringContainsString("{% extends '@!YorvoID/flow/passkey.html.twig' %}", new Application($this->kernel())->find('yorvoid:templates:publish')->getHelp());
 
         self::assertSame(['passkey', 'passkey_registration', 'recovery_codes', 'setup_code', 'step_up'], $this->service(TemplatePublisher::class)->published());
         $templates = Samples::TEMPLATES;
@@ -331,8 +330,7 @@ final class TemplatesTest extends TestCase
     public function testTheGalleryShowsEveryPageInEveryLanguage(): void
     {
         $this->boot();
-        \assert(null !== $this->kernel);
-        $browser = new KernelBrowser($this->kernel);
+        $browser = new KernelBrowser($this->kernel());
         $browser->disableReboot();
 
         $index = $browser->request('GET', '/_yorvoid/templates/');
@@ -377,7 +375,7 @@ final class TemplatesTest extends TestCase
         if (null === $this->kernel) {
             new Filesystem()->mkdir($this->directory.'/templates/bundles/YorvoIDBundle');
             $this->kernel = new TestKernel($this->directory);
-            $this->kernel->boot();
+            $this->kernel()->boot();
         }
     }
 
@@ -391,8 +389,7 @@ final class TemplatesTest extends TestCase
     private function service(string $id): object
     {
         $this->boot();
-        \assert(null !== $this->kernel);
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
         $service = $container->get($id);
         \assert($service instanceof $id);
@@ -408,8 +405,7 @@ final class TemplatesTest extends TestCase
     private function command(string $name, array $input = []): array
     {
         $this->boot();
-        \assert(null !== $this->kernel);
-        $tester = new CommandTester(new Application($this->kernel)->find($name));
+        $tester = new CommandTester(new Application($this->kernel())->find($name));
         $status = $tester->execute($input, ['decorated' => false]);
 
         return [$status, $tester->getDisplay()];

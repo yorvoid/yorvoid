@@ -20,6 +20,7 @@ use YorvoID\Core\Storage\VersionedCache;
 use YorvoID\Policy\Storage\CachedPolicyStore;
 use YorvoID\Relations\Storage\CachedRelationStore;
 use YorvoID\Symfony\Migrations;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -29,9 +30,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class CacheTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -101,7 +101,7 @@ final class CacheTest extends TestCase
         };
 
         self::assertNull($memo($this->boot([])), 'Off by default.');
-        $this->kernel?->shutdown();
+        $this->kernel()->shutdown();
         $this->kernel = null;
         new Filesystem()->remove($this->directory);
 
@@ -140,8 +140,8 @@ final class CacheTest extends TestCase
     private function boot(array $yorvoid): ContainerInterface
     {
         $this->kernel = new TestKernel($this->directory, $yorvoid);
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->kernel()->boot();
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
         $database = $container->get(Database::class);
         \assert($database instanceof Database);

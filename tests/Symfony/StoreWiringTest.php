@@ -16,6 +16,7 @@ use YorvoID\Symfony\DependencyInjection\Stores;
 use YorvoID\Tests\Symfony\App\AsksForTheDbalPolicyStore;
 use YorvoID\Tests\Symfony\App\AsksForThePolicyStore;
 use YorvoID\Tests\Symfony\App\AsksForTheSessionStore;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -25,9 +26,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
  */
 final class StoreWiringTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -94,7 +94,7 @@ final class StoreWiringTest extends TestCase
                 self::assertFalse($container->has($interface), $interface.' is a service of its own.');
             }
 
-            $this->kernel?->shutdown();
+            $this->kernel()->shutdown();
             new Filesystem()->remove($this->directory);
         }
     }
@@ -118,8 +118,8 @@ final class StoreWiringTest extends TestCase
     private function boot(array $services = [], array $aliases = [], bool $twig = true, bool $mailer = true, bool $translations = true, array $yorvoid = []): ContainerInterface
     {
         $this->kernel = new TestKernel($this->directory, $yorvoid, translations: $translations, twig: $twig, mailer: $mailer, services: $services, aliases: $aliases);
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->kernel()->boot();
+        $container = $this->kernel()->getContainer()->get('test.service_container');
         \assert($container instanceof ContainerInterface);
 
         return $container;

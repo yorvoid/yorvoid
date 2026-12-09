@@ -14,6 +14,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use YorvoID\Core\Crypto\CryptoProvider;
 use YorvoID\Symfony\Migrations;
 use YorvoID\Symfony\Templates\TemplatePublisher;
+use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
@@ -25,9 +26,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 #[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
 final class DoctorTest extends TestCase
 {
+    use KeepsTheKernel;
     private string $directory;
-
-    private ?TestKernel $kernel = null;
 
     protected function setUp(): void
     {
@@ -162,8 +162,7 @@ final class DoctorTest extends TestCase
     public function testNoticesAClockThatDisagreesWithTheDatabase(): void
     {
         $this->boot();
-        \assert(null !== $this->kernel);
-        $clock = $this->kernel->getContainer()->get('clock');
+        $clock = $this->kernel()->getContainer()->get('clock');
         \assert($clock instanceof MockClock);
         $clock->modify('-1 hour');
 
@@ -212,7 +211,7 @@ final class DoctorTest extends TestCase
         file_put_contents($this->directory.'/'.TemplatePublisher::UPSTREAM.'/gone.html.twig', $before);
 
         // A new process, as the next command would be: Twig remembers where it found each template.
-        $this->kernel?->shutdown();
+        $this->kernel()->shutdown();
         $this->kernel = null;
         [$status, $display] = $this->doctor();
 
@@ -260,7 +259,7 @@ final class DoctorTest extends TestCase
         }
 
         $this->kernel = new TestKernel($this->directory, $yorvoid, debugging: $debugging);
-        $this->kernel->boot();
+        $this->kernel()->boot();
     }
 
     /**
@@ -271,8 +270,7 @@ final class DoctorTest extends TestCase
     private function command(string $name, array $input = []): array
     {
         $this->boot();
-        \assert(null !== $this->kernel);
-        $tester = new CommandTester(new Application($this->kernel)->find($name));
+        $tester = new CommandTester(new Application($this->kernel())->find($name));
         $status = $tester->execute($input, ['decorated' => false]);
 
         return [$status, $tester->getDisplay()];
