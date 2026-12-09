@@ -32,15 +32,18 @@
         "ext-sodium": "*",
         "doctrine/dbal": "^4.3",
         "psr/clock": "^1.0",
-        "spomky-labs/cbor-php": "^3.4",
+        "spomky-labs/cbor-php": "^3.4.3",
         "symfony/clock": "^7.4 || ^8.1",
-        "symfony/serializer": "^7.4 || ^8.1",
+        "symfony/serializer": "^7.4.24 || ^8.1.12",
         "symfony/uid": "^7.4 || ^8.1",
         "web-auth/cose-lib": "^4.8",
-        "web-auth/webauthn-lib": "^5.3.13",
+        "web-auth/webauthn-lib": "^5.3.18",
         "yorvoid/authn": "^0.5",
         "yorvoid/core": "^0.5",
         "yorvoid/flows": "^0.5"
+    },
+    "conflict": {
+        "spomky-labs/pki-framework": "<1.6.4"
     },
     "suggest": {
         "yorvoid/notifications": "Sends the link that confirms the owner's email address in the setup flow, and the verify_email flow"
