@@ -92,6 +92,10 @@ All of YorvoID's packages are released together, with the same version ([compati
 - `CryptoProvider` takes whether the attribute MAC passes its self-test (`hmac`), and `CryptoPolicy::fips()` refuses to start when it doesn't.
 - `PrincipalStore` adds `ownsAgents()` and `changeOwner()`, and keeps a principal's owner and profile: a store of your own implements them. The migrations add `principal.owner_id` and `principal.profile`. Creating an agent needs its owner.
 
+### Changed
+
+- The [supported platforms](docs/compatibility.md#supported-platforms) no longer name Laravel 12 and Drupal 11: the framework-free packages install wherever Symfony 7.4 or 8.1 components do, and a test checks that every package's Symfony constraint accepts both. Nothing to do: the constraints are unchanged.
+
 ### Security
 
 - `yorvoid/mail` and `yorvoid/intent-verifier` require `twig/twig` 3.31.1 or later, which fixes its published sandbox advisories. YorvoID's templates don't use Twig's sandbox; an application's own may.

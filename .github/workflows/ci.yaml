@@ -227,9 +227,8 @@ jobs:
         if: failure()
         run: docker compose logs
 
-  # The oldest PHP and Symfony YorvoID supports (PHP 8.4, Symfony 7.4 LTS, which Laravel 12 and
-  # Drupal 11 are on): the tests and PHPStan with every Symfony component at 7.4, and YorvoID's
-  # packages resolved next to both frameworks.
+  # The oldest PHP and Symfony YorvoID supports (PHP 8.4, Symfony 7.4 LTS): the tests and PHPStan
+  # with every Symfony component at 7.4.
   symfony-lts:
     name: Tests (PHP 8.4, Symfony 7.4 LTS)
     runs-on: ubuntu-latest
@@ -271,8 +270,6 @@ jobs:
         run: docker compose exec -T php composer test
       - name: Run PHPStan
         run: docker compose exec -T php composer phpstan
-      - name: Install next to Laravel 12 and Drupal 11
-        run: docker compose exec -T php sh tools/compat/frameworks.sh
       - name: Run the store kit in a project of its own
         run: docker compose exec -T php php tools/store-kit/check.php
       - name: Show logs on failure

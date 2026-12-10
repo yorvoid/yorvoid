@@ -197,8 +197,8 @@ function breakingSince(string $changelog, string $version): string
 
 /**
  * Points the package's composer.json at the other packages of the same tree, each with a version its
- * constraints accept (0.2.99 for ^0.2), as tools/compat/frameworks.sh does. The packages it suggests, at
- * the tag or now, are installed too, as development dependencies, on both sides: a class may extend one
+ * constraints accept (0.2.99 for ^0.2). The packages it suggests, at the tag or now, are installed
+ * too, as development dependencies, on both sides: a class may extend one
  * (policy-testing's bundle extends Symfony's Bundle), and the tool can't read a class whose parent it
  * can't find.
  *
