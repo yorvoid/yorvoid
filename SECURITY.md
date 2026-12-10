@@ -29,7 +29,17 @@ By email: write to [security@yorvolabs.com](mailto:security@yorvolabs.com), with
 - We aim to release a fix within **90 days** of the report, sooner for critical issues.
 - Once a fix is released, we publish a security advisory with a CVE ID, and credit you unless you prefer to stay anonymous.
 
-Please give us a reasonable chance to fix the issue before you disclose it publicly.
+## Good-faith research
+
+We don't take legal action against you, or ask anyone else to, for security research that follows these rules:
+
+- Report what you find to us privately first.
+- Test on your own installation. On yorvolabs.com and quirecms.com, use only your own accounts and data.
+- Access only what you need to show the problem. Don't keep, change or share other people's data.
+- Don't degrade the service: no denial-of-service, spam or social engineering.
+- Give us reasonable time to fix the issue before you publish, normally 90 days. We'll agree a date with you.
+
+If you're not sure whether something is covered, ask us at [security@yorvolabs.com](mailto:security@yorvolabs.com) before you test.
 
 ## Supported versions
 
