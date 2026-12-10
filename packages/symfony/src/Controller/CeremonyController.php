@@ -80,7 +80,7 @@ final readonly class CeremonyController
     }
 
     /**
-     * What the browser tells the person's passkey provider about their account (ATN-008); nothing
+     * What the browser tells the person's passkey provider about their account; nothing
      * while they have no passkey.
      */
     public function signals(Request $request): JsonResponse

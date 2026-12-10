@@ -39,8 +39,8 @@ use YorvoID\Tests\Support\Permits;
 use YorvoID\Tests\Support\RecordingDispatcher;
 
 /**
- * Security attributes (IDN-055) and attributes of the request (AUZ-013), read by rules; one that isn't
- * known makes the decision Indeterminate, never a Permit (AUZ-007).
+ * Security attributes and attributes of the request, read by rules; one that isn't
+ * known makes the decision Indeterminate, never a Permit.
  */
 final class AttributesTest extends TestCase
 {

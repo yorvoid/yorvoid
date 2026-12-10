@@ -1,6 +1,6 @@
 # Flows
 
-A **flow** is a journey through YorvoID: signing in, claiming a fresh installation, accepting an invitation, recovering an account, adding a passkey, stepping up, confirming a signed operation. It runs on the server, one **step** at a time: each step says what to show, takes what the person sends, and the flow decides what comes next (PLT-070).
+A **flow** is a journey through YorvoID: signing in, claiming a fresh installation, accepting an invitation, recovering an account, adding a passkey, stepping up, confirming a signed operation. It runs on the server, one **step** at a time: each step says what to show, takes what the person sends, and the flow decides what comes next.
 
 Templates and the [browser client](browser-client.md) only render steps. So your own UI can render them too, and your application can add steps of its own, accepting the terms or collecting a company name, without copying controllers.
 
@@ -35,7 +35,7 @@ The context says who is signed in, and what steps that sign people in record: th
 
 The flows are a list of `Flow` objects. `Flows::flow($name)` gives one; starting a flow that isn't in the list is an integrator's error.
 
-YorvoID's passkey-first journeys come from `PasskeyFlows` in `yorvoid/passkeys` (UX-009). Each ends with a way to sign in that works:
+YorvoID's passkey-first journeys come from `PasskeyFlows` in `yorvoid/passkeys`. Each ends with a way to sign in that works:
 
 | Flow | Steps | Start it with |
 |---|---|---|

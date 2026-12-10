@@ -15,10 +15,10 @@ use YorvoID\Core\Realm;
 /**
  * Proof that one actor may run one operation on one command, once. Only {@see Operations::run()} issues
  * permits, after a Permit decision; a handler takes one and calls use() with its command before it
- * changes anything, so a handler can't be called around the decision point (D-38).
+ * changes anything, so a handler can't be called around the decision point.
  *
  * What an operation causes, e.g. a recovery ending every session, runs with cause(), on a consequence
- * of the handler's permit, which the Authorization that issued it decides as a consequence (D-50): the
+ * of the handler's permit, which the Authorization that issued it decides as a consequence: the
  * operation's decision holds unless it refuses, and each consequence has its own decision, recorded
  * under the operation's, and its own OperationRan event. Only what the operation declares it
  * causes (#[Operation(causes: [...])]), so a listener handed the permit can't run anything else with it,
@@ -27,7 +27,7 @@ use YorvoID\Core\Realm;
  * A permit is about one principal at most: its command's (ConcernsPrincipal), or the one its handler
  * names with about() once it knows it, e.g. the principal it created or whose token it took. A
  * consequence that concerns a principal must be about that one, so a permit handed to a listener runs
- * nothing about anyone else, nor about anyone before its handler said who (M2-13).
+ * nothing about anyone else, nor about anyone before its handler said who.
  *
  * A permit issued on Permit-offline, while a store was unreachable, says so ($offline), and so do its
  * consequences: only operations that declare acceptsOffline get one (P1′).
@@ -43,7 +43,7 @@ final class Permit
         get => $this->command->realm;
     }
 
-    /** What its decision read (D-44): a consequence's permit, its own decision's */
+    /** What its decision read: a consequence's permit, its own decision's */
     public ReadSet $read {
         get => $this->decision->read ?? new ReadSet();
     }

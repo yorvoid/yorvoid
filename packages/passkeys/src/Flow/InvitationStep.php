@@ -21,7 +21,7 @@ use YorvoID\Flows\StepView;
 use YorvoID\Passkeys\Flow\View\InvitationView;
 
 /**
- * Accepts an invitation (ATN-041), and signs the invitee in. Start the flow with the link's token as
+ * Accepts an invitation, and signs the invitee in. Start the flow with the link's token as
  * "invitation.token"; the person confirms, so an email scanner opening the link doesn't use it up.
  *
  * @api

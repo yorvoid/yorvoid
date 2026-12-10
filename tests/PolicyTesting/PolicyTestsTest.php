@@ -39,7 +39,7 @@ use YorvoID\Tests\Policy\Fixtures\PolicyWorld;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Policy cases (AUZ-043) on a policy built as production builds it, here in plain PHP: each set up
+ * Policy cases on a policy built as production builds it, here in plain PHP: each set up
  * through the operations, decided by the policy, and compared on what it states.
  */
 final class PolicyTestsTest extends TestCase

@@ -8,7 +8,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Translates YorvoID's user-facing messages (PLT-050): ICU MessageFormat, from catalogues that each
+ * Translates YorvoID's user-facing messages: ICU MessageFormat, from catalogues that each
  * package ships, in English and German.
  *
  * A catalogue is a PHP file named `{domain}+intl-icu.{locale}.php` that returns message IDs and their

@@ -16,7 +16,7 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Counts attempts at the forms that check a secret (ATN-040): per account and address, per account, and
+ * Counts attempts at the forms that check a secret: per account and address, per account, and
  * per address, as far as each is known. The services that check secrets count their attempts here,
  * before their transaction begins, so a rollback can't undo the count.
  *

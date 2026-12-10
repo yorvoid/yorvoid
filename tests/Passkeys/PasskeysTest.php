@@ -73,7 +73,7 @@ use YorvoID\Throttle\Throttled;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * Passkeys on every implementation (ATN-001…003, ATN-005, ATN-006, ATN-027), with a software
+ * Passkeys on every implementation, with a software
  * authenticator.
  */
 final class PasskeysTest extends DatabaseTestCase
@@ -198,7 +198,7 @@ final class PasskeysTest extends DatabaseTestCase
         // The ceremony still works for 200 seconds; the proof of identity is 5 minutes old.
         $this->clock->sleep(100);
 
-        // Refused as a decision, with the step-up that would satisfy it, before anything is permitted (G-8).
+        // Refused as a decision, with the step-up that would satisfy it, before anything is permitted.
         try {
             TestOperations::of($this->log, $this->stack->principals, $this->stepUp, $passkeys, $this->credentials, $this->sessions)->run(new RegisterPasskey($session->realm, $ceremony->id, $response, 'Attacker\'s'), $session, new Origin(OriginKind::Web));
             self::fail('A passkey was added from a session that proved nothing recently.');
@@ -627,7 +627,7 @@ final class PasskeysTest extends DatabaseTestCase
     /**
      * The application runs the sign-in inside a transaction of its own, e.g. Messenger's
      * doctrine_transaction middleware, and the refusal leaves it: the copied passkey must stay disabled
-     * all the same (C3 of G-1's Part B).
+     * all the same.
      */
     #[DataProvider('implementations')]
     public function testACopiedPasskeyStaysDisabledWhenTheApplicationsTransactionRollsBack(string $implementation): void
@@ -645,13 +645,13 @@ final class PasskeysTest extends DatabaseTestCase
 
         $this->refused(Refusal::SuspectedCopy, static fn () => $transactions->run(static fn () => Permits::call($passkeys->finishSignIn(...), new SignInWithPasskey(new Realm('acme'), $signIn->id, $copy), new Origin(OriginKind::Web))));
 
-        self::assertSame(CredentialStatus::Disabled, $this->credentials->get(new Realm('acme'), $credential->id)?->status, 'The application\'s rollback made the copied passkey work again (ARC-0058).');
+        self::assertSame(CredentialStatus::Disabled, $this->credentials->get(new Realm('acme'), $credential->id)?->status, 'The application\'s rollback made the copied passkey work again.');
     }
 
     /**
      * The application's transaction already holds the realm's log lock, and the refusals go to a
      * connection of their own: the copied passkey's disable waits for the end of the application's
-     * transaction, on its connection, so the two connections never wait for each other (I1 of D-42).
+     * transaction, on its connection, so the two connections never wait for each other.
      */
     public function testACopiedPasskeysDisableNeverWaitsOnTheCallersLocks(): void
     {
@@ -686,7 +686,7 @@ final class PasskeysTest extends DatabaseTestCase
 
     /**
      * The application's transaction commits with the copied passkey's disable in it: kept, so it isn't
-     * done again once the transaction has ended, where DBAL can't open one yet (ARC-0059), and no audit
+     * done again once the transaction has ended, where DBAL can't open one yet, and no audit
      * alert is raised.
      */
     #[DataProvider('platforms')]
@@ -718,7 +718,7 @@ final class PasskeysTest extends DatabaseTestCase
     /**
      * The copied passkey's disable fails once the caller's transaction has ended, committed by the
      * application or rolled back by YorvoID's own unit: the audit alert is raised, and the passkey stays
-     * active until an operator acts (D-43, Q4).
+     * active until an operator acts.
      */
     #[DataProvider('platforms')]
     public function testAFailingDisableOfACopiedPasskeyRaisesTheAuditAlert(string $platform): void
@@ -789,7 +789,7 @@ final class PasskeysTest extends DatabaseTestCase
     /**
      * A listener of DecisionRecorded fails, in a transaction of the application's that rolls back with
      * the refusal: the application's own exception is what it gets, and the copied passkey is still
-     * disabled (C2 of G-4).
+     * disabled.
      */
     #[DataProvider('implementations')]
     public function testAFailingListenerAfterTheEndChangesNothing(string $implementation): void
@@ -953,7 +953,7 @@ final class PasskeysTest extends DatabaseTestCase
 
         $token = Permits::call($passkeys->finishStepUp(...), new StepUpWithPasskey($session->realm, $ceremony->id, $authenticator->signIn($ceremony->options)), new Origin(OriginKind::Web), $session);
 
-        // The proof is for the ceremony's operation (C2 of G-1's Part B): StepUpWithPasskey names none.
+        // The proof is for the ceremony's operation: StepUpWithPasskey names none.
         $steppedUp = $this->sessions->validate(new Realm('acme'), $token);
         self::assertNotNull($steppedUp);
         self::assertTrue($steppedUp->id->equals($session->id), 'The step-up started another session.');
@@ -1150,7 +1150,7 @@ final class PasskeysTest extends DatabaseTestCase
 
     /**
      * The passkey is disabled, e.g. by a "not me" report, after the sign-in checked it and before it
-     * marks its use (ARC-0057): the sign-in is refused and recorded, and the passkey stays disabled.
+     * marks its use: the sign-in is refused and recorded, and the passkey stays disabled.
      * Writing the sign-in's copy of the credential back would make it active again.
      */
     #[DataProvider('implementations')]

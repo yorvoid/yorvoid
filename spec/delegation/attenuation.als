@@ -1,8 +1,8 @@
 /*
  * Delegation and attenuation: when a chain of delegations is valid at a use, and what that guarantees.
  *
- * Source: requirements 06 §5 (delegations, attenuation, validating a chain at use, what can't be
- * delegated) and §10 (I3), with M3-1's choices (requirements/m3-1-models-design.md §2, M3, M4):
+ * Covers delegations, attenuation, validating a chain at use, what can't be
+ * delegated) and I3:
  * - actions are the catalogue's, expanded at issuance: a delegation holds a set of actions, never a
  *   pattern that would match actions added later;
  * - a resource selector is a type and a conjunction of atoms; a child narrows its parent's with more
@@ -28,7 +28,7 @@ sig Execution {}
 sig Requirement {}
 sig Condition {}
 
--- The catalogue's actions, each from the time it was added; some can't be delegated (06 §5.4).
+-- The catalogue's actions, each from the time it was added; some can't be delegated.
 sig Action { addedAt: one Time }
 sig NonDelegable in Action {}
 
@@ -58,7 +58,7 @@ pred matches[r: Resource, s: Selector] {
     all a: s.atoms | (a in IdsAtom implies r.rid in a.ids) and (a in OtherAtom implies a in r.holds)
 }
 
--- A selector within another (M3): the same type, and each of the parent's atoms repeated, or, for an
+-- A selector within another: the same type, and each of the parent's atoms repeated, or, for an
 -- id atom, replaced by one whose ids are a subset.
 pred narrows[child, parent: Selector] {
     child.type = parent.type
@@ -88,7 +88,7 @@ sig Delegation {
     depth <= 4      -- within the bound's integers, so no arithmetic wraps
 }
 
--- Issued within its parent (06 §5.2): what the issuance checked, and the use checks again.
+-- Issued within its parent: what the issuance checked, and the use checks again.
 pred withinParent[d: Delegation] {
     let p = d.parent {
         d.delegator = p.delegate
@@ -106,8 +106,8 @@ pred withinParent[d: Delegation] {
     }
 }
 
--- Issued at all: nothing that can't be delegated (06 §5.4), and only actions the catalogue had when it
--- was issued: a pattern was expanded then (M4).
+-- Issued at all: nothing that can't be delegated, and only actions the catalogue had when it
+-- was issued: a pattern was expanded then.
 pred issuable[d: Delegation] {
     no d.actions & NonDelegable
     all a: d.actions | T/lte[a.addedAt, d.issuedAt]
@@ -126,11 +126,11 @@ sig Request {
     rpurpose: one Purpose,
     at: one Time,
     rexecution: lone Execution,
-    satisfies: set Requirement,     -- the evidence the request has (06 §6)
+    satisfies: set Requirement,     -- the evidence the request has
     meets: set Condition            -- the conditions it meets
 }
 
--- The root principal's own authority now, as the policy decides it at the use (06 §5.3).
+-- The root principal's own authority now, as the policy decides it at the use.
 sig Policy { permits: Principal -> Action -> Resource }
 
 -- One delegation admits the request: its own scope, nothing about its chain.
@@ -147,7 +147,7 @@ pred admits[d: Delegation, r: Request] {
 fun chain[d: Delegation]: set Delegation { d.*parent }
 fun root[d: Delegation]: Delegation { { x: chain[d] | no x.parent } }
 
--- What the implementation checks at a use (06 §5.3).
+-- What the implementation checks at a use.
 pred validAtUse[d: Delegation, r: Request, pol: Policy] {
     d not in d.^parent                                  -- no cycle
     one root[d]
@@ -173,7 +173,7 @@ assert Attenuation {
 check Attenuation for 4 but 5 Time, 3 Action, 4 Atom, 3 Id, 3 Purpose, 2 Request, 2 Policy, 5 Int expect 0
 
 /* Definitional (a regression pin, not evidence: it restates a conjunct of validAtUse).
- * 06 §5.4: no valid chain carries an action that can't be delegated. */
+ * No valid chain carries an action that can't be delegated. */
 assert NothingNonDelegableIsDelegated {
     all d: Delegation, r: Request, pol: Policy | validAtUse[d, r, pol] implies r.action not in NonDelegable
 }
@@ -196,14 +196,14 @@ check ARevokedOrExpiredLinkStopsTheChain for 4 but 5 Time, 3 Action, 3 Purpose, 
 
 /* Definitional (a regression pin, not evidence: it restates a conjunct of validAtUse).
  * The root's authority is re-evaluated now: if the root principal isn't permitted the request now,
- * nothing they delegated is (06 §5.3, "if Ana stops being an editor"). */
+ * nothing they delegated is ("if Ana stops being an editor"). */
 assert TheRootLosingAuthorityStopsTheChain {
     all d: Delegation, r: Request, pol: Policy |
         root[d].delegator -> r.action -> r.resource not in pol.permits implies not validAtUse[d, r, pol]
 }
 check TheRootLosingAuthorityStopsTheChain for 4 but 5 Time, 3 Action, 3 Purpose, 5 Int expect 0
 
-/* M4: an action added to the catalogue after the root delegation was issued is never used under the
+/* An action added to the catalogue after the root delegation was issued is never used under the
  * chain: every link was issued with the actions the catalogue had then, and links come after their
  * parents. */
 assert ALaterActionIsntDelegated {

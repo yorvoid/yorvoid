@@ -26,7 +26,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * Signing in with a passkey through the Symfony bridge's endpoints (OPS-042: the sign-in endpoints),
+ * Signing in with a passkey through the Symfony bridge's endpoints,
  * at the kernel: both requests, the options and the answer, handled by the application's own firewall,
  * authenticator and controllers on PostgreSQL, without a network. The authenticator's signing, a
  * fraction of a millisecond in software, is inside the time. The attempt limits are raised, as one

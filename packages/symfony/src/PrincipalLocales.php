@@ -8,7 +8,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * Each principal's language, from the application's own profiles: YorvoID keeps none (D-05). Give its
+ * Each principal's language, from the application's own profiles: YorvoID keeps none. Give its
  * service ID as yorvoid.notifications.locales.
  *
  * @api

@@ -16,7 +16,7 @@ use YorvoID\Policy\RoleAssignment;
 use YorvoID\Testing\Ids;
 
 /**
- * What every PolicyStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must too.
+ * What every PolicyStore keeps: YorvoID's own pass these tests, and a store of your own must too.
  * Use it in a test case of yours, with the stores to check:
  *
  * ```php
@@ -247,7 +247,7 @@ trait PolicyStoreContract
 
     /**
      * The roles given on resources, to principals and groups, expired ones too: what a resource placed
-     * within one would bring along (M2-13).
+     * within one would bring along.
      */
     #[DataProvider('implementations')]
     public function testTellsTheRolesGivenOnResources(string $implementation): void
@@ -294,7 +294,7 @@ trait PolicyStoreContract
 
     /**
      * Every process reads the version from what the store holds, never from a counter of its own: what
-     * one server caches against it, another must not read once the policy has changed (AUZ-031).
+     * one server caches against it, another must not read once the policy has changed.
      */
     #[DataProvider('implementations')]
     public function testEveryProcessReadsTheSameVersion(string $implementation): void
@@ -312,7 +312,7 @@ trait PolicyStoreContract
 
     /**
      * Each change increments the version itself, before it writes, also when the caller didn't bump()
-     * first: what another server caches against the version is never older than what's stored (SS-05).
+     * first: what another server caches against the version is never older than what's stored.
      */
     #[DataProvider('implementations')]
     public function testEveryChangeIncrementsTheVersion(string $implementation): void

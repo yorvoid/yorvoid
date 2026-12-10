@@ -16,7 +16,7 @@ use YorvoID\Core\Storage\SqlPlatform;
 
 /**
  * When each decision record was written, by the database's clock, for those written outside a caller's
- * transaction, and how far each realm's records are digested in its chain (D-42).
+ * transaction, and how far each realm's records are digested in its chain.
  *
  * @internal
  */

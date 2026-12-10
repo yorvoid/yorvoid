@@ -21,8 +21,7 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Attempts at the forms that check a secret, per account and address, per account, and per address
- * (ATN-040, ATN-041).
+ * Attempts at the forms that check a secret, per account and address, per account, and per address.
  */
 final class AttemptsTest extends TestCase
 {

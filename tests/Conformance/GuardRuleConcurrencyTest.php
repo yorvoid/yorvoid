@@ -18,7 +18,7 @@ use YorvoID\Tests\Support\Permits;
 
 /**
  * Two administrators suspend the last two owners at the same moment, each in their own process: a guard
- * rule keeping one owner active must refuse one of them (IDN-016). Checking each change on its own isn't
+ * rule keeping one owner active must refuse one of them. Checking each change on its own isn't
  * enough: each sees the other owner still active, unless changes in the realm wait for each other.
  */
 final class GuardRuleConcurrencyTest extends DatabaseTestCase

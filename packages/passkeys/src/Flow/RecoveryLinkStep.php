@@ -22,7 +22,7 @@ use YorvoID\Flows\StepView;
 use YorvoID\Passkeys\Flow\View\RecoveryLinkView;
 
 /**
- * Recovers an account with a recovery link (ATN-030). Start the flow with the link's token as
+ * Recovers an account with a recovery link. Start the flow with the link's token as
  * "recovery_link.token"; the person confirms, so an email scanner opening the link doesn't use it up.
  * Every other session ends.
  *

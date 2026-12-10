@@ -50,7 +50,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Doors\OpenDoor;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Permit-offline (XP-03, P1′): only from an Indeterminate whose every reason is store_unreachable, only
+ * Permit-offline (P1′): only from an Indeterminate whose every reason is store_unreachable, only
  * with an OfflineDecider, only for an operation that accepts it, and never a Permit.
  */
 final class OfflineTest extends TestCase

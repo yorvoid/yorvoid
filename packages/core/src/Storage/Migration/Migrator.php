@@ -17,7 +17,7 @@ use YorvoID\Core\Storage\SqlPlatform;
 use YorvoID\Core\Storage\StorageException;
 
 /**
- * Runs YorvoID's migrations, separately from the application's own (PLT-023): their history is in a
+ * Runs YorvoID's migrations, separately from the application's own: their history is in a
  * table of YorvoID's location, and one process at a time runs them, under a lock of that location.
  * Each migration runs in its own transaction with its history row, so a failed one leaves nothing
  * behind on databases with transactional DDL (PostgreSQL, SQLite).

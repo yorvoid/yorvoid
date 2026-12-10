@@ -7,7 +7,7 @@ namespace YorvoID\Authn\Credential;
 use YorvoID\Core\Exception\YorvoIDException;
 
 /**
- * It's the principal's last way to sign in; removing it would lock them out (ATN-005). Add another
+ * It's the principal's last way to sign in; removing it would lock them out. Add another
  * first.
  *
  * @api

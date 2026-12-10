@@ -11,7 +11,7 @@ use YorvoID\Core\Storage\Database;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Appends from separate processes at the same moment never fork the chain (PLT-025): each entry gets
+ * Appends from separate processes at the same moment never fork the chain: each entry gets
  * its own number and links to the one before it.
  */
 final class SecurityLogConcurrencyTest extends DatabaseTestCase

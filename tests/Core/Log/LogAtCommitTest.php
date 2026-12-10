@@ -27,7 +27,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 
 /**
  * Where YorvoID sees the commit, the security log's entries are appended just before it, so the realm's
- * log is locked only for that moment; a change never commits without its entries (D-52, R2).
+ * log is locked only for that moment; a change never commits without its entries.
  */
 final class LogAtCommitTest extends TestCase
 {

@@ -48,7 +48,7 @@
                 "YorvoID\\Core\\Key\\SigningKey::sign",
                 // Equivalent: every path that skips the driver's rollback goes through the catch, which
                 // closes the connection; the database then rolls back the session's transaction and
-                // releases its locks. The finally states the intent without relying on that (G-4b, B2).
+                // releases its locks. The finally states the intent without relying on that.
                 "YorvoID\\Core\\Storage\\Dbal\\CommitHooks::unwind"
             ]
         },
@@ -192,7 +192,7 @@
             ]
         }
     },
-    // Security-critical code needs ≥ 95 % of covered mutants killed, the rest ≥ 80 % (08 §4).
+    // Security-critical code needs ≥ 95 % of covered mutants killed, the rest ≥ 80 %.
     // These global floors rise as the security-critical packages arrive.
     "minCoveredMsi": 95,
     "minMsi": 90

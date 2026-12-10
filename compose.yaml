@@ -20,7 +20,7 @@ services:
       postgres:
         condition: service_healthy
 
-  # The FIPS-configured image (CRY-01): `docker compose --profile fips up -d --wait php-fips`, then
+  # The FIPS-configured image: `docker compose --profile fips up -d --wait php-fips`, then
   # `docker compose exec php-fips composer test-fips`. OpenSSL's FIPS provider alone, on the development image.
   php-fips:
     profiles: [fips]
@@ -104,7 +104,7 @@ services:
       e2e-app:
         condition: service_healthy
 
-  # The quickstart, followed as written (PLT-080): `docker compose exec php php tools/quickstart/follow.php`,
+  # The quickstart, followed as written: `docker compose exec php php tools/quickstart/follow.php`,
   # then `docker compose --profile quickstart up -d --wait quickstart-app` and
   # `docker compose run --rm quickstart npx playwright test --config playwright.quickstart.config.ts`.
   quickstart-app:

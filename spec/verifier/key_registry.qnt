@@ -1,4 +1,4 @@
-// The intent verifier's ring (INT-005, INT-006, INT-013, INT-016, INT-017): the first key comes with the
+// The intent verifier's ring: the first key comes with the
 // bootstrap secret, at once; every later change, adding or removing a key, is signed by a key the
 // verifier has, waits a delay while any key can cancel it, and never leaves the verifier without ring.
 //

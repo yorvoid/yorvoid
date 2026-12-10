@@ -1,4 +1,4 @@
-// Delegation chains over time (06 §5.3, §7; I3 and I5 at decision time): delegations are issued,
+// Delegation chains over time (I3 and I5 at decision time): delegations are issued,
 // re-delegated, revoked and expire while uses come in, and the root principal can lose the authority
 // they delegated. A use is accepted only if, at that moment, every link of its chain is active and
 // unexpired, the chain is no deeper than its root allowed, and the root is permitted the action now.
@@ -6,8 +6,8 @@
 //
 // MODE says how a use decides:
 // - "recompute": the chain and the root's authority read as they are now, every time: the reference,
-//   whose traces M3-2 replays;
-// - "versioned": YorvoID's cache (D-10: against version counters, never time alone). An entry holds the
+//   whose traces the delegation tests replay;
+// - "versioned": YorvoID's cache (against version counters, never time alone). An entry holds the
 //   version of every link of the chain, the version of the root's authority, and the chain's earliest
 //   expiry; a use reuses it only if every version is current and now is before that expiry, and
 //   otherwise decides again and refreshes it. It must be SAFE: not by definition, since the entry

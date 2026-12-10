@@ -50,7 +50,7 @@ final class PasskeyAuthenticator extends YorvoIDAuthenticator
         try {
             return $this->operations->run(new SignInWithPasskey($this->realm, Json::string($body, 'ceremony') ?? '', $response, $device, $address, $deviceCookie), new Anonymous(), $origin);
         } catch (PasskeyRefused $exception) {
-            // The browser then tells the passkey provider, which can stop offering it (ATN-008). The ID
+            // The browser then tells the passkey provider, which can stop offering it. The ID
             // came from the browser, and is random: saying it isn't registered here tells no one more.
             throw new SignInRefused($exception->getMessage(), 401, null, $exception, Refusal::UnknownPasskey === $exception->refusal ? ['unknown_credential' => true] : []);
         }

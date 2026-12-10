@@ -20,7 +20,7 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * Stores are for implementing, not calling (AR-01): the bridge registers them under IDs of their own,
+ * Stores are for implementing, not calling: the bridge registers them under IDs of their own,
  * so an application's service can't autowire one, by its interface or by its class, and an
  * application's store replaces YorvoID's by aliasing its ID.
  */

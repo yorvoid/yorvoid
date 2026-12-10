@@ -7,7 +7,7 @@ namespace YorvoID\Symfony\Flow;
 use YorvoID\Flows\Flow;
 
 /**
- * Adds the application's own flows next to YorvoID's (BND-11), e.g. a journey for an application's
+ * Adds the application's own flows next to YorvoID's, e.g. a journey for an application's
  * own sign-up: every service implementing it is asked once. Name them with your own prefix, never
  * "yorvoid.". The customizers see them too.
  *

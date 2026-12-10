@@ -236,7 +236,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(StorageLocation::class)->args([param('yorvoid.storage.prefix'), param('yorvoid.storage.schema')]);
     $services->set(Database::class)->args([service('yorvoid.connection'), service(StorageLocation::class)]);
     // The middleware's instance on that connection, set by YorvoIDBundle.
-    // Before work that conflicted runs again, what the request read is forgotten, so it's decided on what's committed (D-52):
+    // Before work that conflicted runs again, what the request read is forgotten, so it's decided on what's committed:
     // the versions and the cache of every policy read.
     $services->set(DbalTransactions::class)->args([service('yorvoid.connection'), null, service('event_dispatcher'), service('logger')->nullOnInvalid(), [service(VersionedCache::class), service(Stores::IDS[PolicyStore::class].'.cached'), service(Stores::IDS[RelationStore::class].'.cached')]])->arg('$location', service(StorageLocation::class));
     $services->alias(Transactions::class, DbalTransactions::class)->public();
@@ -270,8 +270,8 @@ return static function (ContainerConfigurator $container): void {
     }
 
     // What decisions read, kept against the realm's versions: once for each version, and in the shared
-    // pool the configuration names (cache.pool, set by the bundle). The version is read for each decision
-    // (D-44): the decision being judged gives it to the stores (DecisionScope).
+    // pool the configuration names (cache.pool, set by the bundle). The version is read for each decision:
+    // the decision being judged gives it to the stores (DecisionScope).
     // On the application's connection unless yorvoid.decision_log.connection names one of its own (YorvoIDBundle).
     $services->get(Stores::IDS[DecisionLogStore::class].'.dbal')->arg('$writes', null);
     $services->set(DecisionScope::class);
@@ -295,13 +295,13 @@ return static function (ContainerConfigurator $container): void {
     $services->set(CryptoPolicy::class)->factory([Factories::class, 'cryptoPolicy'])->args([param('yorvoid.crypto.mode'), service(KeyFiles::class)])->public();
     $services->set(AttemptLimits::class)->factory([Factories::class, 'attemptLimits'])->args([param('yorvoid.limits.per_account_and_address'), param('yorvoid.limits.per_account'), param('yorvoid.limits.per_address')]);
 
-    // The signing keys: one file for every realm, or one for each (D-40).
+    // The signing keys: one file for every realm, or one for each.
     $services->set(KeyFiles::class)->args([param('yorvoid.keys.file'), param('yorvoid.keys.per_realm'), param('yorvoid.keys.directory')]);
-    // The attributes decisions read, MACed under each realm's MAC key (M-9); read per request.
+    // The attributes decisions read, MACed under each realm's MAC key; read per request.
     $services->set(AttributeMacs::class)->args([inline_service(ConfiguredKeyRings::class)->args([service(KeyFiles::class)])])->tag('kernel.reset', ['method' => 'reset']);
 
     // The services.
-    // Failed attempts and refusals go to the decision log, outside the chain (D-42).
+    // Failed attempts and refusals go to the decision log, outside the chain.
     $services->set(SecurityLog::class)->arg('$attempts', service(DecisionLog::class))->tag('kernel.reset', ['method' => 'reset']);
     // Ability decisions wait for the end of what asked for them: a request, a command, a message.
     $services->set(DecisionLog::class)
@@ -365,7 +365,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(SessionStepUpCheck::class);
     $services->alias(StepUpCheck::class, SessionStepUpCheck::class);
     $services->set(RolePermit::class)->tag('yorvoid.policy_element');
-    // What each change of authority gives and takes, from every package that has such changes (D-51).
+    // What each change of authority gives and takes, from every package that has such changes.
     $services->set(PolicyEffects::class)->tag('yorvoid.effects');
     // Delegation: its abilities, its handler and what its commands give, with the actions built when first asked.
     $services->set(DelegationDeclarations::class)->tag('yorvoid.policy_declarations');
@@ -378,7 +378,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(Views::class);
     $services->set('yorvoid.rule_elements', 'array')->factory([Factories::class, 'ruleElements'])->args([tagged_iterator('yorvoid.rule')]);
     $services->set(StepUpSelfService::class)->arg('$window', inline_service()->factory([Factories::class, 'duration'])->args([param('yorvoid.step_up.window')]))->arg('$credentials', service(Credentials::class));
-    // The request's own principal is read once, by its session's check (PERF-07); the evaluator reuses it.
+    // The request's own principal is read once, by its session's check; the evaluator reuses it.
     $services->set(PrincipalAuthority::class)->arg('$loaded', inline_service(Closure::class)->factory([Factories::class, 'loadedPrincipal'])->args([service_closure(CurrentSession::class)]));
     $services->set(Evaluator::class)->factory([Evaluator::class, 'builtIn'])->args([
         service(PrincipalAuthority::class),
@@ -393,7 +393,7 @@ return static function (ContainerConfigurator $container): void {
         tagged_iterator('yorvoid.version_source'),
         service(IdGenerator::class),
         service(DecisionLog::class),
-        // Every decision reads its session from the store (D-45).
+        // Every decision reads its session from the store.
         tagged_iterator('yorvoid.actor_prover'),
         service(DecisionScope::class),
         service(AttributeMacs::class),
@@ -401,7 +401,7 @@ return static function (ContainerConfigurator $container): void {
         null,
         // An owner of agents isn't deleted (OwnersKeepTheirAgents).
         service(Stores::IDS[PrincipalStore::class]),
-        // Actors under a delegation: its chain, the conditions core can't match, no outside anchor (M3-6),
+        // Actors under a delegation: its chain, the conditions core can't match, no outside anchor,
         // and the proof a delegation asks.
         service(ChainValidator::class),
         tagged_iterator('yorvoid.selector_matcher'),
@@ -461,7 +461,7 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$remedies', service(RemedyPrompts::class))
         ->arg('$site', param('yorvoid.passkeys.relying_party_id'))
         ->arg('$clock', service(ClockInterface::class));
-    // Refusals, for people (M2-10): after the application's own exception listeners, before Symfony's error page.
+    // Refusals, for people: after the application's own exception listeners, before Symfony's error page.
     $services->set(RemedyPrompts::class)->arg('$translator', service('yorvoid.translator.used'));
     $services->set(NotPermittedListener::class)->tag('kernel.event_listener', ['event' => 'kernel.exception', 'priority' => NotPermittedListener::PRIORITY]);
     $services->set(RetryableConflictListener::class)->tag('kernel.event_listener', ['event' => 'kernel.exception', 'priority' => RetryableConflictListener::PRIORITY]);
@@ -502,7 +502,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(DecisionsConfirmCommand::class)->tag('console.command');
     $services->set(KeysRotateCommand::class)->arg('$keepDecisions', param('yorvoid.decision_log.keep'))->tag('console.command');
     $services->set(ConfiguredCheckpoints::class)->arg('$file', param('yorvoid.log.checkpoint_file'))->arg('$toLogger', param('yorvoid.log.checkpoint_logger'))->arg('$events', service('event_dispatcher'))->arg('$logger', service('logger')->nullOnInvalid());
-    // Each checkpoint first digests the decision records since the last (D-42).
+    // Each checkpoint first digests the decision records since the last.
     $services->set(DecisionDigests::class)->arg('$grace', inline_service()->factory([Factories::class, 'duration'])->args([param('yorvoid.decision_log.digest_grace')]));
     $services->set(LogCheckpointCommand::class)->tag('console.command');
     $services->set(LogAnchorCommand::class)->tag('console.command');

@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every catalogue YorvoID ships (PLT-050): English and German have the same messages, each valid ICU
+ * Every catalogue YorvoID ships: English and German have the same messages, each valid ICU
  * MessageFormat, with the same parameters.
  */
 final class CataloguesTest extends TestCase

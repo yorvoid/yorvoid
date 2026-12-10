@@ -42,7 +42,7 @@ use YorvoID\Throttle\ThrottleStore;
 
 /**
  * Puts YorvoID's stores in memory, and changes nothing else: every other service is the application's
- * own definition, so the policy under test is the one production builds (M2-5's one construction path).
+ * own definition, so the policy under test is the one production builds: one construction path.
  * YorvoID's connection is refused: a store this list misses fails the tests, and never reaches a
  * database.
  *

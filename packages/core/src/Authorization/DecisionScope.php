@@ -7,12 +7,12 @@ namespace YorvoID\Core\Authorization;
 use YorvoID\Core\Realm;
 
 /**
- * The decision being judged, for the stores it reads (D-44): the versions the evaluator read before its
+ * The decision being judged, for the stores it reads: the versions the evaluator read before its
  * elements judge, so that a cached store reads at them, and a decision reads one state of each source.
  * Outside a decision, there's none: a store reads its version as it is, never one kept for the request
  * or the job, so a revocation stops the next decision in any process.
  *
- * It also collects the attributes resolvers give while each decision judges (M-9), one value a name: a
+ * It also collects the attributes resolvers give while each decision judges, one value a name: a
  * second read of a name in the same decision is given the first, so a decision reads one state of them
  * too, and they're recorded with it.
  *

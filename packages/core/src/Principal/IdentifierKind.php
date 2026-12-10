@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Principal;
 
 /**
- * The ways a person can be found by what they type (IDN-003). Each is optional, and unique within a
+ * The ways a person can be found by what they type. Each is optional, and unique within a
  * realm regardless of case.
  *
  * @api

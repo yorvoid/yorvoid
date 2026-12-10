@@ -30,7 +30,7 @@ use YorvoID\IntentVerifier\VerifierStore;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * Signed intents, checked by the verifier with its own keys (INT-001…006, INT-008…010, INT-015, INT-016).
+ * Signed intents, checked by the verifier with its own keys.
  */
 final class VerifierTest extends TestCase
 {
@@ -191,7 +191,7 @@ final class VerifierTest extends TestCase
         $verified = $verifier->verify($prepared->intent->nonce, $this->owner->signIn($prepared->options));
 
         self::assertSame(['acme.site.remove', ['site' => 'jane']], [$verified->intent->action, $verified->intent->parameters]);
-        self::assertSame(-7, $verified->key->algorithm, 'The signature\'s algorithm is recorded (INT-015).');
+        self::assertSame(-7, $verified->key->algorithm, 'The signature\'s algorithm is recorded.');
         self::assertEquals(new \DateTimeImmutable('2026-10-28 18:01:00 UTC'), $verified->verifiedAt);
         self::assertSame(2, $verifier->keys()[0]->signCount);
         $entry = $this->log->entries[\count($this->log->entries) - 1];
@@ -332,7 +332,7 @@ final class VerifierTest extends TestCase
         \assert(\is_array($options) && \is_array($options['pubKeyCredParams']));
         self::assertSame([-7, -257], array_column($options['pubKeyCredParams'], 'alg'));
 
-        // The WebAuthn checks have only the configured algorithms (CRY-01).
+        // The WebAuthn checks have only the configured algorithms.
         $edwards = new VirtualAuthenticator('https://sign.acme.example', edwards: true);
         $this->refused(Refusal::InvalidRegistration, static fn () => $verifier->finishRegistration($registration->id, $edwards->register($registration->options)), 'An EdDSA key was registered.');
         self::assertNotSame('', $secret);
@@ -463,7 +463,7 @@ final class VerifierTest extends TestCase
 
     /**
      * A state file restored from a copy made before an intent was signed has the intent waiting again:
-     * the log, which went on, has its nonce used (INTENTS-07).
+     * the log, which went on, has its nonce used.
      */
     public function testARestoredStateFileDoesntHaveAnIntentSignedTwice(): void
     {
@@ -771,7 +771,7 @@ final class VerifierTest extends TestCase
     }
 
     /**
-     * Key rotation with intents in flight (OPS-045): an intent isn't bound to a key until it's signed, so
+     * Key rotation with intents in flight: an intent isn't bound to a key until it's signed, so
      * one prepared before a rotation is signed by whichever key the verifier has when it's signed; a
      * removed key's signature is refused, even on an intent prepared while that key was there.
      */

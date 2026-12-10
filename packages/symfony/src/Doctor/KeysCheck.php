@@ -13,10 +13,10 @@ use YorvoID\Symfony\Key\KeyFiles;
 
 /**
  * The signing keys: the realm's key file exists, only its owner can read it, and it holds a valid ring.
- * Without one there's nothing to check: nothing YorvoID does yet needs it, until signed checkpoints
- * (AUD-003). With keys per realm, a realm without a file of its own is a problem.
+ * Without one there's nothing to check: nothing YorvoID does yet needs it, until signed checkpoints.
+ * With keys per realm, a realm without a file of its own is a problem.
  *
- * And its MAC key, for the attributes decisions read (M-9): without one they're withheld; an active one
+ * And its MAC key, for the attributes decisions read: without one they're withheld; an active one
  * older than a year is due a rotation; a retired one kept longer than the decision log keeps records
  * confirms nothing any more, and can be pruned.
  *

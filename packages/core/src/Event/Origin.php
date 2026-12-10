@@ -10,7 +10,7 @@ use YorvoID\Core\Text;
 /**
  * Where an operation came from: the kind of entry point, what ran there (a route, a command, a job), and
  * a correlation ID shared by everything one request, command or job does, so an audit can group a bulk
- * action into one story (PLT-042, AUD-001). The application provides it; YorvoID records it with every
+ * action into one story. The application provides it; YorvoID records it with every
  * event and log entry.
  *
  * @api
@@ -25,7 +25,7 @@ final class Origin
 
     public readonly ?string $detail;
 
-    /** @var \WeakMap<self, true>|null Origins read back from a record: for reading, never for deciding (D-45); kept apart, so a restored origin equals the one recorded */
+    /** @var \WeakMap<self, true>|null Origins read back from a record: for reading, never for deciding; kept apart, so a restored origin equals the one recorded */
     private static ?\WeakMap $restored = null;
 
     /** Whether YorvoID's own factory is making it, which alone may make a System origin */
@@ -36,7 +36,7 @@ final class Origin
      *                                   with a query string, which can hold tokens
      * @param string|null $correlationId The application's ID for the request, command or job; a random one by default
      *
-     * @throws IntegratorError When it's System, which only YorvoID's own paths are (D-45, ARC-0016)
+     * @throws IntegratorError When it's System, which only YorvoID's own paths are
      */
     public function __construct(
         OriginKind $kind,

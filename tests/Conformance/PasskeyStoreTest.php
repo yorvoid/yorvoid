@@ -18,7 +18,7 @@ use YorvoID\Testing\Ids;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every PasskeyStore and CeremonyStore keeps the same promises (PLT-025).
+ * Every PasskeyStore and CeremonyStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class PasskeyStoreTest extends DatabaseTestCase

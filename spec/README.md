@@ -1,6 +1,6 @@
 # Formal models
 
-YorvoID's security-critical semantics are specified as formal models and checked by machine (decision D-15 of the requirements). Tests then check the PHP code against these models, so the code isn't tested against itself.
+YorvoID's security-critical semantics are specified as formal models and checked by machine. Tests then check the PHP code against these models, so the code isn't tested against itself.
 
 ```bash
 docker compose --profile spec run --rm spec ./check.sh
@@ -8,17 +8,17 @@ docker compose --profile spec run --rm spec ./check.sh
 
 The `spec` container has every tool, pinned and checksum-verified: Alloy 6.2.0, and Quint 0.33.0 with Apalache 0.62.1 and its Rust evaluator. CI runs the same script.
 
-**Which language for what:** Alloy for structure (relations, sets, what holds in every configuration), Quint for behaviour over time (state machines, concurrency). Quint was chosen over TLA+ after writing the token model in both (decision D-27): both found the race, but Quint's executions export as ITF JSON, which the PHP tests replay, and its syntax is easier for PHP developers to read.
+**Which language for what:** Alloy for structure (relations, sets, what holds in every configuration), Quint for behaviour over time (state machines, concurrency). Quint was chosen over TLA+ after writing the token model in both: both found the race, but Quint's executions export as ITF JSON, which the PHP tests replay, and its syntax is easier for PHP developers to read.
 
 ## Models
 
 | Model | What it specifies | Checked |
 |---|---|---|
-| [`decisions/precedence.als`](decisions/precedence.als) | The outcome of a decision (Permit, Deny, Indeterminate) from the matching policy elements and the authority (requirements 06 §3) | Alloy: exhaustively, for up to 6 matching elements. Its 2772 requests and their outcomes ([`decisions/fixtures.json`](decisions/fixtures.json), from `decisions/fixtures.mjs`) are decided by the PHP evaluator in `tests/Core/Authorization/PrecedenceFixturesTest.php`. Permit-offline (P1′) comes only from an Indeterminate whose every reason is an unreachable store, with a decider, for an operation that accepts it, and never makes or takes away a Permit |
-| [`offline/elapsed.qnt`](offline/elapsed.qnt) | An offline limit (XP-14): a node permits offline only while less than the limit has really passed since its link was lost, whatever the wall clock and reboots do | Apalache: every execution up to 12 steps; simulation: 20 000 random runs. Its wall-clock variant must fail, and only by the clock being set back; replayed against `WithinOfflineLimit` |
-| [`tokens/one_time_token.qnt`](tokens/one_time_token.qnt) | One-time tokens: at most once, never after expiry or revocation, newest only (ATN-030), with 3 consumers racing for 3 tokens | Apalache: every execution up to 10 steps, beyond the longest (9); simulation: 20 000 random runs; replayed against the PHP code |
-| [`verifier/key_registry.qnt`](verifier/key_registry.qnt) | The intent verifier's keys: the first with the bootstrap secret, every later change signed, delayed and cancellable, never the last one (INT-005, 006, 013, 016, 017), with 3 keys | Apalache: every execution up to 10 steps; simulation: 20 000 random runs; replayed against `KeyRegistry` |
-| [`setup/setup_claim.qnt`](setup/setup_claim.qnt) | Claiming a realm with its setup code: one owner, losers keep nothing (ATN-020), the owner is the realm's first principal (ATN-034), with 3 claimers and an invitation accepted at once | Apalache: every execution up to 12 steps, beyond the longest (10); simulation: 20 000 random runs; replayed against `SetupCodes`, by commit order |
+| [`decisions/precedence.als`](decisions/precedence.als) | The outcome of a decision (Permit, Deny, Indeterminate) from the matching policy elements and the authority | Alloy: exhaustively, for up to 6 matching elements. Its 2772 requests and their outcomes ([`decisions/fixtures.json`](decisions/fixtures.json), from `decisions/fixtures.mjs`) are decided by the PHP evaluator in `tests/Core/Authorization/PrecedenceFixturesTest.php`. Permit-offline (P1′) comes only from an Indeterminate whose every reason is an unreachable store, with a decider, for an operation that accepts it, and never makes or takes away a Permit |
+| [`offline/elapsed.qnt`](offline/elapsed.qnt) | An offline limit: a node permits offline only while less than the limit has really passed since its link was lost, whatever the wall clock and reboots do | Apalache: every execution up to 12 steps; simulation: 20 000 random runs. Its wall-clock variant must fail, and only by the clock being set back; replayed against `WithinOfflineLimit` |
+| [`tokens/one_time_token.qnt`](tokens/one_time_token.qnt) | One-time tokens: at most once, never after expiry or revocation, newest only, with 3 consumers racing for 3 tokens | Apalache: every execution up to 10 steps, beyond the longest (9); simulation: 20 000 random runs; replayed against the PHP code |
+| [`verifier/key_registry.qnt`](verifier/key_registry.qnt) | The intent verifier's keys: the first with the bootstrap secret, every later change signed, delayed and cancellable, never the last one (006, 013, 016, 017), with 3 keys | Apalache: every execution up to 10 steps; simulation: 20 000 random runs; replayed against `KeyRegistry` |
+| [`setup/setup_claim.qnt`](setup/setup_claim.qnt) | Claiming a realm with its setup code: one owner, losers keep nothing, the owner is the realm's first principal, with 3 claimers and an invitation accepted at once | Apalache: every execution up to 12 steps, beyond the longest (10); simulation: 20 000 random runs; replayed against `SetupCodes`, by commit order |
 
 ### Properties of decisions
 
@@ -26,7 +26,7 @@ The `spec` container has every tool, pinned and checksum-verified: Alloy 6.2.0, 
 - **Monotonicity:** adding a forbid, or making a permit's condition less certain, never turns a refusal into a Permit.
 - **A Permit needs everything:** a validated authority, a permit whose condition holds, and no forbid that holds or might.
 - **Every outcome is reachable**, so the table has no dead rows.
-- **Documented counterexample:** Indeterminate isn't always "the unknowns could have permitted". An unknown forbid with no permit that could apply gives Indeterminate, although the result is a refusal either way. This follows the table as specified; whether to change it is open question Q-09.
+- **Documented counterexample:** Indeterminate isn't always "the unknowns could have permitted". An unknown forbid with no permit that could apply gives Indeterminate, although the result is a refusal either way. This follows the table as specified; whether to change it is an open question.
 
 ### Properties of one-time tokens
 
@@ -54,7 +54,7 @@ Model checking is exhaustive within its bounds, not beyond them. The bounds are 
 
 ## The implementation, against the models
 
-Every behaviour model is replayed against the PHP code, so the code isn't tested against itself (A-8). `traces.mjs` writes a Quint model's executions as the checker gives them, in ITF with the action each step took and its choices, with a fixed seed. The PHP tests read them with one reader (`tests/Support/Itf`), run each action against the code, and compare what the code shows with the model's state after every step. `check.sh` regenerates every file and fails if one no longer matches its model, so changing a model means regenerating its file with the command `check.sh` names (`TRACES_*`). Quint is pinned in the spec image, which keeps the files byte for byte the same.
+Every behaviour model is replayed against the PHP code, so the code isn't tested against itself. `traces.mjs` writes a Quint model's executions as the checker gives them, in ITF with the action each step took and its choices, with a fixed seed. The PHP tests read them with one reader (`tests/Support/Itf`), run each action against the code, and compare what the code shows with the model's state after every step. `check.sh` regenerates every file and fails if one no longer matches its model, so changing a model means regenerating its file with the command `check.sh` names (`TRACES_*`). Quint is pinned in the spec image, which keeps the files byte for byte the same.
 
 | Model | Executions | Size | Replayed by | Against |
 |---|---|---|---|---|
@@ -83,18 +83,18 @@ Each file stays under 1 MB: more executions or steps are added only where they r
 - **The test checks the abstraction too:** two executions in the same order must end the same in the model, or the order wouldn't decide the outcome.
 - Only `LOCKED = true` executions are replayed: the others are the broken variants. The lock call in `claimWith()` is killed by mutation testing, so the mapping doesn't rest on an untested line.
 
-### Two configurations (XP-16)
+### Two configurations
 
 The decision model is checked, and its fixtures generated, in two configurations:
 - **default** (enterprise): every extension point at its default;
-- **extended:** every M2 extension point engaged: offline decisions (XP-03), an `OfflineDecider` for an operation that accepts Permit-offline; and the pessimistic mode of ordered conditions (XP-15, `PessimisticOrdering`).
+- **extended:** every extension point engaged: offline decisions, an `OfflineDecider` for an operation that accepts Permit-offline; and the pessimistic mode of ordered conditions (`PessimisticOrdering`).
 
 In `precedence.als`, a configuration is a set of extension points (`decide[..., engaged]`):
-- **MP-1:** with none engaged, the decision is the table, whatever's unreachable (`DefaultIsTheTable`).
+- **The table by default:** with none engaged, the decision is the table, whatever's unreachable (`DefaultIsTheTable`).
 - **P1, in the default:** a Permit needs everything (`DefaultPermitNeedsEverything`).
 - **P1′, in the extended:** it only adds Permit-offline, where the default is Indeterminate (`ExtendedOnlyAddsPermitOffline`).
 - **R2, in the extended:** with an ordered fact unknown, the decision is never more permissive than at any value it may have (`UnknownIsNoMorePermissive`). It fails in the default (`DefaultUnknownIsNoMorePermissive`, expected), so the check isn't vacuous.
-- **MP-1 for ordered conditions:** by default, a rule on an unknown fact makes the decision Indeterminate unless a forbid that holds decides it (`DefaultUnknownOrderedIsIndeterminate`). With the fact known, both configurations decide alike (`KnownDecidesAlike`).
+- **The table by default, for ordered conditions:** by default, a rule on an unknown fact makes the decision Indeterminate unless a forbid that holds decides it (`DefaultUnknownOrderedIsIndeterminate`). With the fact known, both configurations decide alike (`KnownDecidesAlike`).
 
 The fixtures:
 - `fixtures.json` (default, 2772) is unchanged by the second configuration, so "enterprise behaviour unchanged" is checked, not assumed. `check.sh` pins its hash too, so a change to it shows in review.

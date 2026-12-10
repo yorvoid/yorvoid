@@ -16,7 +16,7 @@ use YorvoID\Symfony\Security\PolicyVoter;
 
 /**
  * Wraps every voter Symfony's access decision manager asks, but YorvoID's, so that none can grant a
- * declared ability (M-7). It runs after SecurityBundle has gathered them, whoever tagged them, and wraps
+ * declared ability. It runs after SecurityBundle has gathered them, whoever tagged them, and wraps
  * each where the manager uses it, not its service: an application's decorator of a voter, whatever its
  * priority, is inside the wrapper. In debug, SecurityBundle's TraceableVoter stays outermost, so the
  * profiler shows the vote that counts.

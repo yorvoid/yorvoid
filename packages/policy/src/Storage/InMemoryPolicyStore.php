@@ -48,7 +48,7 @@ final class InMemoryPolicyStore implements PolicyStore, InMemoryStore
 
     public function saveRole(Realm $realm, string $name, string $label): void
     {
-        // Every change increments the version first (PolicyStore): caches are fresh by construction (SS-05).
+        // Every change increments the version first (PolicyStore): caches are fresh by construction.
         $this->bump($realm);
         $this->roles[$realm->name][$name] = $label;
     }

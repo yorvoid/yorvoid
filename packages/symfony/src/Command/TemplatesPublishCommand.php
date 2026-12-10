@@ -17,7 +17,7 @@ use YorvoID\Flows\Step;
 use YorvoID\Symfony\Templates\TemplatePublisher;
 
 /**
- * Copies YorvoID's flow templates into the application, to change them (UX-006).
+ * Copies YorvoID's flow templates into the application, to change them.
  *
  * @internal
  */

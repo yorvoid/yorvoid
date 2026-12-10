@@ -33,8 +33,7 @@ use YorvoID\Throttle\Throttle;
 
 /**
  * Two replacements at once, each in its own process, the first still in its transaction when the second
- * begins: what's left is one set of recovery codes, and one recovery link, the second's (ATN-025,
- * ATN-033). Deleting the old ones and adding new ones, without waiting for the other replacement, would
+ * begins: what's left is one set of recovery codes, and one recovery link, the second's. Deleting the old ones and adding new ones, without waiting for the other replacement, would
  * leave both.
  */
 final class ReplacementConcurrencyTest extends DatabaseTestCase

@@ -9,7 +9,7 @@ namespace YorvoID\IntentVerifier;
  *
  * Signing has its own relying party and origin, served by the privileged side, e.g.
  * https://sign.example.com, and its own passkeys: a console that could ask for signatures with them,
- * at its own address, could get anything signed (T-INT-3). So the console's origins must be neither the
+ * at its own address, could get anything signed. So the console's origins must be neither the
  * signing relying party nor under it.
  *
  * @api
@@ -26,7 +26,7 @@ final readonly class VerifierConfig
      * @param positive-int $intentLifetime How long, in seconds, an intent can be signed after it's prepared
      * @param int          $keyChangeDelay How long, in seconds, a change to the keys waits before it takes effect, while
      *                                     the owners can cancel it: a day by default, at most 30
-     * @param list<int>    $algorithms     The COSE algorithms the verifier's keys may use (CRY-01), among ES256 (-7),
+     * @param list<int>    $algorithms     The COSE algorithms the verifier's keys may use, among ES256 (-7),
      *                                     EdDSA (-8) and RS256 (-257): leave EdDSA out under a FIPS provider without it
      */
     public function __construct(

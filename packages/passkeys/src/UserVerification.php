@@ -13,7 +13,7 @@ enum UserVerification: string
 {
     /**
      * Required, and checked by YorvoID on every registration and sign-in, whatever the browser or the
-     * options said (ATN-003). The passkey is then two factors: something you have, unlocked by something
+     * options said. The passkey is then two factors: something you have, unlocked by something
      * you know or are.
      */
     case Required = 'required';

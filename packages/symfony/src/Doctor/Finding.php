@@ -7,7 +7,7 @@ namespace YorvoID\Symfony\Doctor;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * Something yorvoid:doctor found, and how to fix it (PLT-081, PLT-085). A problem breaks something:
+ * Something yorvoid:doctor found, and how to fix it. A problem breaks something:
  * sign-in, emails, the flow pages. A warning works, but less safely than it could, or than the
  * configuration says.
  *

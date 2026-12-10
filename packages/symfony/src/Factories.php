@@ -40,7 +40,7 @@ use YorvoID\Symfony\Security\CurrentSession;
  */
 final class Factories
 {
-    /** The session presets (SES-003): absolute and idle limits */
+    /** The session presets: absolute and idle limits */
     public const array SESSION_PRESETS = ['aal2' => ['24h', '1h'], 'aal3' => ['12h', '15m'], 'console' => ['8h', '1h']];
 
     public static function sessionPolicy(string $preset, ?string $absolute, ?string $idle): SessionPolicy
@@ -60,7 +60,7 @@ final class Factories
 
     /**
      * The crypto policy, refusing a FIPS mode in which the active signing key couldn't sign: without it,
-     * the security log's checkpoints stop (AUD-003), and a FIPS deployment would run without. The shared
+     * the security log's checkpoints stop, and a FIPS deployment would run without. The shared
      * key file is read here; per-realm rings, only by the doctor (KeyAlgorithmsCheck) and when used.
      *
      * @throws IntegratorError When the FIPS mode can't be had, or its provider can't use the active key

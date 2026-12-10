@@ -67,7 +67,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 use YorvoID\Tests\Support\Stack;
 
 /**
- * Authentication sessions on every implementation (SES-001…005, SES-011, SES-013).
+ * Authentication sessions on every implementation.
  */
 final class SessionsTest extends DatabaseTestCase
 {
@@ -321,7 +321,7 @@ final class SessionsTest extends DatabaseTestCase
 
     /**
      * The proof is its principal's: a step-up caused by someone's proof, its command naming them, can't
-     * step up another principal's session (C1 of G-1's Part B).
+     * step up another principal's session.
      */
     #[DataProvider('implementations')]
     public function testAProofStepsUpOnlyItsPrincipalsSession(string $implementation): void

@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use YorvoID\Policy\AbilityChanges;
 
 /**
- * Only differences from the defaults are kept (AUZ-002), normalised as Quire normalises them.
+ * Only differences from the defaults are kept, normalised as Quire normalises them.
  */
 final class AbilityChangesTest extends TestCase
 {

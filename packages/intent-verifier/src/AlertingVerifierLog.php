@@ -7,7 +7,7 @@ namespace YorvoID\IntentVerifier;
 use Psr\Clock\ClockInterface;
 
 /**
- * The verifier's log, raising the alert when an entry can't be written (AUD-006, AU-5): the owners get
+ * The verifier's log, raising the alert when an entry can't be written (AU-5): the owners get
  * an "audit_failed" notice, and the failure goes on to refuse what the entry was for, as before. A
  * notifier that fails too doesn't hide the log's failure.
  *

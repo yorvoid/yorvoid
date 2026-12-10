@@ -9,10 +9,9 @@ use YorvoID\Core\Clock\Instant;
 use YorvoID\Core\Duration;
 
 /**
- * An offline decider's Permit-offline, only while the time since a mark is under a limit (XP-03,
- * XP-14), e.g. since the link was lost: measured by elapsed time, which can't go backwards, so setting
+ * An offline decider's Permit-offline, only while the time since a mark is under a limit, e.g. since the link was lost: measured by elapsed time, which can't go backwards, so setting
  * the wall clock back never extends it. It wraps the decider that decides, and can only refuse what that
- * one would allow: never allow anything it doesn't (MP-4). A mark it can't measure from, of another
+ * one would allow: never allow anything it doesn't. A mark it can't measure from, of another
  * boot, ahead of now, or none, refuses.
  *
  * ```php

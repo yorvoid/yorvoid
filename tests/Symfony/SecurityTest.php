@@ -62,8 +62,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * Signing in through the application's own firewall, with YorvoID's authenticators and endpoints
- * (PLT-010, PLT-011, SES-005, SES-008).
+ * Signing in through the application's own firewall, with YorvoID's authenticators and endpoints.
  */
 final class SecurityTest extends TestCase
 {
@@ -170,7 +169,7 @@ final class SecurityTest extends TestCase
     {
         $this->boot();
 
-        // M2-13: AddRelation refuses a group's relations, for the operator too; neither is a 500.
+        // AddRelation refuses a group's relations, for the operator too; neither is a 500.
         foreach (['/relate/group/member', '/relate/page/owner'] as $path) {
             $this->browser->request('POST', $path);
             self::assertSame(400, $this->statusCode(), $path);
@@ -447,7 +446,7 @@ final class SecurityTest extends TestCase
         $options = $this->post('/yorvoid/step-up/options', ['operation' => 'acme.site.remove', 'multi_factor' => true]);
         self::assertSame('required', ((array) $options['options'])['userVerification']);
         self::assertSame(['stepped_up' => true], $this->post('/yorvoid/step-up', ['ceremony' => $options['ceremony'], 'response' => json_decode($authenticator->signIn((string) json_encode($options['options']), 1), true)]));
-        self::assertNotSame($held, $this->browser->getRequest()->getSession()->get('yorvoid_session'), 'Stepping up kept the old token (SES-002).');
+        self::assertNotSame($held, $this->browser->getRequest()->getSession()->get('yorvoid_session'), 'Stepping up kept the old token.');
 
         $signals = $this->post('/yorvoid/passkeys/signals', []);
         self::assertSame(['rpId', 'userId', 'allAcceptedCredentialIds', 'name', 'displayName'], array_keys($signals));
@@ -536,7 +535,7 @@ final class SecurityTest extends TestCase
         $me = $this->get('/me');
         self::assertSame((string) $ana->id, $me['user']);
         $principals = array_filter($statements->take(), static fn (string $sql): bool => 1 === preg_match('/^SELECT .* FROM "?yorvoid_principal"? /i', $sql));
-        self::assertCount(1, $principals, 'The session\'s check and the firewall\'s user each loaded the principal (PERF-07): '.implode(' | ', $principals));
+        self::assertCount(1, $principals, 'The session\'s check and the firewall\'s user each loaded the principal: '.implode(' | ', $principals));
     }
 
     public function testTheProviderAndCheckerKnowPrincipals(): void

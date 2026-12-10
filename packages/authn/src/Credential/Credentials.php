@@ -37,7 +37,7 @@ use YorvoID\Core\Text;
 use YorvoID\Core\Time;
 
 /**
- * The credential registry (IDN-013, ATN-005, ATN-027, SES-006): every way a principal signs in or
+ * The credential registry: every way a principal signs in or
  * recovers, whichever package keeps its secret part.
  *
  * Changes are made by the signed-in principal, from a session in which they proved who they are within
@@ -130,10 +130,10 @@ final readonly class Credentials implements OperationHandler
             throw new IntegratorError(\sprintf('YorvoID can\'t check %s credentials yet.', $command->kind->value), 'Add passkeys and recovery codes; passwords and authenticator apps come with their packages.', 'concepts/credentials.md');
         }
 
-        // The proof is the operation's that causes it, decided before it's permitted (G-8).
+        // The proof is the operation's that causes it, decided before it's permitted.
         return $this->transactions->run(function () use ($command, $session, $origin): Credential {
             // Ways to sign in of one principal change one after the other: e.g. a first passkey registered
-            // twice at once sees the other (D-52).
+            // twice at once sees the other.
             $this->principals->lock($session->realm, $session->principalId);
             $credential = new Credential(new CredentialId($this->ids->next()), $command->realm, $session->principalId, $command->kind, self::label($command->label, $command->kind), Time::stored($this->clock->now()));
             $this->store->add($credential);
@@ -160,7 +160,7 @@ final readonly class Credentials implements OperationHandler
 
         $this->transactions->run(function () use ($command, $session, $permit, $origin): void {
             // Before reading what's left: two sessions removing the last two passkeys at once, or a
-            // removal and a disable, count what's left one after the other (D-52).
+            // removal and a disable, count what's left one after the other.
             $this->principals->lock($command->realm, $session->principalId);
             $credential = $this->own($command->realm, $command->credentialId, $session);
             $permit->about($credential->principalId);
@@ -228,7 +228,7 @@ final readonly class Credentials implements OperationHandler
         $permit->use($command);
 
         return $this->transactions->run(function () use ($command, $origin): ?Credential {
-            // As a removal does: what a removal of the principal's counts as left waits for this (D-52).
+            // As a removal does: what a removal of the principal's counts as left waits for this.
             $this->principals->lock($command->realm, $command->principalId);
             $credential = $this->store->get($command->realm, $command->credentialId);
 

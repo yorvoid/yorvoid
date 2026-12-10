@@ -8,8 +8,8 @@ use YorvoID\Core\Realm;
 
 /**
  * A version of what decisions read, which every change to it increments: the policy's, the
- * relations'. Each decision records the versions it read (AUZ-009), and what's cached is kept
- * against them (AUZ-031).
+ * relations'. Each decision records the versions it read, and what's cached is kept
+ * against them.
  *
  * @api
  */

@@ -32,8 +32,8 @@ use YorvoID\Tests\Core\Operation\Fixtures\Doors\OpenDoor;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * An offline limit (XP-03, XP-14): measured by elapsed time, so the wall clock can't stretch it, and only
- * ever refusing what the decider it wraps would allow (MP-4).
+ * An offline limit: measured by elapsed time, so the wall clock can't stretch it, and only
+ * ever refusing what the decider it wraps would allow.
  */
 final class WithinOfflineLimitTest extends TestCase
 {
@@ -88,7 +88,7 @@ final class WithinOfflineLimitTest extends TestCase
     }
 
     /**
-     * MP-4: it never turns what the decider it wraps doesn't allow into an allowance, whatever the time.
+     * It never turns what the decider it wraps doesn't allow into an allowance, whatever the time.
      */
     public function testNeverAllowsWhatItWrapsDoesnt(): void
     {

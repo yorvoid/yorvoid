@@ -9,7 +9,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * Someone seeing the application as another sees it (AUZ-023), e.g. an administrator checking what a
+ * Someone seeing the application as another sees it, e.g. an administrator checking what a
  * member may see. It acts as the target, so its principal and realm are the target's, and every decision
  * is made for both and intersected: it permits only what both may, so it never exceeds the viewer. It's
  * read-only: no operation runs for it.

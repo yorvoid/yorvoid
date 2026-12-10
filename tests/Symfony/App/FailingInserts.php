@@ -12,7 +12,7 @@ use Doctrine\DBAL\Driver\Middleware\AbstractDriverMiddleware;
 use Doctrine\DBAL\Driver\Statement;
 
 /**
- * Fault injection at the database (AUD-006): every connection's INSERTs into the tables named in
+ * Fault injection at the database: every connection's INSERTs into the tables named in
  * $tables fail, as a full disk or a lost connection would. Static, since DoctrineBundle gives every
  * connection its own copy of a middleware; a test that sets it clears it.
  */

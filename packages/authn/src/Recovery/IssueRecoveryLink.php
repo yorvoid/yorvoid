@@ -14,7 +14,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * Issues a recovery link for a principal who lost access (ATN-033), e.g. Quire Server's
+ * Issues a recovery link for a principal who lost access, e.g. Quire Server's
  * "owner:recover". Run by an operator with access to the server, never from a web page.
  *
  * @implements Command<\YorvoID\Authn\Token\IssuedToken>

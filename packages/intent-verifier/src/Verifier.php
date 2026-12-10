@@ -17,28 +17,28 @@ use Webauthn\PublicKeyCredentialRpEntity;
 use Webauthn\PublicKeyCredentialUserEntity;
 
 /**
- * Signed intents, checked where the operation runs (D-11, INT-001…010, INT-015, INT-016): the verifier
+ * Signed intents, checked where the operation runs: the verifier
  * runs a listed operation only after one of its own keys signed exactly that operation.
  *
  * 1. prepare() takes the operation the console asks for, checks it against the policy, gives it a nonce
  *    and keeps it: the console gets the WebAuthn options to ask the browser for a signature.
  * 2. verify() takes the nonce and the browser's assertion: the challenge comes from the intent the
- *    verifier kept, so the console can't change the operation after it's prepared (T-INT-1). The
- *    nonce works once, signed or not, and expires (INT-003, T-INT-4).
+ *    verifier kept, so the console can't change the operation after it's prepared. The
+ *    nonce works once, signed or not, and expires.
  *
  * Its keys are passkeys of its own relying party, registered at its signing origin
  * (prepareRegistration()), never one of the console's. They change only by intents: a key is added with
  * a signature by an existing key, removed
  * with a signature, never the last one. Each change waits a day (by default) before it takes effect,
- * while the owners are told and any key can cancel it (INT-013, INT-017). The first key comes with the
+ * while the owners are told and any key can cancel it. The first key comes with the
  * bootstrap secret, signed by itself, at once; a new secret is the host's way back in when every key is
- * lost, and waits like any change (INT-005, 006, 016).
+ * lost, and waits like any change (006, 016).
  *
  * Every operation verified and every change to its keys goes to its notifier, for the owners, through
- * a channel the console doesn't control (INT-012).
+ * a channel the console doesn't control.
  *
  * It trusts nothing the console says: it needs no framework, no database, and none of YorvoID's other
- * packages (INT-007). What the console relays from the browser is read by hand into a fixed shape
+ * packages. What the console relays from the browser is read by hand into a fixed shape
  * (Answer) before the WebAuthn library's byte-level checks see it; the library's serializer handles
  * only the verifier's own options. Its trusted base is that library and what it requires
  * (docs/security/dependencies.md).
@@ -285,7 +285,7 @@ final readonly class Verifier
     /**
      * Creates a bootstrap secret, replacing any earlier one: for the host's root (e.g. a console
      * command run by root), never for a web page. With it, the first key is added; when keys exist, it's
-     * the way back in after every one was lost (INT-016). Recorded; tell every owner it happened.
+     * the way back in after every one was lost. Recorded; tell every owner it happened.
      *
      * Type it only on the signing page: never give it to the console.
      *

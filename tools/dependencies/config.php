@@ -44,7 +44,7 @@ if ('symfony' === $package) {
 }
 
 // EdDSA keys, which the WebAuthn library verifies with libsodium: required where they're offered, so
-// that they work on every host in the standard crypto mode (CRY-01).
+// that they work on every host in the standard crypto mode.
 if (in_array($package, ['passkeys', 'intent-verifier'], true)) {
     $config->ignoreErrorsOnExtension('ext-sodium', [ErrorType::UNUSED_DEPENDENCY]);
 }

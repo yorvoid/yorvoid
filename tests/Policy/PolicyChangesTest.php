@@ -42,7 +42,7 @@ use YorvoID\Tests\Policy\Fixtures\StubStepUpCheck;
 
 /**
  * Each change of the policy is one transaction that increments the realm's version and is recorded in
- * the security log; giving a strict ability or a super role takes a recent proof (AUZ-052).
+ * the security log; giving a strict ability or a super role takes a recent proof.
  */
 final class PolicyChangesTest extends TestCase
 {

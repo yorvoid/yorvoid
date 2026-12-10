@@ -51,11 +51,11 @@ yorvoid:
         digest_grace:         1m
     crypto:
 
-        # Which algorithms YorvoID uses: standard, or fips, only with OpenSSL's FIPS provider alone active, which it checks at boot (CRY-01)
+        # Which algorithms YorvoID uses: standard, or fips, only with OpenSSL's FIPS provider alone active, which it checks at boot
         mode:                 standard # One of "standard"; "fips"
     audit:
 
-        # What a decision whose record can't be written does: continue, or refuse, so that nothing is permitted without its record (AUD-006). The alert is raised either way
+        # What a decision whose record can't be written does: continue, or refuse, so that nothing is permitted without its record. The alert is raised either way
         on_failure:           continue # One of "continue"; "refuse"
     authorization:
 

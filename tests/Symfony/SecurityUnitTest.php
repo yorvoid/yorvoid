@@ -125,7 +125,7 @@ final class SecurityUnitTest extends TestCase
         new CurrentSession($requests, $this->sessions(), $this->service(Operations::class), Realm::default())->hold(Secret::fromString('token'));
 
         self::assertNotSame($before, $session->getId());
-        self::assertFileDoesNotExist(\sprintf('%s/%s.mocksess', $this->directory, $before), 'The old PHP session can still be used (SES-002).');
+        self::assertFileDoesNotExist(\sprintf('%s/%s.mocksess', $this->directory, $before), 'The old PHP session can still be used.');
         self::assertSame(['cart' => 3, 'yorvoid_session' => 'token'], $session->all());
     }
 
@@ -149,7 +149,7 @@ final class SecurityUnitTest extends TestCase
 
         new CurrentSession($requests, $this->sessions(), $this->service(Operations::class), Realm::default())->signOutKeepingData(new Origin(OriginKind::Web));
 
-        self::assertSame(['cart' => 3], $session->all(), 'The application\'s data stays; YorvoID\'s flows go, with what they hold (H-6).');
+        self::assertSame(['cart' => 3], $session->all(), 'The application\'s data stays; YorvoID\'s flows go, with what they hold.');
         self::assertNotSame($before, $session->getId());
         self::assertFileDoesNotExist(\sprintf('%s/%s.mocksess', $this->directory, $before), 'A copy of the old session cookie still works.');
 

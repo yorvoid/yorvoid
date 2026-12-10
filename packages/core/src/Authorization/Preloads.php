@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * A policy element that reads for many requests at once (AUZ-032): before a batch is decided, it's
+ * A policy element that reads for many requests at once: before a batch is decided, it's
  * given the batch's requests that it matches, and reads what they need in as few queries as it can,
  * however many there are. Each request is then evaluated as on its own, with what was read.
  *

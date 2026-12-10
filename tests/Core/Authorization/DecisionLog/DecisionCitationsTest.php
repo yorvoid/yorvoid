@@ -36,7 +36,7 @@ use YorvoID\Tests\Support\Decisions;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Every entry of the chain that cites a decision cites a permit the decision log holds (D-50): one
+ * Every entry of the chain that cites a decision cites a permit the decision log holds: one
  * permitted by a decision point that records nothing, e.g. a second Operations, is found.
  */
 final class DecisionCitationsTest extends TestCase

@@ -13,7 +13,7 @@ use YorvoID\Testing\Ids;
 use YorvoID\Testing\Race;
 
 /**
- * What every OneTimeTokenStore keeps among requests at the same moment (ATN-030): of several that found the token before any used it, exactly one deletes it. Deleting must be the check.
+ * What every OneTimeTokenStore keeps among requests at the same moment: of several that found the token before any used it, exactly one deletes it. Deleting must be the check.
  *
  * Its processes get their stores from your factory file (see Race), so it needs a database processes
  * share: a store in memory can't run it. Use it besides OneTimeTokenStoreContract:

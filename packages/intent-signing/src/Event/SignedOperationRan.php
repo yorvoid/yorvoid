@@ -10,7 +10,7 @@ use YorvoID\Core\Realm;
 use YorvoID\IntentVerifier\Intent;
 
 /**
- * An operation the principal signed ran, and it committed (INT-012): tell them, through a channel the
+ * An operation the principal signed ran, and it committed: tell them, through a channel the
  * console doesn't control, e.g. with SignedOperationNotification.
  *
  * @api

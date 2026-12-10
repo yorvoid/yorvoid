@@ -43,7 +43,7 @@ final readonly class OperatorPermit implements PermitElement
 
     public function evaluate(Request $request): Truth
     {
-        // An origin read back from a record says where something came from then, not now (D-45).
+        // An origin read back from a record says where something came from then, not now.
         if ($request->origin->isRestored()) {
             return Truth::fails('The origin was read back from a record: it proves nothing about this request.')->grounded(Ground::authority('restored_origin'));
         }

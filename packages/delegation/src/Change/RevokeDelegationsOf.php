@@ -14,7 +14,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Delegation\DelegationAbilities;
 
 /**
- * Revokes every active delegation issued by or to a principal, in one go (AGT-042): what was passed on
+ * Revokes every active delegation issued by or to a principal, in one go: what was passed on
  * from them stops at its next use.
  *
  * @implements ChangesAuthority<int>

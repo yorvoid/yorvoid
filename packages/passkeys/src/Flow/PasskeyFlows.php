@@ -16,7 +16,7 @@ use YorvoID\Notifications\EmailVerification;
 use YorvoID\Passkeys\Passkeys;
 
 /**
- * The passkey-first journeys (UX-009): signing in, claiming a fresh installation, accepting an
+ * The passkey-first journeys: signing in, claiming a fresh installation, accepting an
  * invitation, recovering, adding a passkey, stepping up, and confirming a signed operation. Each ends
  * with a way to sign in that works: the owner and invitees are signed in only once their passkey is
  * added, and whoever leaves before that gets back in with a recovery link.

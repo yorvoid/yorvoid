@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Passkeys;
 
 /**
- * What happens when a passkey's signature counter doesn't go up (ATN-006): a sign that the key may have
+ * What happens when a passkey's signature counter doesn't go up: a sign that the key may have
  * been copied. Passkeys that sync between devices always report 0 and are never suspected.
  *
  * @api

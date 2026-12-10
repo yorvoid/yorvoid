@@ -6,7 +6,7 @@ namespace YorvoID\Passkeys;
 
 /**
  * Where yorvoid/passkeys' messages are: the "yorvoid" domain, in ICU MessageFormat, in English and
- * German (PLT-050), e.g. the summaries of the intent verifier's own operations.
+ * German, e.g. the summaries of the intent verifier's own operations.
  *
  * @api
  */

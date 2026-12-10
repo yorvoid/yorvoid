@@ -13,7 +13,7 @@ use Webauthn\CollectedClientData;
 use Webauthn\PublicKeyCredential;
 
 /**
- * The browser's answer to a ceremony, read by hand into the WebAuthn library's objects (STATIC-02).
+ * The browser's answer to a ceremony, read by hand into the WebAuthn library's objects.
  * The answer comes through the console, which the verifier doesn't trust: it's decoded with json_decode
  * into the one shape YorvoID's browser client sends, every binary field strict base64url, and only
  * then given to the library's byte-level loaders. Symfony Serializer's reflection-driven denormalizers

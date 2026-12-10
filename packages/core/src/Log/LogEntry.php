@@ -15,19 +15,19 @@ use YorvoID\Core\Text;
 use YorvoID\Core\Time;
 
 /**
- * One entry of the security log (AUD-001): what happened, to what, by whom, from where, and how it
- * ended, linked to the entry before it by a hash (AUD-002). The hash covers every field and the
+ * One entry of the security log: what happened, to what, by whom, from where, and how it
+ * ended, linked to the entry before it by a hash. The hash covers every field and the
  * previous hash, so changing, removing, inserting or reordering an entry breaks the chain.
  *
  * Details are for facts that help reconstruct what happened, never for secrets or copies of personal
- * data (AUD-004): strings, integers, booleans, null, and lists or maps of those. Floats aren't
+ * data: strings, integers, booleans, null, and lists or maps of those. Floats aren't
  * accepted, as their text form isn't stable enough to hash.
  *
  * @api
  */
 final readonly class LogEntry
 {
-    /** The hash algorithms entries may name; anything else fails verification (D-13) */
+    /** The hash algorithms entries may name; anything else fails verification */
     public const array ALGORITHMS = ['sha256'];
 
     public const string ALGORITHM = 'sha256';
@@ -112,7 +112,7 @@ final readonly class LogEntry
 
     /**
      * What an entry's action, subject and details must be, checked and normalized: for an entry, and for
-     * an attempt the decision log keeps instead (D-42).
+     * an attempt the decision log keeps instead.
      *
      * @param array<string, mixed> $details
      *

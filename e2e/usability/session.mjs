@@ -1,4 +1,4 @@
-// One participant's session of M2-10's simulated usability test (docs/usability/m2-10/agent-method.md),
+// One participant's session of the simulated usability test,
 // moderated by the protocol alone: every moderator turn is a text from protocol.json, logged as said.
 //
 // The participant is a Claude session with no built-in tools, no settings, no project, and only the

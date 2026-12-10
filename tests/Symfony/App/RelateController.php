@@ -16,7 +16,7 @@ use YorvoID\Relations\Subject;
 
 /**
  * An application's page that relates what the request names, as the operator would: a reserved type, or an
- * undeclared relation, must be a 400, never a 500 (M2-13).
+ * undeclared relation, must be a 400, never a 500.
  */
 final readonly class RelateController
 {

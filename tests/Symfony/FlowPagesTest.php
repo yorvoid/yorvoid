@@ -41,8 +41,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * YorvoID's flows over HTTP: the reference pages, with forms, and the browser client's JSON (PLT-070,
- * UX-002).
+ * YorvoID's flows over HTTP: the reference pages, with forms, and the browser client's JSON.
  */
 final class FlowPagesTest extends TestCase
 {
@@ -236,7 +235,7 @@ final class FlowPagesTest extends TestCase
         $before = $this->browser->getRequest()->getSession()->get('yorvoid_session');
         $this->browser->submit($form->form(), ['response' => $authenticator->signIn($options)]);
         self::assertSame([303, '/'], [$this->statusCode(), $this->browser->getResponse()->headers->get('Location')]);
-        self::assertNotSame($before, $this->browser->getRequest()->getSession()->get('yorvoid_session'), 'The session has a new token (SES-002).');
+        self::assertNotSame($before, $this->browser->getRequest()->getSession()->get('yorvoid_session'), 'The session has a new token.');
         self::assertTrue($this->browser->getRequest()->getSession()->has('_security_main'), 'The firewall kept who is signed in.');
         self::assertSame(['passkey'], $this->get('/me')['methods'], 'Stepped up, still signed in.');
 
@@ -295,7 +294,7 @@ final class FlowPagesTest extends TestCase
         [, $authenticator] = $this->account();
         $this->signIn($authenticator);
 
-        // Signed in a moment ago, the step-up is done at once: back to the page that asked for it (M2-10).
+        // Signed in a moment ago, the step-up is done at once: back to the page that asked for it.
         self::assertSame('/projects?page=2', $this->json('POST', '/yorvoid/flows/yorvoid.step_up', ['operation' => 'acme.site.remove', 'return' => '/projects?page=2'])['redirect']);
         $this->browser->request('GET', '/yorvoid/flows/yorvoid.step_up?operation=acme.site.remove&return=%2Fprojects%3Fpage%3D2');
         self::assertSame([303, '/projects?page=2'], [$this->statusCode(), $this->browser->getResponse()->headers->get('Location')]);
@@ -317,7 +316,7 @@ final class FlowPagesTest extends TestCase
         $this->signIn($authenticator);
         $done = 'You\'ve confirmed it\'s you. Now try again.';
 
-        // A page: one flash, however many step-ups a layout that never shows flashes has seen (U-4).
+        // A page: one flash, however many step-ups a layout that never shows flashes has seen.
         $this->browser->request('GET', '/yorvoid/flows/yorvoid.step_up?operation=acme.site.remove&return=%2Fprojects');
         $this->browser->request('GET', '/yorvoid/flows/yorvoid.step_up?operation=acme.site.remove&return=%2Fprojects');
         self::assertSame([$done], $this->notices());
@@ -347,7 +346,7 @@ final class FlowPagesTest extends TestCase
         $started = $this->json('POST', '/yorvoid/flows/yorvoid.recover_with_code', []);
         $this->json('POST', '/yorvoid/flows/yorvoid.recover_with_code/'.self::id($started).'/recovery_code', ['email' => 'ana@example.com', 'code' => $codes[0]]);
         $done = $this->json('POST', '/yorvoid/flows/yorvoid.recover_with_code/'.self::id($started).'/passkey_registration', ['action' => 'skip']);
-        self::assertSame(['completed', $used], [$done['status'], $done['notice']], 'In the answer, at the end of the flow (U-5).');
+        self::assertSame(['completed', $used], [$done['status'], $done['notice']], 'In the answer, at the end of the flow.');
         self::assertSame([], $this->notices(), 'A script: no flash.');
 
         // The pages: a flash for the page the flow ends on, once it ends.

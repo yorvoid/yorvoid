@@ -9,7 +9,7 @@ use YorvoID\Authn\Session\Session;
 use YorvoID\Core\Event\Origin;
 
 /**
- * A session's principal proved who they are again (SES-011), and it committed. The session has a new
+ * A session's principal proved who they are again, and it committed. The session has a new
  * token; the old one no longer works.
  *
  * @api

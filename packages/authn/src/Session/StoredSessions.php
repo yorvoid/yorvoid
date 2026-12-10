@@ -12,7 +12,7 @@ use YorvoID\Core\Authorization\Truth;
 use YorvoID\Core\Operation\Actor;
 
 /**
- * Proves a session actor by reading it from its store, for every decision (D-45, AR-05): the decision
+ * Proves a session actor by reading it from its store, for every decision: the decision
  * reads the session as recorded, its authentication factors included, never the one it was given. One
  * that isn't on record, has ended or expired, or is another principal's, is refused.
  *

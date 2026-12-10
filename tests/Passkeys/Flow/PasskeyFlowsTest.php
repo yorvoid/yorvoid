@@ -359,7 +359,7 @@ final class PasskeyFlowsTest extends DatabaseTestCase
         $renewed = $this->sessions->validate($this->realm, $stepped->renewedToken);
         self::assertNotNull($renewed);
         self::assertTrue($renewed->id->equals($session->id), 'A new token, the same session.');
-        self::assertSame('passkey_registration', $this->flows->resume($flow->state->id, $context->withSession($renewed))?->step, 'Its new token keeps the flow going (C2).');
+        self::assertSame('passkey_registration', $this->flows->resume($flow->state->id, $context->withSession($renewed))?->step, 'Its new token keeps the flow going.');
 
         Permits::call($this->sessions->end(...), new EndSession($this->realm, $session->id, SessionEndReason::SignedOut), new Origin(OriginKind::Web));
         self::assertNull($this->flows->resume($flow->state->id, $this->context), 'Once it ends, so does the flow.');

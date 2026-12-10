@@ -1,6 +1,6 @@
 // Writes a seeded sample of ordered-condition requests of 3 and 4 matching elements, with the outcome
 // the precedence model gives each in both configurations, for tests/Policy/OrderedFixturesTest.php,
-// beside decisions/fixtures-ordered.json's every request of up to 2 (M2-11; 4 elements would be about
+// beside decisions/fixtures-ordered.json's every request of up to 2 (4 elements would be about
 // 1.4M requests to enumerate):
 //
 //   node decisions/ordered-sample.mjs > decisions/fixtures-ordered-sample.json

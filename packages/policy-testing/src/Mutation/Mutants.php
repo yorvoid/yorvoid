@@ -28,7 +28,7 @@ use YorvoID\Relations\RelationStore;
 use YorvoID\Relations\ResourceType;
 
 /**
- * The mutants of a policy (AUZ-045), and the switch that turns one on. The policy under test is built
+ * The mutants of a policy, and the switch that turns one on. The policy under test is built
  * through its seams: the elements, the authority check, the policy and relation stores, the catalogue
  * and the relation schema. In Symfony the bundle wires them; without it, production's function passes
  * what it builds through them:

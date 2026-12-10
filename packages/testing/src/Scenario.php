@@ -34,7 +34,7 @@ use YorvoID\Passkeys\RegisterPasskey;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * Fixtures for an application's tests (PLT-084), made through YorvoID's own services as people would
+ * Fixtures for an application's tests, made through YorvoID's own services as people would
  * make them: principals, sessions, passkeys registered by a virtual authenticator, recovery codes. What
  * a test sets up this way is what the application sees in production, with nothing faked but the
  * authenticator and, if the application wants, the clock.

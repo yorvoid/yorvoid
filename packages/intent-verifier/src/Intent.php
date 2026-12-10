@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * One operation to sign (INT-001): what to do, with which parameters, for which verifier, once, until
+ * One operation to sign: what to do, with which parameters, for which verifier, once, until
  * when. Its canonical form (RFC 8785) is what a passkey signs, through the challenge.
  *
  * @api
  */
 final readonly class Intent
 {
-    /** Separates intents' challenges from every other use of SHA-256 (INT-002) */
+    /** Separates intents' challenges from every other use of SHA-256 */
     public const string DOMAIN = "yorvoid-intent-v1\0";
 
     /**
@@ -47,7 +47,7 @@ final readonly class Intent
     }
 
     /**
-     * The WebAuthn challenge: SHA-256 of the canonical form, domain-separated (INT-002).
+     * The WebAuthn challenge: SHA-256 of the canonical form, domain-separated.
      *
      * @return string 32 bytes
      */

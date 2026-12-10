@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Authn\Session;
 
 /**
- * Why a session ended (SES-011).
+ * Why a session ended.
  *
  * @api
  */

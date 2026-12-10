@@ -27,14 +27,14 @@ use YorvoID\Tests\Support\TrustedActors;
 
 /**
  * The evaluator gives the precedence model's outcome for every request the model enumerates
- * (spec/decisions/precedence.als; check.sh keeps the files the model's), in both configurations (XP-16):
+ * (spec/decisions/precedence.als; check.sh keeps the files the model's), in both configurations:
  *
  * - **default** (enterprise): every extension point at its default, no OfflineDecider; up to 6 matching
  *   elements, each permit or forbid holding, failing or unknown, with each authority. Its outcomes are
- *   the committed fixtures.json's, so the default is checked unchanged (MP-1);
- * - **extended**: every M2 extension point engaged, an OfflineDecider and an operation that accepts
- *   Permit-offline (XP-03); up to 4 elements, which unknowns an unreachable store caused, and what the
- *   decider says. XP-15's ordered conditions are in it too, decided in tests/Policy/OrderedFixturesTest.php.
+ *   the committed fixtures.json's, so the default is checked unchanged;
+ * - **extended**: every extension point engaged, an OfflineDecider and an operation that accepts
+ *   Permit-offline; up to 4 elements, which unknowns an unreachable store caused, and what the
+ *   decider says. Ordered conditions are in it too, decided in tests/Policy/OrderedFixturesTest.php.
  */
 final class PrecedenceFixturesTest extends TestCase
 {

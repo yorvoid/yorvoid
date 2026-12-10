@@ -11,7 +11,7 @@ use YorvoID\Core\Crypto\CryptoProvider;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * The crypto policy (CRY-01): the standard mode allows every algorithm YorvoID supports; the FIPS mode
+ * The crypto policy: the standard mode allows every algorithm YorvoID supports; the FIPS mode
  * only starts with a FIPS provider alone active, and allows EdDSA only if that provider has it.
  */
 final class CryptoPolicyTest extends TestCase

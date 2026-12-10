@@ -40,7 +40,7 @@ use YorvoID\Tests\Support\Permits;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * Issuing and revoking delegations (06 §5): a delegator gives only what they hold, never what may not
+ * Issuing and revoking delegations: a delegator gives only what they hold, never what may not
  * be delegated, within the limits; a delegation passed on stays within its parent on every dimension,
  * and its parent's chain must hold now; a revocation is its delegator's, or one above it in its chain.
  */
@@ -110,7 +110,7 @@ final class DelegationsTest extends DatabaseTestCase
     }
 
     /**
-     * AGT-011: a root delegator gives only what they hold, on the resources named; the decision refuses
+     * A root delegator gives only what they hold, on the resources named; the decision refuses
      * the rest, before anything is written.
      */
     #[DataProvider('implementations')]
@@ -236,7 +236,7 @@ final class DelegationsTest extends DatabaseTestCase
     }
 
     /**
-     * AGT-042: every active delegation issued by or to a principal, at once.
+     * Every active delegation issued by or to a principal, at once.
      */
     #[DataProvider('implementations')]
     public function testRevokesEveryDelegationOfAPrincipal(string $implementation): void

@@ -9,7 +9,7 @@ use YorvoID\Core\Authorization\Request;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * The attributes a policy element reads (AUZ-013): the acting principal's declared security attributes,
+ * The attributes a policy element reads: the acting principal's declared security attributes,
  * and the request's resource and environment through resolvers. The principal's are read once per
  * request.
  *

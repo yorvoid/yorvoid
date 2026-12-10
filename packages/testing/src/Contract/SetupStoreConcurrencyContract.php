@@ -10,7 +10,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Testing\Race;
 
 /**
- * What every SetupStore keeps among requests at the same moment (ATN-034): of several that claim a realm with its code, exactly one does.
+ * What every SetupStore keeps among requests at the same moment: of several that claim a realm with its code, exactly one does.
  *
  * Its processes get their stores from your factory file (see Race), so it needs a database processes
  * share: a store in memory can't run it. Use it besides SetupStoreContract:

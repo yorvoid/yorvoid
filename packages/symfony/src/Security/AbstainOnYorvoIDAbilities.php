@@ -12,7 +12,7 @@ use YorvoID\Policy\PolicyCatalogue;
 
 /**
  * Another voter, as the bundle hands it to Symfony: it can't grant a declared ability, which YorvoID
- * alone decides (M-7). Its refusals count where the strategy weighs them, so an application's own
+ * alone decides. Its refusals count where the strategy weighs them, so an application's own
  * restriction stays; and it decides everything else as before. A grant for a declared ability is
  * asked again without it, and abstains when nothing else was asked.
  *

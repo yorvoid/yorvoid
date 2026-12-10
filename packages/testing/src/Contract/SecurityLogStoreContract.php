@@ -16,7 +16,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\Ids;
 
 /**
- * What every SecurityLogStore keeps (PLT-025): YorvoID's own pass these tests, and a store of your own must
+ * What every SecurityLogStore keeps: YorvoID's own pass these tests, and a store of your own must
  * too. Appends and locks run in a transaction, so the store comes with the Transactions it takes part in:
  *
  * ```php

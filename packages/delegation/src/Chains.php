@@ -7,7 +7,7 @@ namespace YorvoID\Delegation;
 use YorvoID\Core\Principal\PrincipalStore;
 
 /**
- * Validates a delegation's chain now (06 §5.3): every link active, inside its window, within its parent,
+ * Validates a delegation's chain now: every link active, inside its window, within its parent,
  * its delegator and delegate active principals; the chain acyclic, no deeper than the limit, and ending
  * at the root's own delegation. What a use checks, and what passing a delegation on checks of its parent.
  * The root's authority now is the evaluator's to decide.

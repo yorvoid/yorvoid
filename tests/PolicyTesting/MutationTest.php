@@ -31,8 +31,7 @@ use YorvoID\Tests\PolicyTesting\Fixtures\AcmeCases;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * Policy mutation testing (AUZ-045): the sample's cases catch every mutant of its policy (M2-5's
- * acceptance), every operator makes one, and a case taken away lets its mutant through.
+ * Policy mutation testing: the sample's cases catch every mutant of its policy, every operator makes one, and a case taken away lets its mutant through.
  */
 final class MutationTest extends TestCase
 {

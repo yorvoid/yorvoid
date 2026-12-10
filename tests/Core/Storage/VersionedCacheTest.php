@@ -13,9 +13,9 @@ use YorvoID\Core\Storage\VersionedCache;
 use YorvoID\Tests\Core\Storage\Fixtures\FailingPool;
 
 /**
- * What decisions read, kept against the version (AUZ-031, D-10): once a request, shared through a pool
- * by servers of one installation, never by two installations or two realms (QA-015), and passed over
- * when the pool fails (OPS-041).
+ * What decisions read, kept against the version: once a request, shared through a pool
+ * by servers of one installation, never by two installations or two realms, and passed over
+ * when the pool fails.
  */
 final class VersionedCacheTest extends TestCase
 {
@@ -63,7 +63,7 @@ final class VersionedCacheTest extends TestCase
     }
 
     /**
-     * M-4: a read's arguments are encoded one way each, whatever their strings hold, in the request and in
+     * A read's arguments are encoded one way each, whatever their strings hold, in the request and in
      * the pool; a key reads back one way only.
      */
     public function testTwoReadsNeverShareAnEntry(): void
@@ -97,7 +97,7 @@ final class VersionedCacheTest extends TestCase
 
     /**
      * A read's name is never data, and its arguments are strings: an object without public properties, as
-     * JSON, is "{}" whatever it is (C1).
+     * JSON, is "{}" whatever it is.
      */
     public function testAReadIsNamedAndItsArgumentsAreStrings(): void
     {

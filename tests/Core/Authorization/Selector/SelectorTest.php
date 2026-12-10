@@ -13,7 +13,7 @@ use YorvoID\Core\Authorization\Selector\Selector;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * A resource selector, and when one is within another (M3-1's language): the same type, every condition
+ * A resource selector, and when one is within another: the same type, every condition
  * of the other, more of them, or a subset of its IDs. Syntactic, so incomplete on purpose.
  */
 final class SelectorTest extends TestCase

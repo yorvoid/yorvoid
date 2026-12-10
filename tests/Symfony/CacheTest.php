@@ -72,7 +72,7 @@ final class CacheTest extends TestCase
     }
 
     /**
-     * Work that conflicted is decided again on what's committed (D-52): every cache of what decisions
+     * Work that conflicted is decided again on what's committed: every cache of what decisions
      * read forgets it first, not only the shared memo.
      */
     public function testEveryCacheOfDecisionsForgetsBeforeWorkRunsAgain(): void

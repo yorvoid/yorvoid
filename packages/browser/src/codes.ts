@@ -1,5 +1,5 @@
 /**
- * Saving the recovery codes from the page that shows them (UX, M2-10 U-3): a [data-yorvoid-save-codes]
+ * Saving the recovery codes from the page that shows them (UX): a [data-yorvoid-save-codes]
  * group, hidden in the markup so the page stays what it is without the script, gets three buttons.
  *
  * - [data-yorvoid-download] saves them as a text file, "<site>-recovery-codes.txt". They're put

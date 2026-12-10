@@ -9,7 +9,7 @@ use YorvoID\Core\Event\Origin;
 
 /**
  * A principal signed in from a device it hasn't used before, while it has used others, and it
- * committed (ATN-080): tell them, with "this wasn't me".
+ * committed: tell them, with "this wasn't me".
  *
  * @api
  */

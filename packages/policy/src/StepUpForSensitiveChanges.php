@@ -21,7 +21,7 @@ use YorvoID\Core\Operation\Operator;
 
 /**
  * Giving anyone a super role or a strict ability, directly or through what follows from it (Effects),
- * takes a recent proof of who one is (AUZ-052), whatever permits the change: a role, a relation, a rule
+ * takes a recent proof of who one is, whatever permits the change: a role, a relation, a rule
  * or an ability policy. So does setting or removing a security attribute: what it gives depends on the
  * rules that read it, which can't be weighed. Without a StepUpCheck, only the host's operator makes these
  * changes. Taking roles and abilities away never waits for a proof.
@@ -82,7 +82,7 @@ final readonly class StepUpForSensitiveChanges implements ForbidElement, ChecksC
 
         $effect = $this->effects->effectOf($request);
 
-        // A change of authority whose effect nothing declares is never taken for one that gives nothing (D-51).
+        // A change of authority whose effect nothing declares is never taken for one that gives nothing.
         if (null === $effect) {
             return Truth::unknown(IndeterminateReason::EvaluationError, \sprintf('Nothing declares what %s gives.', $request->name()));
         }

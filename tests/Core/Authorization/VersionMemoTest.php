@@ -34,7 +34,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The opt-in memo of versions, for showing (G-3 Q1): an ability's permit decided at the versions the
+ * The opt-in memo of versions, for showing: an ability's permit decided at the versions the
  * request first read, and pinned; never an operation, a view-as or a refusal.
  */
 final class VersionMemoTest extends TestCase
@@ -78,7 +78,7 @@ final class VersionMemoTest extends TestCase
 
     /**
      * A job-like loop that never resets the memo sees a revocation from another process once the
-     * versions are older than the max age (M3FIT-01 under the memo).
+     * versions are older than the max age (under the memo).
      */
     public function testALongJobSeesARevocationOnceTheMaxAgePasses(): void
     {

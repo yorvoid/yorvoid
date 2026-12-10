@@ -47,7 +47,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 use YorvoID\Tests\Support\Stack;
 
 /**
- * The principal registry on every implementation: creating (M0's exit criterion: recorded in the
+ * The principal registry on every implementation: creating (recorded in the
  * hash-chained log, which verifies), the lifecycle, guard rules and identifiers.
  */
 final class PrincipalsTest extends DatabaseTestCase

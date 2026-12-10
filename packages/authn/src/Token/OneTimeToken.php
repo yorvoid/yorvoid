@@ -8,7 +8,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * A one-time token as YorvoID keeps it (ATN-030): who it's for, what for, and until when. The secret
+ * A one-time token as YorvoID keeps it: who it's for, what for, and until when. The secret
  * part is kept only as a hash.
  *
  * @api

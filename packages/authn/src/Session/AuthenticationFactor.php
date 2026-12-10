@@ -24,7 +24,7 @@ final readonly class AuthenticationFactor
      *                                       (something you have, unlocked by something you know or are). NIST SP 800-63B-4
      * @param bool        $phishingResistant Whether it can't be relayed by a look-alike site, e.g. a passkey
      * @param string|null $operation         The operation a step-up was for, e.g. "yorvoid.credential.remove": it counts
-     *                                       for that operation only (ATN-071). NO_OPERATION for a step-up for none, which
+     *                                       for that operation only. NO_OPERATION for a step-up for none, which
      *                                       counts only where no operation is named. Null for signing in, which counts for any
      */
     public function __construct(

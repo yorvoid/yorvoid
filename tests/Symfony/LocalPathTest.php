@@ -10,7 +10,7 @@ use YorvoID\Symfony\LocalPath;
 
 /**
  * Where a flow may send the browser: a path on this site, and nothing a browser would read as another
- * site's address (M2-10, the step-up's return).
+ * site's address (the step-up's return).
  */
 final class LocalPathTest extends TestCase
 {

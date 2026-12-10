@@ -26,7 +26,7 @@ use YorvoID\Policy\Rule\RuleAnswer;
 use YorvoID\Tests\Policy\Fixtures\PolicyWorld;
 
 /**
- * The attributes a decision read, in its read set (M-9): a boolean and a value declared public as they
+ * The attributes a decision read, in its read set: a boolean and a value declared public as they
  * are, any other value, integers too, as a MAC under the realm's key, and withheld without one. A name is
  * read once in a decision, and each request of a batch reads its own.
  */

@@ -11,7 +11,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * A principal's authority passed on, in part, to another (06 §5.1): for these actions on these
+ * A principal's authority passed on, in part, to another: for these actions on these
  * resources, for a while, maybe for one purpose or task, and maybe passed on again. A child delegation
  * is within its parent on every dimension, and the whole chain is checked again at every use, up to
  * its root's authority now.

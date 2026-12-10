@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * What evaluating a condition, or checking an actor's authority, gives (06 §3).
+ * What evaluating a condition, or checking an actor's authority, gives.
  *
  * @api
  */

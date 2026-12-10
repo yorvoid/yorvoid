@@ -9,7 +9,7 @@ use YorvoID\Core\Clock\BootTime;
 use YorvoID\Core\Clock\Instant;
 
 /**
- * Elapsed time since boot (XP-14): suspended time counted, as /proc/uptime has it, never a guess.
+ * Elapsed time since boot: suspended time counted, as /proc/uptime has it, never a guess.
  */
 final class BootTimeTest extends TestCase
 {

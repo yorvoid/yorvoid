@@ -1,11 +1,11 @@
 /*
  * Joins: a synthesis that combines inputs obtained under different delegations, and when it's permitted.
  *
- * Source: requirements 06 §8 (the join contract), §3 (precedence) and §10 (P1-P3), with M3-1's outcomes
- * for the review scenarios R01-R24 and the matrix J01-J20 (requirements/m3-1-models-design.md §3). Those
+ * Covers the join contract, precedence and P1-P3, with the outcomes
+ * for the review scenarios R01-R24 and the matrix J01-J20. Those
  * outcomes are YorvoID's proposal, not yet reviewed outside the implementation.
  *
- * A join is decided by 06 §3's precedence, first match wins:
+ * A join is decided by the precedence table, first match wins:
  * 1. a restriction the inputs carry, or one added to the join, forbids the purpose: Deny;
  * 2. a restriction can't be resolved: Indeterminate;
  * 3. the authority is known to be invalid (no synthesis delegation, an untrusted issuer, expired, revoked,
@@ -13,12 +13,12 @@
  *    grant's purpose or activity under the deployment's settings): Deny;
  * 4. a record is missing, dangling, inconsistent or ambiguous: Indeterminate;
  * 5. otherwise: Permit.
- * The union of the input grants is evidence, never authority (06 §8.3): only a delegation that covers
+ * The union of the input grants is evidence, never authority: only a delegation that covers
  * synthesis is.
  *
  * Each scenario below is a world in which exactly that row's fault is present: a run shows it exists,
- * a check that it has the row's outcome. The properties hold in both configurations (XP-16): the
- * default, and the extended one, where XP-04's root-anchor resolver is a nondeterministic step that
+ * a check that it has the row's outcome. The properties hold in both configurations: the
+ * default, and the extended one, where the root-anchor resolver is a nondeterministic step that
  * may only say Deny or Indeterminate. Broken variants, each a counterexample: one input's evidence
  * accepted for another's; the input grants counted as synthesis authority; the join's added
  * restrictions ignored.
@@ -49,7 +49,7 @@ one sig Acquire, Synthesize, Release extends Op {}
 abstract sig Order {}
 one sig InOrder, AnyOrder extends Order {}
 
--- The per-deployment settings (06 §8, R20 and R23); the default has both.
+-- The per-deployment settings (R20 and R23); the default has both.
 abstract sig Setting {}
 one sig SourcePurposesConstrain, ActiveAtEachStage extends Setting {}
 one sig Deployment { settings: set Setting }
@@ -180,7 +180,7 @@ fun faultsWith[r: Request, s: set Delegation, rs: set RestrictionRef]: set Fault
 
 fun faults[r: Request]: set Fault { faultsWith[r, syn[r], restrictionsOf[r]] }
 
--- 06 §3's precedence over the faults; the extended configuration's resolver can add an invalid or an
+-- the precedence table over the faults; the extended configuration's resolver can add an invalid or an
 -- unknown authority, nothing else.
 fun decide[r: Request, c: Config, fs: set Fault]: one Outcome {
     some fs & Forbidding => Deny
@@ -192,7 +192,7 @@ fun decide[r: Request, c: Config, fs: set Fault]: one Outcome {
 
 fun outcome[r: Request, c: Config]: one Outcome { decide[r, c, faults[r]] }
 
--- Release is its own decision (06 §8.6): the output carries every input's labels, and the recipient
+-- Release is its own decision: the output carries every input's labels, and the recipient
 -- needs a delegation that covers release and clears them.
 fun outputLabels[r: Request]: set Label { ins[r].labels }
 sig Disclosure { of: one Request, recipient: one Principal, cleared: set Label, rgrant: lone Delegation }
@@ -407,7 +407,7 @@ check ReleaseIsItsOwnDecision for 3 but 3 seq expect 0
  * The properties, in both configurations.
  */
 
--- 06 §8.1: no cross-branch substitution. A permitted join's every input carries its own evidence: bound
+-- no cross-branch substitution. A permitted join's every input carries its own evidence: bound
 -- to its artifact and digest, a Permit of its own acquisition request.
 assert NoCrossBranchSubstitution {
     all r: Request, c: Config | outcome[r, c] = Permit implies all i: ins[r] {
@@ -417,7 +417,7 @@ assert NoCrossBranchSubstitution {
 }
 check NoCrossBranchSubstitution for 3 but 3 seq expect 0
 
--- 06 §8.3: only a delegation that covers synthesis permits a join, never the input grants.
+-- only a delegation that covers synthesis permits a join, never the input grants.
 assert TheInputGrantsAreNotAuthority {
     all r: Request, c: Config | outcome[r, c] = Permit implies
         some d: r.refs.Decision | Synthesize in d.covers and d.issuance.result = Permit
@@ -447,7 +447,7 @@ assert RestrictionsOnlyNarrow {
 }
 check RestrictionsOnlyNarrow for 3 but 3 seq expect 0
 
--- XP-16: the extended configuration's resolver only narrows: nothing it permits the default doesn't,
+-- The extended configuration's resolver only narrows: nothing it permits the default doesn't,
 -- and nothing the default denies it doesn't.
 assert TheResolverOnlyNarrows {
     all r: Request {
@@ -473,7 +473,7 @@ assert BrokenUnboundEvidence {
 check BrokenUnboundEvidence for 3 but 3 seq expect 1
 
 -- The input grants counted as synthesis authority too: a join is permitted with no delegation that
--- covers synthesis (06 §8.3).
+-- covers synthesis.
 fun outcomeSourcesAsAuthority[r: Request]: one Outcome {
     decide[r, Default, faultsWith[r, syn[r] + sources[r], restrictionsOf[r]] - NoSynthesisDelegation]
 }

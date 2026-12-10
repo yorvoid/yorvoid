@@ -11,7 +11,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Symfony\Key\ConfiguredCheckpoints;
 
 /**
- * Whether the signing keys suit the crypto mode (CRY-01, AUD-003):
+ * Whether the signing keys suit the crypto mode:
  *
  * - In the FIPS mode without EdDSA, an active Ed25519 key in any realm's ring can't sign checkpoints.
  * - With an ES256 key active, a realm with Ed25519 checkpoints and no anchor after them would fail

@@ -30,7 +30,7 @@ jobs:
         # CodeQL has no PHP: PHPStan, with the rules in tools/phpstan, analyses it in CI.
         language:
           - actions
-          # The browser client (UX-001), and the e2e and site tooling.
+          # The browser client, and the e2e and site tooling.
           - javascript-typescript
     steps:
       - name: Checkout code

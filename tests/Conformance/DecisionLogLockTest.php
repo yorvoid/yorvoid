@@ -28,7 +28,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Decisions don't take the realm's log lock (ROADMAP M2-4, ADR-09): while another connection holds
+ * Decisions don't take the realm's log lock: while another connection holds
  * it, as a change being recorded does, a thousand decisions are recorded without waiting, and only
  * the security log waits.
  */

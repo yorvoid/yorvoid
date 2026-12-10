@@ -46,9 +46,9 @@ use YorvoID\Tests\Support\RecordingLogger;
 use YorvoID\Tests\Support\Stack;
 
 /**
- * M2-13 fix 4 (H-3, L-2): YorvoID's own token purposes belong to their operations, a token works for its
+ * YorvoID's own token purposes belong to their operations, a token works for its
  * own purpose only, and a consequence is about its operation's principal, once. With the audit's
- * DP-01, DP-01b and DP-02 rebuilt from its reports.
+ * reproductions rebuilt from its reports.
  */
 final class ReservedPurposesTest extends DatabaseTestCase
 {
@@ -162,8 +162,8 @@ final class ReservedPurposesTest extends DatabaseTestCase
     }
 
     /**
-     * DP-01: a helpdesk role with principals.manage mints a year-long recovery link for a super admin.
-     * DP-01b: or a "this wasn't me" link for their passkey.
+     * A helpdesk role with principals.manage mints a year-long recovery link for a super admin.
+     * Or a "this wasn't me" link for their passkey.
      */
     public function testAPrincipalsManagerMintsNoRecoveryOrNotMeLink(): void
     {
@@ -182,7 +182,7 @@ final class ReservedPurposesTest extends DatabaseTestCase
     }
 
     /**
-     * DP-02: a listener handed an address change's permit issued three recovery links for an admin.
+     * A listener handed an address change's permit issued three recovery links for an admin.
      */
     public function testAnEventsPermitRunsOnlyItsOwnConsequenceOnce(): void
     {

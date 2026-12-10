@@ -8,7 +8,7 @@ use YorvoID\Core\Duration;
 use YorvoID\Throttle\Limit;
 
 /**
- * How often someone may try a form that checks a secret (ATN-040, ATN-041). Each limit slows attempts
+ * How often someone may try a form that checks a secret. Each limit slows attempts
  * down once reached rather than locking anyone out: after its attempts, one more is allowed per share of
  * the period.
  *

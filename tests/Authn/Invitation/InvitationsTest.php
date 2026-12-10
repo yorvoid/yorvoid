@@ -38,7 +38,7 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Invitations on every implementation (IDN-020, ATN-032).
+ * Invitations on every implementation.
  */
 final class InvitationsTest extends DatabaseTestCase
 {

@@ -19,7 +19,7 @@ use YorvoID\Passkeys\Refusal;
 use YorvoID\Passkeys\SignInWithPasskey;
 
 /**
- * Signs in with a passkey (ATN-002): input "response", the browser's answer.
+ * Signs in with a passkey: input "response", the browser's answer.
  *
  * @api
  */
@@ -58,7 +58,7 @@ final readonly class PasskeySignInStep implements Step
         try {
             return StepResult::done(signedIn: $this->operations->run(new SignInWithPasskey($state->realm, Ceremonies::id($state, self::NAME), $input->json('response') ?? '', $context->device, $context->address, $context->deviceCookie), new Anonymous(), $context->origin));
         } catch (PasskeyRefused $refused) {
-            // Only an unknown passkey is told apart: the browser then tells its provider (ATN-008).
+            // Only an unknown passkey is told apart: the browser then tells its provider.
             return StepResult::refused(Ceremonies::problem($refused, Refusal::UnknownPasskey === $refused->refusal));
         }
     }

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * What could satisfy an unmet requirement of a permit that otherwise applies, e.g. a recent step-up
- * (06 §3). Satisfying it creates evidence; the next request is a new decision, never this one granted.
+ * What could satisfy an unmet requirement of a permit that otherwise applies, e.g. a recent step-up.
+ * Satisfying it creates evidence; the next request is a new decision, never this one granted.
  *
  * @api
  */

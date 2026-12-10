@@ -156,13 +156,13 @@ Pull requests are squashed: the title becomes the commit's subject on `main`, fo
 
 ## Before a release
 
-**Measure the quickstart with someone new to YorvoID** (PLT-080): a developer who knows Symfony and hasn't used YorvoID follows [the quickstart](docs/tutorials/symfony-quickstart.md) on their own machine, from the published packages, while you watch without helping.
+**Measure the quickstart with someone new to YorvoID**: a developer who knows Symfony and hasn't used YorvoID follows [the quickstart](docs/tutorials/symfony-quickstart.md) on their own machine, from the published packages, while you watch without helping.
 
 1. Time from the first command to signing in again after signing out. The target is 15 minutes at most.
 2. Note every place they hesitated, misread, or needed something the page didn't say, and fix the tutorial for each.
 3. Record the result in the release's pull request: who (a role, not a name), the date, their platform, the time, and what changed in the tutorial because of it.
 
-**Read the benchmarks** (M2-8): the `Benchmarks` job of the commit you'll tag has the table, its p99s against OPS-042's targets, and the change since the last release.
+**Read the benchmarks**: the `Benchmarks` job of the commit you'll tag has the table, its p99s against the performance targets, and the change since the last release.
 - Copy the table into [`docs/reference/performance.md`](docs/reference/performance.md), with the runner's CPU and PostgreSQL version.
 - A subject over its target needs a line in the release notes: "accepted, because …" or "fixed in …".
 - So does one whose median is more than 20 % slower than at the last release, or whose p99 grew as much. Each pull request was within 20 % on its lower quartile, but several can add up, and the tail isn't what a pull request's gate sees.

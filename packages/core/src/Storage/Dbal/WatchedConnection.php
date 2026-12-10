@@ -17,7 +17,7 @@ use Doctrine\DBAL\Driver\Statement;
  */
 final class WatchedConnection extends AbstractConnectionMiddleware
 {
-    /** Whether a transaction of a callback's is open on the driver (D-43) */
+    /** Whether a transaction of a callback's is open on the driver */
     private bool $apart = false;
 
     public function __construct(
@@ -40,7 +40,7 @@ final class WatchedConnection extends AbstractConnectionMiddleware
             return;
         }
 
-        // What must be in the transaction, written last: if it fails, nothing is committed (D-52).
+        // What must be in the transaction, written last: if it fails, nothing is committed.
         try {
             $this->hooks->beforeCommit();
         } catch (\Throwable $failure) {
@@ -92,7 +92,7 @@ final class WatchedConnection extends AbstractConnectionMiddleware
 
     /**
      * Savepoints, DBAL's for its nested transactions and the application's own: what waits for the
-     * commit follows them (D-52). An unquoted name is folded to lowercase, as the databases do.
+     * commit follows them. An unquoted name is folded to lowercase, as the databases do.
      */
     private function followSavepoints(string $sql): void
     {
@@ -125,7 +125,7 @@ final class WatchedConnection extends AbstractConnectionMiddleware
             return;
         }
 
-        // Rolled back first: what waits for the end may open a transaction of its own (D-42).
+        // Rolled back first: what waits for the end may open a transaction of its own.
         $this->hooks->lockOrder?->end();
 
         try {
@@ -136,7 +136,7 @@ final class WatchedConnection extends AbstractConnectionMiddleware
     }
 
     /**
-     * Begins a transaction on the driver that DBAL doesn't count, for a callback after a commit (D-43).
+     * Begins a transaction on the driver that DBAL doesn't count, for a callback after a commit.
      */
     public function beginApart(): void
     {

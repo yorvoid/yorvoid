@@ -16,7 +16,7 @@ use YorvoID\Tests\Symfony\App\TermsCustomizer;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * An application's own flows, next to YorvoID's (BND-11): they keep their own names, and requests
+ * An application's own flows, next to YorvoID's: they keep their own names, and requests
  * reach only what the application opens to them.
  */
 final class FlowSourceTest extends TestCase

@@ -14,8 +14,7 @@ use YorvoID\IntentVerifier\Base64Url;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * The browser's answers, read by hand: the one shape the browser client sends, and nothing else
- * (STATIC-02).
+ * The browser's answers, read by hand: the one shape the browser client sends, and nothing else.
  */
 final class AnswerTest extends TestCase
 {

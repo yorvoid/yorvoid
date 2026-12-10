@@ -39,7 +39,7 @@ use YorvoID\Tests\Policy\Fixtures\StubStepUpCheck;
 
 /**
  * Relations give abilities on resources, roles on a parent count for its children, and groups give
- * their members roles (AUZ-010, 011; IDN-056).
+ * their members roles (011).
  */
 final class RelationsAndGroupsTest extends TestCase
 {

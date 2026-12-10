@@ -9,7 +9,7 @@ use YorvoID\Core\Realm;
 
 /**
  * Where a realm's security log stood at a moment, signed with the key ring's active key and kept
- * outside the database (AUD-003): someone who can write the database can rewrite the log and its head
+ * outside the database: someone who can write the database can rewrite the log and its head
  * together, but not a checkpoint. Verification against checkpoints finds entries cut off from the end,
  * and any entry up to a checkpoint that was changed, removed or recomputed.
  *

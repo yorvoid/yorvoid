@@ -11,8 +11,8 @@ use YorvoID\Core\Realm;
 
 /**
  * A realm's policy as data: the roles created in it, its changes to the declared defaults, who has
- * which role, and a version that every change increments (AUZ-009). Each change increments it itself,
- * before it writes, so what's cached against the version is never older than what's stored (SS-05).
+ * which role, and a version that every change increments. Each change increments it itself,
+ * before it writes, so what's cached against the version is never older than what's stored.
  * A change that reads first, e.g. the changes it adds to, calls bump() before it reads: the realm's
  * changes then go one after another.
  *
@@ -99,7 +99,7 @@ interface PolicyStore extends HoldsAuthority
 
     /**
      * 0 before the first change. Read from what the store holds, so every process reads the same one:
-     * never a counter of the process's own. What's cached against it depends on that (AUZ-031).
+     * never a counter of the process's own. What's cached against it depends on that.
      */
     public function version(Realm $realm): int;
 

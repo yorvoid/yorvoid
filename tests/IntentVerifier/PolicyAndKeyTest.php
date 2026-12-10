@@ -17,7 +17,7 @@ use YorvoID\IntentVerifier\VerifierConfig;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * The operation policy (INT-008), the verifier's configuration, and keys (INT-015).
+ * The operation policy, the verifier's configuration, and keys.
  */
 final class PolicyAndKeyTest extends TestCase
 {

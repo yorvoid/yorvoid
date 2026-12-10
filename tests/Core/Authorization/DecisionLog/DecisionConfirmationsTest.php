@@ -24,7 +24,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Storage\InMemory\InMemoryTransactions;
 
 /**
- * Confirming what a decision read (M-9, K4): every confirmation is logged, from code too, with the
+ * Confirming what a decision read: every confirmation is logged, from code too, with the
  * record, the attribute and the result, and never the value.
  */
 final class DecisionConfirmationsTest extends TestCase

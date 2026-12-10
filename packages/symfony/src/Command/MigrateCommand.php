@@ -16,7 +16,7 @@ use YorvoID\Core\Storage\Migration\Migrator;
 use YorvoID\Symfony\Migrations;
 
 /**
- * Creates and updates YorvoID's tables, separately from the application's own migrations (PLT-023).
+ * Creates and updates YorvoID's tables, separately from the application's own migrations.
  *
  * @internal
  */

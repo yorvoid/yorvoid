@@ -8,7 +8,7 @@ use YorvoID\Core\Duration;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * How long sessions last (SES-003): at most $absolute after signing in, and at most $idle after the last
+ * How long sessions last: at most $absolute after signing in, and at most $idle after the last
  * request. Tightening the policy applies to sessions that already exist, at their next request.
  *
  * @api

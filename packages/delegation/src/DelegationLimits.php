@@ -9,7 +9,7 @@ use YorvoID\Core\Exception\IntegratorError;
 use YorvoID\Core\Principal\PrincipalKind;
 
 /**
- * How far a delegation may go when it's issued (AGT-043): how long, how deep a chain, how many actions
+ * How far a delegation may go when it's issued: how long, how deep a chain, how many actions
  * and IDs. An agent's are tighter by default.
  *
  * @api

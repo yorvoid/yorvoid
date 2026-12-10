@@ -12,8 +12,8 @@ use PHPStan\Rules\RuleErrorBuilder;
 
 /**
  * Refuses a package's code naming another package's @internal class: packages are released with the
- * same version, but installed one by one, and an internal class is free to change in any release
- * (BND-10). Tests and tools may use internals. Checked on imports: the coding standard imports every
+ * same version, but installed one by one, and an internal class is free to change in any release.
+ * Tests and tools may use internals. Checked on imports: the coding standard imports every
  * class a file names.
  *
  * @implements Rule<Node\Stmt>

@@ -13,7 +13,7 @@ use YorvoID\IntentSigning\IntentSummaries;
 use YorvoID\IntentVerifier\Intent;
 
 /**
- * Summaries in ICU MessageFormat, whichever catalogue Symfony found them in (ONBOARD-02).
+ * Summaries in ICU MessageFormat, whichever catalogue Symfony found them in.
  */
 final class IntentSummariesIcuTest extends TestCase
 {

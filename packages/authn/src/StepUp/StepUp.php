@@ -19,7 +19,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Time;
 
 /**
- * Whether a session may run a sensitive operation now (ATN-070, ATN-071, ATN-029): it proved who it is
+ * Whether a session may run a sensitive operation now: it proved who it is
  * recently and strongly enough for it, and the account isn't cooling down after a recovery.
  *
  * The cool-down is off unless configured. With it, an account recovery (with a recovery code or link)
@@ -48,7 +48,7 @@ final readonly class StepUp implements OperationHandler
      */
     public function require(Session $session, AuthenticationRequirement $requirement): void
     {
-        // As on every request: the current policy's limits, and the principal active and unchanged (SES-03).
+        // As on every request: the current policy's limits, and the principal active and unchanged.
         $current = $this->sessions->active($session->realm, $session->id);
         $now = $this->clock->now();
 
@@ -94,7 +94,7 @@ final readonly class StepUp implements OperationHandler
 
         $until = $this->coolDown->after(Time::stored($this->clock->now()));
         // The recovery that causes it locked the principal (Principals::lock()): two recoveries at once
-        // extend one after the other (D-52).
+        // extend one after the other.
         $this->log->record($command->realm, 'yorvoid.recovery.cool_down', Outcome::Success, $origin, null, 'principal', (string) $command->principalId, ['until' => $until->format(\DATE_ATOM)]);
         $this->coolDowns->extend($command->realm, $command->principalId, $until);
     }

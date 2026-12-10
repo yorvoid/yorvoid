@@ -7,12 +7,12 @@ namespace YorvoID\Core\Authorization;
 use YorvoID\Core\Principal\PrincipalId;
 
 /**
- * What a change gives and what it takes, from anyone (M2-13), each part in the order it's weighed; or
+ * What a change gives and what it takes, from anyone, each part in the order it's weighed; or
  * a security attribute set on a principal, which the application's rules read.
  *
  * @api
  *
- * @experimental Outside the 1.0 promise while delegation (M3) shapes it: it may change in a minor
+ * @experimental Outside the 1.0 promise while delegation shapes it: it may change in a minor
  *               release ([compatibility](docs/compatibility.md)).
  */
 final readonly class Effect

@@ -35,7 +35,7 @@ use YorvoID\Tests\Policy\Fixtures\CountingRule;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Rules in PHP (AUZ-006, 007): a refusal wins over every role, super roles included; a permit needs no
+ * Rules in PHP (007): a refusal wins over every role, super roles included; a permit needs no
  * role; "can't tell" is never a Permit.
  */
 final class RuleElementsTest extends TestCase

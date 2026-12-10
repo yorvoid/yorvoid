@@ -11,7 +11,7 @@ use YorvoID\Core\Exception\IntegratorError;
 
 /**
  * YorvoID's access to the application's database: the application's own DBAL connection, so YorvoID's
- * writes join the application's transactions (PLT-021), and the location of YorvoID's tables in it.
+ * writes join the application's transactions, and the location of YorvoID's tables in it.
  *
  * @api
  */
@@ -41,7 +41,7 @@ final readonly class Database
     }
 
     /**
-     * Inserts the row, unless a row with the same values in the conflict columns exists (SS-01). A row
+     * Inserts the row, unless a row with the same values in the conflict columns exists. A row
      * that's there already isn't an error, so the caller's transaction goes on, also on PostgreSQL, where a
      * failed statement aborts it. A conflict on any other unique key still throws.
      *

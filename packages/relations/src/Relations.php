@@ -8,9 +8,9 @@ use YorvoID\Core\Authorization\ResourceRef;
 use YorvoID\Core\Realm;
 
 /**
- * Whether a subject has a relation to an object (AUZ-011): directly, through a relation implying it,
+ * Whether a subject has a relation to an object: directly, through a relation implying it,
  * through a subject set (members of a group), or inherited from a parent. Read a level at a time, one
- * store call per level, and bounded (D-08): deeper than the bound, it can't tell.
+ * store call per level, and bounded: deeper than the bound, it can't tell.
  *
  * @api
  */
@@ -35,7 +35,7 @@ final readonly class Relations
 
     /**
      * Whether the subject has the relation to each of the objects: as check() for each, with one
-     * store call per level for all of them (AUZ-032).
+     * store call per level for all of them.
      *
      * @param list<ResourceRef> $objects
      *
@@ -212,7 +212,7 @@ final readonly class Relations
             }
 
             foreach ($this->store->objects($realm, $frontier, $relation) as $tuple) {
-                // Only what answers the read: a store may give more (M-4).
+                // Only what answers the read: a store may give more.
                 if ($tuple->relation === $relation && ($asked[self::key($tuple->subject)] ?? false) && $tuple->object->type === $type && !isset($found[(string) $tuple->object])) {
                     $found[(string) $tuple->object] = $tuple->object;
                     $next[] = new Subject($tuple->object, $relation);

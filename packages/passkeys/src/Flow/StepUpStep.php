@@ -24,7 +24,7 @@ use YorvoID\Passkeys\Passkeys;
 use YorvoID\Passkeys\StepUpWithPasskey;
 
 /**
- * Confirms it's the person, with a passkey, for an operation (ATN-028): input "response". Only when the
+ * Confirms it's the person, with a passkey, for an operation: input "response". Only when the
  * session hasn't proved it recently enough. The operation and whether it needs two factors come from
  * the flow's data, "step_up.operation" and "step_up.multi_factor", or else the step's own; "step_up.within",
  * in seconds, asks for a fresher proof than the step's window, as the refused requirement did.

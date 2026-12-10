@@ -16,7 +16,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Principal\PrincipalStore;
 
 /**
- * The chain of a delegation an actor acts under, validated at its use (06 §5.3), for core's evaluator:
+ * The chain of a delegation an actor acts under, validated at its use, for core's evaluator:
  * the delegation given to that actor, every link holding now (Chains), and its actions those still
  * delegable to the delegate, as the catalogue says now. A known failure fails; a link missing or
  * inconsistent is unknown.

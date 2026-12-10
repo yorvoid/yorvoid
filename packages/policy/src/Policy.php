@@ -57,7 +57,7 @@ final readonly class Policy
     /**
      * Whether the actor holds the ability on each of the resources, e.g. every page of a list: decided
      * one by one, with what the roles and relations need read at once, so the queries don't grow with
-     * the number of resources (AUZ-030, AUZ-032). Each is a resource, a subject that concerns one, or a
+     * the number of resources. Each is a resource, a subject that concerns one, or a
      * resource with its subject:
      *
      * ```php
@@ -77,7 +77,7 @@ final readonly class Policy
     }
 
     /**
-     * Why the actor may not do it, or may (AUZ-021): the decision, its explanation, and what would permit
+     * Why the actor may not do it, or may: the decision, its explanation, and what would permit
      * it. Actors ask about themselves; asking about someone else takes "yorvoid.policy.explain", and
      * that decision is recorded whatever it is.
      *

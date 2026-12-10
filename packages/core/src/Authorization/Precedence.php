@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Authorization;
 
 /**
- * The row of the precedence that decided (06 §3), or Permit-offline (P1′).
+ * The row of the precedence that decided, or Permit-offline (P1′).
  *
  * @api
  *

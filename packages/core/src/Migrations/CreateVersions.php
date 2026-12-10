@@ -15,7 +15,7 @@ use YorvoID\Core\Storage\Migration\MigrationContext;
 
 /**
  * The versions of what decisions read, a row per realm and source, so a decision reads every source's
- * in one statement (D-44).
+ * in one statement.
  *
  * @internal
  */

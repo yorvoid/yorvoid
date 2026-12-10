@@ -17,7 +17,7 @@ use YorvoID\Symfony\Doctor\Finding;
 use YorvoID\Symfony\Doctor\Reports;
 
 /**
- * Checks YorvoID's setup in the application, and says how to fix each problem (PLT-081): the
+ * Checks YorvoID's setup in the application, and says how to fix each problem: the
  * configuration, the database and its migrations, the clock, the assurance level, the cookies, the
  * mailer and the flow pages.
  *

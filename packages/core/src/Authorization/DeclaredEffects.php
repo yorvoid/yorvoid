@@ -8,13 +8,13 @@ use YorvoID\Core\Exception\IntegratorError;
 use YorvoID\Core\Operation\OperationCatalogue;
 
 /**
- * The effects of commands that change authority, from the providers that declare them (D-51): each
+ * The effects of commands that change authority, from the providers that declare them: each
  * computed once per decision, so that everything weighing the change weighs the same snapshot, and
  * again after forget(), when the decision is made again.
  *
  * @api
  *
- * @experimental Outside the 1.0 promise while delegation (M3) shapes it: it may change in a minor
+ * @experimental Outside the 1.0 promise while delegation shapes it: it may change in a minor
  *               release ([compatibility](docs/compatibility.md)).
  */
 final readonly class DeclaredEffects
@@ -50,7 +50,7 @@ final readonly class DeclaredEffects
 
     /**
      * The effect of the request's command; null for one no provider declares, which a forbid weighing
-     * changes treats as unknown (C1).
+     * changes treats as unknown.
      */
     public function effectOf(Request $request): ?Effect
     {

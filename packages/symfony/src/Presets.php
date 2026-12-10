@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Symfony;
 
 /**
- * Configuration presets (PLT-090): documented starting points for kinds of applications. A preset
+ * Configuration presets: documented starting points for kinds of applications. A preset
  * gives the settings the application leaves out; yorvoid:doctor warns where the application's are
  * weaker than its preset's.
  *

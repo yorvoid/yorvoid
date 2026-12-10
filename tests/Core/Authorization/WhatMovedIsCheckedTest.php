@@ -29,7 +29,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * When a decision's read set is checked after judging (D-44): wherever something uses the decision
+ * When a decision's read set is checked after judging: wherever something uses the decision
  * beyond showing it. Only an ability's Permit that nothing records or acts on is left unchecked, and
  * says so (moved is null, never empty). One place in the evaluator decides it.
  */

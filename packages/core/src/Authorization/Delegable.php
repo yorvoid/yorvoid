@@ -7,7 +7,7 @@ namespace YorvoID\Core\Authorization;
 use YorvoID\Core\Principal\PrincipalKind;
 
 /**
- * To whom an action may be delegated (06 §5.4): anyone, anyone but an agent, or nobody. Issuing a
+ * To whom an action may be delegated: anyone, anyone but an agent, or nobody. Issuing a
  * delegation of an action it doesn't allow is refused, and so is its use once it no longer allows it.
  *
  * @api

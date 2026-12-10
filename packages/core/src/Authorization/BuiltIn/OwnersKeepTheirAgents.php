@@ -12,7 +12,7 @@ use YorvoID\Core\Principal\DeletePrincipal;
 use YorvoID\Core\Principal\PrincipalStore;
 
 /**
- * A principal that owns agents isn't deleted (AGT-001): a refusal, owns_agents, decided before anything
+ * A principal that owns agents isn't deleted: a refusal, owns_agents, decided before anything
  * is written, whoever asks, the owner for their own account too. Move the agents to another owner
  * (ChangeAgentOwner), or delete them, first. Every evaluator whose authority check is PrincipalAuthority
  * has it.

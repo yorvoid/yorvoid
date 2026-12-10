@@ -37,8 +37,8 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
  * isGranted() for a declared ability within a request: it takes only a subject that says which
- * resource it's about (H-5), every decision of the request shares its correlation ID (L-7), and the
- * vote says only the verdict and the decision's ID, not the policy's reason (L-9).
+ * resource it's about, every decision of the request shares its correlation ID, and the
+ * vote says only the verdict and the decision's ID, not the policy's reason.
  */
 final class VoterRequestsTest extends TestCase
 {

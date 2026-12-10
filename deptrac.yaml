@@ -1,4 +1,4 @@
-# The dependency rules between YorvoID's packages (05 §2 of the requirements). A package may use only
+# The dependency rules between YorvoID's packages. A package may use only
 # the packages listed under it. Each package gets its layer when it's added to the repository.
 deptrac:
   paths:
@@ -124,7 +124,7 @@ deptrac:
     # For an application's PHPStan: it reads YorvoID's classes through PHPStan's reflection, and names none.
     PhpstanRules: ~
     # A development tool: nothing else refers to it, neither the bridge production runs nor the store
-    # contracts it builds on (M2-5).
+    # contracts it builds on.
     PolicyTesting:
       - Core
       - Authn
@@ -134,7 +134,7 @@ deptrac:
       - Relations
       - Testing
       - Throttle
-    # Depends on core only, and only narrows what core decides (D-47).
+    # Depends on core only, and only narrows what core decides.
     Delegation:
       - Core
     Relations:

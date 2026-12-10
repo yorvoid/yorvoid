@@ -11,7 +11,7 @@ use YorvoID\Core\Principal\PrincipalStore;
 use YorvoID\Core\Realm;
 
 /**
- * An actor's own authority (06 §4): a principal that exists, is active and acts in the request's realm.
+ * An actor's own authority: a principal that exists, is active and acts in the request's realm.
  * The host's operator and someone not signed in claim none, so there's nothing to invalidate: what they
  * may run is up to the permits. For a batch, each principal is read once.
  *
@@ -24,7 +24,7 @@ final readonly class PrincipalAuthority implements AuthorityCheck, Preloads
 
     /**
      * @param (\Closure(Actor): ?Principal)|null $loaded The actor's principal when it's loaded already, e.g. by
-     *                                                   the request's session check: read once per request (PERF-07)
+     *                                                   the request's session check: read once per request
      */
     public function __construct(
         private PrincipalStore $principals,

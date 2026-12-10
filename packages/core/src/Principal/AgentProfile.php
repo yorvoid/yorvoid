@@ -7,7 +7,7 @@ namespace YorvoID\Core\Principal;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * What an agent is (AGT-001): its name, the software and version it runs, and who operates it. It's
+ * What an agent is: its name, the software and version it runs, and who operates it. It's
  * description, not proof: nothing decides on it, and it's kept with the principal for people to read.
  *
  * @api

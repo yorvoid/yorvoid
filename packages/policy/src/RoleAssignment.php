@@ -9,7 +9,7 @@ use YorvoID\Core\Principal\PrincipalId;
 use YorvoID\Core\Realm;
 
 /**
- * A role given to a principal (AUZ-005, 010): in the whole realm, or on one resource, e.g. the manager of
+ * A role given to a principal (010): in the whole realm, or on one resource, e.g. the manager of
  * site 42, and then on what's within it (its children through "parent"); until it expires, if it does.
  *
  * @api

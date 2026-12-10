@@ -25,7 +25,7 @@ final class SecretComparisonRuleTest extends RuleTestCase
 
     public function testRefusesVariableTimeComparisonsOfRevealedSecrets(): void
     {
-        $message = 'A revealed secret is compared in variable time; use Secret::equals(), which compares in constant time (PLT-053).';
+        $message = 'A revealed secret is compared in variable time; use Secret::equals(), which compares in constant time.';
 
         $this->analyse([__DIR__.'/data/secret-comparison.php'], [
             [$message, 11],

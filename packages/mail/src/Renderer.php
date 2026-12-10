@@ -13,7 +13,7 @@ use YorvoID\Mail\Block\Footnote;
 use YorvoID\Mail\Block\Paragraph;
 
 /**
- * Plain text and HTML of an email, from its blocks (UX-015). The HTML is accessible: a language and
+ * Plain text and HTML of an email, from its blocks. The HTML is accessible: a language and
  * direction, a heading-free single column readable at 320 px, real text rather than images, a facts
  * table with row headers, links that say where they go, and contrast that holds in dark mode. Everything
  * from the email is escaped.

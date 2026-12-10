@@ -10,7 +10,7 @@ use Doctrine\DBAL\Platforms\SQLitePlatform;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * The databases YorvoID supports (PLT-024): PostgreSQL first, SQLite for development and tests.
+ * The databases YorvoID supports: PostgreSQL first, SQLite for development and tests.
  * MySQL and MariaDB follow; until they pass the storage conformance suite, they're refused rather than
  * half-supported.
  *

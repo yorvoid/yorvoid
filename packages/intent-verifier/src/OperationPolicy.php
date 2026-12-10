@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * Every operation the verifier runs, and which of them need a signature (INT-008): an operation that
+ * Every operation the verifier runs, and which of them need a signature: an operation that
  * isn't listed isn't run, and one that runs unsigned is listed as such, explicitly.
  *
  * The verifier's own operations, adding and removing its keys, are always signed and always there.

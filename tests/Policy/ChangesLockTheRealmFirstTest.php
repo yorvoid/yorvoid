@@ -31,7 +31,7 @@ use YorvoID\Tests\Support\StatementLog;
 
 /**
  * Every change of roles, groups, abilities and attributes takes the realm's lock before any other: a
- * guard rule that reads them waits for it, or is waited for (D-52). On a database, so the suite's
+ * guard rule that reads them waits for it, or is waited for. On a database, so the suite's
  * lock-order check sees each change too.
  */
 final class ChangesLockTheRealmFirstTest extends DatabaseTestCase

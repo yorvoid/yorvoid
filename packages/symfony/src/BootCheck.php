@@ -12,8 +12,7 @@ use YorvoID\Core\Storage\StorageLocation;
 
 /**
  * Builds what the configuration describes once, when the container is compiled: a mistake then stops the
- * application from starting, with the option's name, rather than failing every request later (BND-07,
- * FUZZ-09). A value from an environment variable is checked when it's used.
+ * application from starting, with the option's name, rather than failing every request later. A value from an environment variable is checked when it's used.
  *
  * @internal
  */
@@ -40,7 +39,7 @@ final class BootCheck
         }
 
         // Refusing a decision without its record needs the record written before it's returned, also
-        // inside the application's transaction: only a connection of its own does that (D-42).
+        // inside the application's transaction: only a connection of its own does that.
         if ('refuse' === $value('audit.on_failure') && null === $value('decision_log.connection')) {
             throw new InvalidConfigurationException('yorvoid.audit.on_failure: refuse needs yorvoid.decision_log.connection, a DoctrineBundle connection of its own to the same database: without it, a record written in the application\'s transaction is undone with it.');
         }

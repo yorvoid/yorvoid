@@ -8,7 +8,7 @@ use YorvoID\Core\Exception\IntegratorError;
 
 /**
  * A secret value: a token's verifier, a recovery code, a key. It can't be printed, dumped, serialized or
- * leaked through a stack trace by accident, and it's only ever compared in constant time (PLT-053).
+ * leaked through a stack trace by accident, and it's only ever compared in constant time.
  *
  * `reveal()` returns the raw value for the few places that need it (hashing it, sending it once). Never
  * compare what it returns with `==` or `===`: YorvoID's PHPStan rules refuse that; use `equals()`.

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace YorvoID\IntentVerifier;
 
 /**
- * The verifier's own record of what it prepared, verified, refused, and of every change to its keys
- * (INT-010): the console keeps its side in YorvoID's security log.
+ * The verifier's own record of what it prepared, verified, refused, and of every change to its keys:
+ * the console keeps its side in YorvoID's security log.
  *
  * @api
  */

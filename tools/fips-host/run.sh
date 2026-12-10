@@ -1,5 +1,5 @@
 #!/bin/bash
-# The FIPS-enabled operating system run before a release (CRY-01), on a throwaway AlmaLinux 9 host
+# The FIPS-enabled operating system run before a release, on a throwaway AlmaLinux 9 host
 # (e.g. a cloud VM) reachable as root over SSH with a key: switches it to FIPS mode
 # (fips-mode-setup --enable, then a reboot), installs PHP 8.4 against the system's OpenSSL, and runs
 # the tests under it. Destroy the host afterwards.

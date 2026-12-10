@@ -25,7 +25,7 @@ use YorvoID\Tests\Relations\Fixtures\CountingRelationStore;
 use YorvoID\Tests\Relations\Fixtures\PoolOnlyRelationStore;
 
 /**
- * M-4 (RELATIONS-04): no two reads share an entry, in a request or in the pool, whatever the IDs hold;
+ * No two reads share an entry, in a request or in the pool, whatever the IDs hold;
  * nor two realms, nor two versions of a realm's relations. What's read must answer the read.
  */
 final class CachedRelationStoreTest extends TestCase
@@ -63,7 +63,7 @@ final class CachedRelationStoreTest extends TestCase
 
     /**
      * The other way round, what only an unambiguous key prevents: Ada's read, which found nothing, answers
-     * Bob's as well as any other empty one would, and Bob's groups would go missing (C2).
+     * Bob's as well as any other empty one would, and Bob's groups would go missing.
      */
     public function testAReadThatFoundNothingIsntAnothersAnswer(): void
     {
@@ -98,7 +98,7 @@ final class CachedRelationStoreTest extends TestCase
 
         self::assertEquals([$this->ada, $this->bob], $this->editorsOf($this->cached(), $this->realm, $page), 'The next request reads the new version.');
         self::assertEquals([$this->ada], $scope->within($this->realm, ['relations' => $n], fn (): array => $this->editorsOf($old, $this->realm, $page)), 'A decision that read n reads n while it judges.');
-        self::assertEquals([$this->ada, $this->bob], $this->editorsOf($old, $this->realm, $page), 'The same store\'s next read, outside it, reads n + 1: no version is kept for a request (D-44).');
+        self::assertEquals([$this->ada, $this->bob], $this->editorsOf($old, $this->realm, $page), 'The same store\'s next read, outside it, reads n + 1: no version is kept for a request.');
         self::assertEquals([$this->ada, $this->bob], $this->editorsOf($this->cached(), $this->realm, $page), 'And the pool holds n + 1.');
 
         $atOld = new CachedRelationStore(new PoolOnlyRelationStore($n), $this->cache());

@@ -35,7 +35,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\ValidAuthority;
 use YorvoID\Tests\Support\RecordingLogger;
 
 /**
- * Every decision reads its session from the store (D-45, AR-05): one that isn't on record, has ended or
+ * Every decision reads its session from the store: one that isn't on record, has ended or
  * expired, or is another principal's, is refused, and the decision reads the stored session's factors,
  * never the ones it was handed.
  */

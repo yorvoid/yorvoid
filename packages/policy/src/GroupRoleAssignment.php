@@ -8,7 +8,7 @@ use YorvoID\Core\Authorization\ResourceRef;
 use YorvoID\Core\Realm;
 
 /**
- * A role given to a group (IDN-056): every member has it, members of groups within it too.
+ * A role given to a group: every member has it, members of groups within it too.
  *
  * @api
  */

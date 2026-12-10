@@ -11,7 +11,7 @@ use YorvoID\Core\Exception\IntegratorError;
 use YorvoID\Core\Operation\Operation;
 
 /**
- * What a sensitive operation needs of the session asking for it (ATN-070, ATN-071): a proof of who they
+ * What a sensitive operation needs of the session asking for it: a proof of who they
  * are within a time, optionally a strong one. When it isn't met, it's the remedy: what to prove to go on.
  *
  * A proof from signing in counts for any operation; a proof from a step-up counts only for the operation
@@ -27,7 +27,7 @@ final readonly class AuthenticationRequirement
      * @param bool        $multiFactor       Whether the proof must be two factors, e.g. a passkey with user verification (AAL2)
      * @param bool        $phishingResistant Whether the proof must be phishing-resistant, e.g. a passkey
      * @param string|null $operation         The operation it's for, e.g. "yorvoid.credential.remove"; a step-up for it counts
-     * @param bool        $heldAfterRecovery Whether the operation waits out the cool-down after an account recovery (ATN-029)
+     * @param bool        $heldAfterRecovery Whether the operation waits out the cool-down after an account recovery
      */
     public function __construct(
         public Duration $within,

@@ -23,20 +23,20 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * The security log: an append-only, hash-chained record of every security-relevant event of a realm
- * (AUD-001, AUD-002). Entries are written in the transaction of the change they describe, so the log
- * holds exactly what was committed; each one is dispatched as an event once committed (AUD-010).
+ * The security log: an append-only, hash-chained record of every security-relevant event of a realm.
+ * Entries are written in the transaction of the change they describe, so the log
+ * holds exactly what was committed; each one is dispatched as an event once committed.
  *
  * The chain shows any change, removal, insertion or reordering of entries to whoever verifies it. On
  * its own it doesn't stop someone who can write the database from rewriting the whole chain: signed
- * checkpoints kept outside the database close that gap (AUD-003).
+ * checkpoints kept outside the database close that gap.
  *
  * Every entry recorded while an operation runs cites the decision that let it run: its ID, and the hash
- * of its record in the decision log. The chain then proves which decision allowed each change (ADR-09).
+ * of its record in the decision log. The chain then proves which decision allowed each change.
  *
  * An entry that can't be written fails what it describes, in every configuration: the change and its
  * entry are one transaction, so the log never lacks what was committed. That raises the audit alert
- * ({@see AuditFailed}, AUD-006).
+ * ({@see AuditFailed}).
  *
  * @api
  */
@@ -95,7 +95,7 @@ final readonly class SecurityLog
 
     /**
      * Records a failed attempt or a refusal: something that changed nothing, e.g. a wrong code or a
-     * throttled form (D-42). With an attempt log (the decision log, in Symfony), it's kept there, outside
+     * throttled form. With an attempt log (the decision log, in Symfony), it's kept there, outside
      * the caller's transaction and without the realm's lock; without one, it's an entry of the chain, as
      * before 0.5.
      *
@@ -123,7 +123,7 @@ final readonly class SecurityLog
     /**
      * Records an entry, in the current transaction if one is open. Where the transaction's commit can be
      * seen, the entry is appended just before it, so the realm's log stays locked only for the append and
-     * the commit; a change and its entry still commit together, or neither does (D-52). Elsewhere, it's
+     * the commit; a change and its entry still commit together, or neither does. Elsewhere, it's
      * appended at once, and the realm's log stays locked until the transaction ends.
      *
      * @param string               $action  The operation, e.g. "yorvoid.principal.create"

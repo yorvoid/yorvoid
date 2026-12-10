@@ -27,7 +27,7 @@ use YorvoID\Tests\Support\SubjectShapes;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * The request's subject (G1) with the policy: rules and resolvers read it, roles count for the
+ * The request's subject with the policy: rules and resolvers read it, roles count for the
  * resource it concerns, batches take it with each resource, and nothing keeps or caches it.
  */
 final class SubjectTest extends DatabaseTestCase

@@ -14,7 +14,7 @@ use YorvoID\Symfony\Security\CurrentSession;
 use YorvoID\Testing\Scenario;
 
 /**
- * Acts as a principal in a Symfony functional test (PLT-084): a real YorvoID session, held in the
+ * Acts as a principal in a Symfony functional test: a real YorvoID session, held in the
  * browser's PHP session as signing in would, so the next request is signed in through YorvoID's own
  * authenticator. Symfony's loginUser() would bypass YorvoID, and its session checks with it.
  *

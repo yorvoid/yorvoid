@@ -36,18 +36,18 @@ use YorvoID\Core\Text;
 use YorvoID\Core\Time;
 
 /**
- * Authentication sessions, kept server-side (SES-001…005, SES-011, SES-013): started once someone has
+ * Authentication sessions, kept server-side: started once someone has
  * proved who they are, checked on every request, ended by signing out, by their principal elsewhere, by
  * an administrator, or by their principal's suspension.
  *
  * A session is checked against the database on every request, so ending it takes effect at the next
- * request on every server (SES-005). It's valid only while it's within its limits, not ended, and its
+ * request on every server. It's valid only while it's within its limits, not ended, and its
  * principal is active and hasn't changed status since it started: a session doesn't come back when a
  * suspension is undone.
  *
- * With a KnownDeviceStore, sessions also recognise devices (SES-012) by a long-lived random cookie,
+ * With a KnownDeviceStore, sessions also recognise devices by a long-lived random cookie,
  * never by fingerprinting: signing in from a device the principal hasn't used before, while it has used
- * others, is announced with NewDeviceSignedIn (ATN-080).
+ * others, is announced with NewDeviceSignedIn.
  *
  * @api
  */
@@ -104,7 +104,7 @@ final readonly class Sessions implements OperationHandler
 
         return $this->transactions->run(function () use ($command, $origin): StartedSession {
             // Before asking whether the principal is active: a suspension at the same moment waits, or
-            // is waited for (D-52).
+            // is waited for.
             $this->principals->lock($command->realm, $command->principalId);
             $principal = $this->principals->get($command->realm, $command->principalId) ?? throw new UnknownPrincipal($command->realm, $command->principalId);
 
@@ -184,7 +184,7 @@ final readonly class Sessions implements OperationHandler
     }
 
     /**
-     * Gives a current session a new token (SES-002): after signing in to an existing session, after
+     * Gives a current session a new token: after signing in to an existing session, after
      * stepping up, after any change of privilege. The old token stops working, and the security log
      * records the refresh (yorvoid.session.refresh).
      *
@@ -219,8 +219,8 @@ final readonly class Sessions implements OperationHandler
     }
 
     /**
-     * Adds a proof to a current session, after its principal proved who they are again (ATN-070), and
-     * gives it a new token (SES-002): the old token stops working. A consequence of the operation that
+     * Adds a proof to a current session, after its principal proved who they are again, and
+     * gives it a new token: the old token stops working. A consequence of the operation that
      * checked the proof (StepUpSession), and only for its principal's session. Store the new token as on
      * sign-in: under a new ID of the application's session.
      *
@@ -312,8 +312,8 @@ final readonly class Sessions implements OperationHandler
     }
 
     /**
-     * A principal's current sessions, the most recently used first: for "your devices" (SES-004) and
-     * for administrators (SES-013).
+     * A principal's current sessions, the most recently used first: for "your devices" and
+     * for administrators.
      *
      * @return list<Session>
      */

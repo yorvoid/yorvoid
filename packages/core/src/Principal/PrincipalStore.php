@@ -7,7 +7,7 @@ namespace YorvoID\Core\Principal;
 use YorvoID\Core\Realm;
 
 /**
- * Where principals are kept. Every read names its realm, so nothing crosses realms (D-14).
+ * Where principals are kept. Every read names its realm, so nothing crosses realms.
  *
  * @api
  *
@@ -33,13 +33,13 @@ interface PrincipalStore
      * the other, and each reads what the other committed. It's a write, e.g. of a counter of its own:
      * under REPEATABLE READ, a transaction that waited for it then fails as a conflict, and runs again
      * on what was committed, rather than going on with an older snapshot. Locks after the realm's
-     * (Transactions::lockRealm()) and version rows, before the security log's (D-52). Inside a
+     * (Transactions::lockRealm()) and version rows, before the security log's. Inside a
      * transaction only.
      */
     public function lock(Realm $realm, PrincipalId $id): void;
 
     /**
-     * Whether the principal owns an agent that isn't deleted (AGT-001): an owner can't be deleted while it
+     * Whether the principal owns an agent that isn't deleted: an owner can't be deleted while it
      * does.
      */
     public function ownsAgents(Realm $realm, PrincipalId $owner): bool;

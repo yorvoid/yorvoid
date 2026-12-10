@@ -42,13 +42,13 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\ValidAuthority;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * What a decision read (D-44, G-3): the versions before its elements judged, which they read at, and the
+ * What a decision read: the versions before its elements judged, which they read at, and the
  * sources that moved while they judged, read after. Nothing is kept for a request.
  */
 final class ReadSetTest extends TestCase
 {
     /**
-     * M3FIT-03: a change that commits while the elements judge isn't recorded as read. The record keeps
+     * A change that commits while the elements judge isn't recorded as read. The record keeps
      * the versions read before, and says what moved.
      */
     public function testAChangeWhileItJudgesIsRecordedAsMovedNotAsRead(): void
@@ -194,7 +194,7 @@ final class ReadSetTest extends TestCase
     }
 
     /**
-     * The permit carries what its decision read, for the guard to check again (M3-3); a consequence's
+     * The permit carries what its decision read, for the guard to check again; a consequence's
      * permit, its own decision's.
      */
     public function testAnOperationsPermitCarriesItsDecisionsReadSet(): void

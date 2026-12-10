@@ -9,7 +9,7 @@ use YorvoID\Core\Storage\StorageException;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * How the store contracts check that a store takes part in the transactions it's given (SS-09): a write
+ * How the store contracts check that a store takes part in the transactions it's given: a write
  * goes with a transaction that fails, is seen inside its own, and one that changes nothing or is refused
  * leaves the transaction usable.
  *

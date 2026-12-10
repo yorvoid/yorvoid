@@ -11,7 +11,7 @@ use YorvoID\Core\Realm;
 use YorvoID\Core\Storage\ForgetsWhatItRead;
 
 /**
- * How a decision records the attributes it read (M-9): a value a resolver declared public, and a boolean,
+ * How a decision records the attributes it read: a value a resolver declared public, and a boolean,
  * as it is; any other as a MAC under the realm's MAC key, so a value given can be confirmed against the
  * record and the record alone discloses none. A realm without a MAC key records it as withheld.
  *

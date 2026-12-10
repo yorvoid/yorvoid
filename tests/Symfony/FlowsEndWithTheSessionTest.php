@@ -36,7 +36,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * A flow ends with the session it runs in (H-6, BRIDGE-07): signing out, here or elsewhere, ends it,
+ * A flow ends with the session it runs in: signing out, here or elsewhere, ends it,
  * the next person in the browser doesn't get it, and nothing says it ever existed.
  */
 final class FlowsEndWithTheSessionTest extends TestCase
@@ -105,7 +105,7 @@ final class FlowsEndWithTheSessionTest extends TestCase
         $browser->request('GET', '/yorvoid/flows/yorvoid.add_passkey/'.$id, [], [], ['HTTP_ACCEPT' => 'application/json']);
 
         self::assertSame(404, $browser->getResponse()->getStatusCode());
-        self::assertStringNotContainsString('ana@example.com', (string) $browser->getResponse()->getContent(), 'Nothing of Ana\'s (BRIDGE-07).');
+        self::assertStringNotContainsString('ana@example.com', (string) $browser->getResponse()->getContent(), 'Nothing of Ana\'s.');
         self::assertArrayNotHasKey($id, (array) $browser->getRequest()->getSession()->get(SessionFlowStore::KEY), 'Her flow is gone.');
     }
 
@@ -121,7 +121,7 @@ final class FlowsEndWithTheSessionTest extends TestCase
             $ended = [$browser->getResponse()->getStatusCode(), $browser->getResponse()->getContent()];
             $browser->request('GET', $unknown, [], [], $headers);
 
-            self::assertSame([$browser->getResponse()->getStatusCode(), $browser->getResponse()->getContent()], $ended, 'The same answer as for an ID that never was (C3).');
+            self::assertSame([$browser->getResponse()->getStatusCode(), $browser->getResponse()->getContent()], $ended, 'The same answer as for an ID that never was.');
             self::assertSame(404, $ended[0]);
         }
     }

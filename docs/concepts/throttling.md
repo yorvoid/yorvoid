@@ -19,7 +19,7 @@ try {
 
 ## Limits
 
-`new Limit(10, Duration::minutes(15))` allows 10 attempts per 15 minutes. All 10 may come at once; after that, one more is allowed every 90 seconds (the period shared out), not all of them again after 15 minutes. So a limit **slows attempts down** rather than locking anyone out for long (ATN-041).
+`new Limit(10, Duration::minutes(15))` allows 10 attempts per 15 minutes. All 10 may come at once; after that, one more is allowed every 90 seconds (the period shared out), not all of them again after 15 minutes. So a limit **slows attempts down** rather than locking anyone out for long.
 
 - `hit()` counts an attempt, or throws `Throttled` without counting it. `Throttled::$retryAfter` and `$seconds` say when the next attempt is allowed.
 - `check()` tells whether an attempt would be allowed, without counting one.

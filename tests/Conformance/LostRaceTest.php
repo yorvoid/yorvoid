@@ -41,7 +41,7 @@ use YorvoID\Tests\Support\Stack;
 use YorvoID\Throttle\Throttle;
 
 /**
- * The branches only a real race reaches (STATIC-12): another request changed the row between the
+ * The branches only a real race reaches: another request changed the row between the
  * service's check and its conditional write. Each store here loses that write, as the loser of a race
  * would; the service refuses and changes nothing.
  */

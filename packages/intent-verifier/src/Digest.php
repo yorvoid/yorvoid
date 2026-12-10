@@ -6,7 +6,7 @@ namespace YorvoID\IntentVerifier;
 
 /**
  * SHA-256 through OpenSSL, for what the verifier's security depends on: with a FIPS provider
- * configured, from that provider (CRY-01).
+ * configured, from that provider.
  *
  * @internal
  */

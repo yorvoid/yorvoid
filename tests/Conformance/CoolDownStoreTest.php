@@ -9,7 +9,7 @@ use YorvoID\Testing\Contract\CoolDownStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every CoolDownStore keeps the same promises (PLT-025).
+ * Every CoolDownStore keeps the same promises.
  */
 final class CoolDownStoreTest extends DatabaseTestCase
 {

@@ -32,7 +32,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * Moving the signing keys from Ed25519 to ES256 (CRY-01, AUD-003): the rotation anchors its realm once
+ * Moving the signing keys from Ed25519 to ES256: the rotation anchors its realm once
  * everything verifies, or leaves the ring as it was; yorvoid:log:anchor anchors the realms that share
  * the keys; the doctor names a realm that would fail verification in the FIPS mode, before the switch.
  */
@@ -58,7 +58,7 @@ final class Es256RotationTest extends TestCase
     {
         $container = $this->boot();
         $this->command('yorvoid:keys:rotate');
-        self::assertSame(KeyAlgorithm::EdDSA, KeyRing::fromFile($this->keys())->signer()->algorithm, 'Ed25519 by default (MP-1).');
+        self::assertSame(KeyAlgorithm::EdDSA, KeyRing::fromFile($this->keys())->signer()->algorithm, 'Ed25519 by default.');
 
         foreach (['default', 'globex'] as $realm) {
             $this->record($container, $realm, 2);

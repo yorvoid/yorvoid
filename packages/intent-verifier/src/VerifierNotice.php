@@ -29,7 +29,7 @@ final readonly class VerifierNotice
     /** The host's root created a bootstrap secret: the way to add a key without any other */
     public const string BOOTSTRAP_SECRET_CREATED = 'bootstrap_secret_created';
 
-    /** An entry of the verifier's log couldn't be written, so what it was for was refused (AUD-006): see $error */
+    /** An entry of the verifier's log couldn't be written, so what it was for was refused: see $error */
     public const string AUDIT_FAILED = 'audit_failed';
 
     /**

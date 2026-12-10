@@ -75,7 +75,7 @@ final readonly class PasskeyRegistrationStep implements Step
         } catch (PasskeyRefused $refused) {
             return StepResult::refused(Ceremonies::problem($refused));
         } catch (NotPermitted $refused) {
-            // The proof lapsed at the authenticator: confirm again, where the flow has a step-up (G-8).
+            // The proof lapsed at the authenticator: confirm again, where the flow has a step-up.
             if ([] === array_filter($refused->decision->remedies, static fn (Remedy $remedy): bool => $remedy instanceof StepUpRemedy)) {
                 throw $refused;
             }

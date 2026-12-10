@@ -1,4 +1,4 @@
-// One usability participant's browser (M2-10, docs/usability/m2-10/agent-method.md): a Chromium page
+// One usability participant's browser: a Chromium page
 // with a virtual authenticator, driven over HTTP by the participant's tools (mcp.mjs) and by the
 // moderator (ctl.mjs). Device prompts pause the page until the participant answers them; every action,
 // and what the page then showed, goes to var/usability/<participant>/log.jsonl.

@@ -8,7 +8,7 @@ use YorvoID\Core\Operation\Actor;
 
 /**
  * Whether an actor proved who it is as recently, and as strongly, as asked: for permits that ask for
- * it, e.g. giving a strict ability (AUZ-052). yorvoid/authn's sessions answer it.
+ * it, e.g. giving a strict ability. yorvoid/authn's sessions answer it.
  *
  * @api
  */

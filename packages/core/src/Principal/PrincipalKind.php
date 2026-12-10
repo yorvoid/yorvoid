@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Principal;
 
 /**
- * What a principal is (IDN-002). All kinds go through the same authorization.
+ * What a principal is. All kinds go through the same authorization.
  *
  * @api
  */

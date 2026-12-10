@@ -14,7 +14,7 @@ use YorvoID\Core\Key\SigningKey;
 use YorvoID\Core\Secret;
 
 /**
- * ES256 signing keys (ECDSA on P-256 with SHA-256), for a FIPS provider without EdDSA (CRY-01): JWS's
+ * ES256 signing keys (ECDSA on P-256 with SHA-256), for a FIPS provider without EdDSA: JWS's
  * 64-byte signatures, the key set's "EC" keys, and the algorithm always the key's, never the
  * signature's.
  */

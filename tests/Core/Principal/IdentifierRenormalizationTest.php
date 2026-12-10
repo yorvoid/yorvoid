@@ -18,7 +18,7 @@ use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
  * Identifiers stored by 0.1, whose email addresses were compared in lowercase in every script, are
- * compared by this version's rules after the renormalization (FUZZ-12).
+ * compared by this version's rules after the renormalization.
  */
 final class IdentifierRenormalizationTest extends DatabaseTestCase
 {

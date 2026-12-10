@@ -1,6 +1,6 @@
 # Cryptography
 
-YorvoID signs and hashes through OpenSSL, in every configuration. The crypto mode decides which algorithms are allowed, not which code runs (CRY-01).
+YorvoID signs and hashes through OpenSSL, in every configuration. The crypto mode decides which algorithms are allowed, not which code runs.
 
 ## What's used where
 
@@ -40,7 +40,7 @@ In FIPS mode, YorvoID uses only what OpenSSL's provider offers, with one excepti
 - **Ed25519 decides EdDSA.** A known RFC 8032 vector must sign and verify. EdDSA is in FIPS 186-5, but not every FIPS provider has it. Without it:
   - passkeys and the verifier offer only ES256 and RS256;
   - passkeys already made with EdDSA can't sign in, so their owners need to add another;
-  - YorvoID's Ed25519 signing keys can't sign or verify the security log's checkpoints. Use ES256 keys, moved to in the standard mode first ([moving to ES256](keys.md#moving-to-es256)). With an Ed25519 key active, YorvoID **refuses to start**: checkpoints that silently stopped would leave the log open to a rewrite (AUD-003).
+  - YorvoID's Ed25519 signing keys can't sign or verify the security log's checkpoints. Use ES256 keys, moved to in the standard mode first ([moving to ES256](keys.md#moving-to-es256)). With an Ed25519 key active, YorvoID **refuses to start**: checkpoints that silently stopped would leave the log open to a rewrite.
 
 For the intent verifier, which runs on its own, leave EdDSA out of `VerifierConfig`'s `algorithms` under such a provider: `algorithms: [-7, -257]`.
 

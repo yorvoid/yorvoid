@@ -9,7 +9,7 @@ use YorvoID\Core\Operation\OperationCatalogue;
 
 /**
  * A policy element that checks the operations it decides for when Operations is built, e.g. that every
- * ability they need is declared (PLT-004).
+ * ability they need is declared.
  *
  * @api
  */

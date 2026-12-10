@@ -38,7 +38,7 @@ final readonly class DbalThrottleStore implements ThrottleStore
     public function advance(string $key, int $now, int $interval, int $latest): ?int
     {
         $this->refuseInsideATransaction();
-        // One statement: the row is created, or moved on only while it allows another attempt (PERF-05).
+        // One statement: the row is created, or moved on only while it allows another attempt.
         $sql = \sprintf(
             'INSERT INTO %s AS stored (key_hash, clear_at) SELECT ?, CAST(? AS BIGINT) WHERE CAST(? AS BIGINT) <= CAST(? AS BIGINT) ON CONFLICT (key_hash) DO UPDATE SET clear_at = %2$s(stored.clear_at, CAST(? AS BIGINT)) + CAST(? AS BIGINT) WHERE %2$s(stored.clear_at, CAST(? AS BIGINT)) <= CAST(? AS BIGINT) RETURNING clear_at',
             $this->database->table(self::TABLE),

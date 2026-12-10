@@ -24,7 +24,7 @@ use YorvoID\Symfony\Key\ConfiguredCheckpoints;
 use YorvoID\Symfony\Key\KeyFiles;
 
 /**
- * Rotates the signing keys without downtime (OPS-003), one step per run, saying what comes next: a
+ * Rotates the signing keys without downtime, one step per run, saying what comes next: a
  * new verify-only key, deployed everywhere signatures are checked; then that key active and the old
  * one verify-only; then, with --remove, the old one gone. The first run creates the key ring.
  *

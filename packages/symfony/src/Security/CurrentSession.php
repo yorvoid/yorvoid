@@ -22,8 +22,8 @@ use YorvoID\Core\Secret;
 use YorvoID\Symfony\Flow\SessionFlowStore;
 
 /**
- * The request's YorvoID session (SES-008): the application's PHP session holds only its token, and
- * each request checks it against YorvoID's (SES-005), once.
+ * The request's YorvoID session: the application's PHP session holds only its token, and
+ * each request checks it against YorvoID's, once.
  *
  * @api
  */
@@ -62,7 +62,7 @@ final class CurrentSession implements ResetInterface
 
     /**
      * The principal of the request's YorvoID session, as the session's check loaded it: the firewall's
-     * user provider needn't load it again (PERF-07).
+     * user provider needn't load it again.
      */
     public function principal(): ?Principal
     {
@@ -80,7 +80,7 @@ final class CurrentSession implements ResetInterface
     }
 
     /**
-     * Keeps a session's token in the PHP session, under a new PHP session ID (SES-002). A session the PHP
+     * Keeps a session's token in the PHP session, under a new PHP session ID. A session the PHP
      * session held before ends, unless it's the same one with a new token, after a step-up (V7.2.4).
      *
      * @param Origin|null $origin The request's, unless given
@@ -94,13 +94,13 @@ final class CurrentSession implements ResetInterface
         $same = null !== $previous && null !== $held && $previous->id->equals($held->id);
 
         // Unless what signed in ended it already, e.g. a recovery, which ends every session: an ended session
-        // is no actor any more (D-45).
+        // is no actor any more.
         if (null !== $previous && !$same && null !== $this->sessions->active($previous->realm, $previous->id)) {
             $this->operations->run(new EndSession($previous->realm, $previous->id, SessionEndReason::Replaced), $previous, $origin);
         }
 
         // After a step-up the old PHP session stays, holding the old token, which no longer works: a request
-        // of another tab already waiting on it then doesn't delete the new session's cookie (SES-08).
+        // of another tab already waiting on it then doesn't delete the new session's cookie.
         $request->getSession()->migrate(!$same);
         $request->getSession()->set($this->key, $token->reveal());
         $this->checked = new \WeakMap();
@@ -162,7 +162,7 @@ final class CurrentSession implements ResetInterface
     private static function signOutOf(SessionInterface $session, string $key): void
     {
         foreach (array_keys($session->all()) as $name) {
-            // Every firewall keeps its token under "_security_" and its context's name; YorvoID's flows go too (H-6).
+            // Every firewall keeps its token under "_security_" and its context's name; YorvoID's flows go too.
             if ($key === $name || SessionFlowStore::KEY === $name || str_starts_with($name, '_security_')) {
                 $session->remove($name);
             }

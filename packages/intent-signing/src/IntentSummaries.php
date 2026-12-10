@@ -10,12 +10,12 @@ use YorvoID\Core\Exception\IntegratorError;
 use YorvoID\IntentVerifier\Intent;
 
 /**
- * Summaries of intents for the confirming page (INT-011), from translations: the message whose ID is the
+ * Summaries of intents for the confirming page, from translations: the message whose ID is the
  * operation's name, with the intent's parameters, e.g. 'acme.site.remove' => 'Remove the site {site}'.
  * The verifier's own operations have theirs in YorvoID's catalogue.
  *
  * What the page shows is the person's only view of what they sign: browsers and authenticators show the
- * site, not the operation (T-INT-3). So an operation without a summary, or with a parameter longer than
+ * site, not the operation. So an operation without a summary, or with a parameter longer than
  * a page can show in full (DISPLAY_LIMIT characters), isn't summarised: it can't be signed safely.
  *
  * @api

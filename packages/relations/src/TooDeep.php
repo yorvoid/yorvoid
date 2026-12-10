@@ -7,7 +7,7 @@ namespace YorvoID\Relations;
 use YorvoID\Core\Exception\YorvoIDException;
 
 /**
- * Relations that go deeper than they're followed (D-08): what depends on them can't be told, and a
+ * Relations that go deeper than they're followed: what depends on them can't be told, and a
  * decision is never a Permit for it.
  *
  * @api

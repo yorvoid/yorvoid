@@ -22,7 +22,7 @@ use YorvoID\Passkeys\Flow\View\RecoveryCodeView;
 use YorvoID\Passkeys\Refusal;
 
 /**
- * Recovers an account with one of its recovery codes (ATN-026): inputs "email" and "code". Every other
+ * Recovers an account with one of its recovery codes: inputs "email" and "code". Every other
  * session ends. The answer is the same whether there's no such account or the code is wrong.
  *
  * @api
@@ -75,7 +75,7 @@ final readonly class RecoveryCodeStep implements Step
     }
 
     /**
-     * That the code is now used, and how many are left (U-5): none to say when the last is gone and
+     * That the code is now used, and how many are left: none to say when the last is gone and
      * nothing holds a new set, since RecoveryCodesStep shows one next. During a cool-down, a new set is
      * held too (RecoveryCodes::generate()), so the hint says when.
      */

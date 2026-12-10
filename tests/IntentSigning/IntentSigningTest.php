@@ -61,7 +61,7 @@ use YorvoID\Translation\Translator;
 use YorvoID\VirtualAuthenticator\VirtualAuthenticator;
 
 /**
- * The console's side of signed intents, with a verifier (INT-010…012), on every implementation.
+ * The console's side of signed intents, with a verifier, on every implementation.
  */
 final class IntentSigningTest extends DatabaseTestCase
 {

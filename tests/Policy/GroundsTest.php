@@ -32,7 +32,7 @@ use YorvoID\Tests\Policy\Fixtures\StubStepUpCheck;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * What decisions rest on (G5): the role permit names every role that has the ability and how, the
+ * What decisions rest on: the role permit names every role that has the ability and how, the
  * relation permit the relation, a rule itself and what it read, the authority check the status.
  */
 final class GroundsTest extends TestCase

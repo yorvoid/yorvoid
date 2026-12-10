@@ -23,7 +23,7 @@ final readonly class PasskeyPolicy
     /** @var positive-int The timeout, as WebAuthn's options give it */
     public int $timeoutMilliseconds;
 
-    /** @var non-empty-list<int> The COSE algorithms passkeys may use, from the crypto policy (CRY-01) */
+    /** @var non-empty-list<int> The COSE algorithms passkeys may use, from the crypto policy */
     public array $algorithms;
 
     /**

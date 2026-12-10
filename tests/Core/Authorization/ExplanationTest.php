@@ -35,7 +35,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Explanations (AUZ-020): the row of the precedence that decided, the elements behind it and what they
+ * Explanations: the row of the precedence that decided, the elements behind it and what they
  * rest on, the remedies and the versions, without text for people.
  */
 final class ExplanationTest extends TestCase

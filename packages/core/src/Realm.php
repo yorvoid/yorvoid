@@ -8,7 +8,7 @@ use YorvoID\Core\Exception\IntegratorError;
 
 /**
  * An isolation boundary: every principal, credential, grant and log entry belongs to exactly one realm,
- * and nothing is shared between realms (D-14). Most applications have only the default realm;
+ * and nothing is shared between realms. Most applications have only the default realm;
  * multi-tenant ones have one per tenant.
  *
  * A realm is named like a hostname label: 1 to 63 lowercase letters, digits and hyphens, not starting

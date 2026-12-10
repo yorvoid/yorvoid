@@ -31,7 +31,7 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * The response to audit failure end to end (AUD-006), with the database's inserts failing: refusing,
+ * The response to audit failure end to end, with the database's inserts failing: refusing,
  * neither an ability nor an operation is permitted without its record, and every failure raises the
  * alert through the application's dispatcher.
  */

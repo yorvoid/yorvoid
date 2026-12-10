@@ -27,7 +27,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\IssueBadge;
 use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 
 /**
- * An actor's own authority (06 §4): a principal on record, active, acting in the command's realm.
+ * An actor's own authority: a principal on record, active, acting in the command's realm.
  */
 final class PrincipalAuthorityTest extends TestCase
 {

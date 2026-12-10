@@ -16,7 +16,7 @@ use YorvoID\IntentVerifier\Storage\StorageError;
 use YorvoID\IntentVerifier\VerifierState;
 
 /**
- * The verifier's own files: its state, and its hash-chained log (INT-007, INT-009, INT-010).
+ * The verifier's own files: its state, and its hash-chained log.
  */
 final class StorageTest extends TestCase
 {

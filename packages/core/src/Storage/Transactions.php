@@ -8,7 +8,7 @@ use YorvoID\Core\Realm;
 
 /**
  * Units of work over YorvoID's storage: a change, its security log entry and its "-ing" events happen
- * together or not at all, and "-ed" events run only once the change is committed (PLT-042).
+ * together or not at all, and "-ed" events run only once the change is committed.
  *
  * Work joins a transaction that is already open, also one the application opened: then everything
  * commits or rolls back with the application's own changes, and after-commit callbacks wait for that.
@@ -32,7 +32,7 @@ interface Transactions
      * Runs the callback once the outermost transaction has committed, or now if none is open. If the
      * transaction rolls back, the callback never runs. It may open a transaction of its own, also after a
      * commit the application started. If it fails, the failure is logged at error and not thrown: what
-     * it waited for is committed (D-43).
+     * it waited for is committed.
      *
      * @param \Closure(): void $callback
      */
@@ -41,7 +41,7 @@ interface Transactions
     /**
      * Runs the callback once the outermost transaction has ended, committed or rolled back, or now if
      * none is open: for what must happen whatever the caller's transaction does, e.g. disabling a
-     * passkey a refused sign-in showed was copied (D-42). The callback's writes are its own transaction's,
+     * passkey a refused sign-in showed was copied. The callback's writes are its own transaction's,
      * not the caller's. If it fails, the audit alert is raised (AuditFailed, after_end). A process that
      * ends before then loses it.
      *
@@ -57,7 +57,7 @@ interface Transactions
      * that can break one: e.g. that it keeps an administrator, which a change of status and a change of
      * roles can both break, or that a setup claims it only while it has no active principal. It's the
      * first lock of its unit of work, before version rows, a principal's or the security log's: taking
-     * it later risks a deadlock (D-52). Taking it again in the same transaction takes nothing more.
+     * it later risks a deadlock. Taking it again in the same transaction takes nothing more.
      *
      * It's a write, so that under REPEATABLE READ a transaction that waited for it fails as a conflict
      * (RetryableConflict), rather than going on with an older snapshot. Inside a transaction only.
@@ -71,7 +71,7 @@ interface Transactions
      * and the commit throws: what the callbacks write is never missing from what's committed. Where the
      * commit can't be seen (no transaction open, a connection without YorvoID's middleware), it returns
      * false and runs nothing: do the work now instead. For writes that take a lock better held for as
-     * short a time as possible, e.g. the security log's (D-52).
+     * short a time as possible, e.g. the security log's.
      *
      * @param \Closure(): void $callback
      */
@@ -85,7 +85,7 @@ interface Transactions
      * afterCommit() or afterEnd() goes with it, and what keeps what it read (ForgetsWhatItRead) forgets
      * it. Inside a transaction that's already open, it runs once, and a conflict throws
      * RetryableConflict, for whoever opened the transaction to retry: the work of an application's
-     * transaction isn't YorvoID's to run again (D-52).
+     * transaction isn't YorvoID's to run again.
      *
      * Only for work that does nothing outside the database except through afterCommit() and afterEnd(),
      * or what's fine done again: whatever else it does, it does again.

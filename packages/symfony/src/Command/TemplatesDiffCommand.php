@@ -15,7 +15,7 @@ use YorvoID\Symfony\Templates\TemplatePublisher;
 use YorvoID\Symfony\Templates\TemplateStatus;
 
 /**
- * After an upgrade, what YorvoID changed in the templates the application published (UX-006): a
+ * After an upgrade, what YorvoID changed in the templates the application published: a
  * three-way comparison of the version it published, its copy, and YorvoID's now.
  *
  * @internal

@@ -21,7 +21,7 @@ use YorvoID\Core\Storage\Transactions;
 use YorvoID\Testing\InMemoryStorage;
 
 /**
- * Runs a test against every database YorvoID supports (PLT-024, PLT-025), each test in a location of its
+ * Runs a test against every database YorvoID supports, each test in a location of its
  * own: a fresh SQLite file, or a fresh PostgreSQL schema, removed afterwards.
  *
  * A test's stack() gets a migrated database without migrating it: a copy of the process's migrated

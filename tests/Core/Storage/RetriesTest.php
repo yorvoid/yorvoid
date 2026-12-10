@@ -41,7 +41,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\ValidAuthority;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * Work whose transaction conflicted with another runs again from the start (D-52): up to 3 attempts,
+ * Work whose transaction conflicted with another runs again from the start: up to 3 attempts,
  * without what a conflicted attempt left waiting, never inside an application's transaction, and an
  * operation is decided again before it runs again.
  */

@@ -90,8 +90,7 @@ use YorvoID\Tests\Support\TestPrincipal;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * M2-13 fix 2: giving a super role or a strict ability takes a recent proof, whatever permits it (M-1,
- * M-2, L-1). The audit's harnesses, against the evaluator as the bundle builds it.
+ * Giving a super role or a strict ability takes a recent proof, whatever permits it. The audit's harnesses, against the evaluator as the bundle builds it.
  *
  * - recoverer: issues recovery links (strict)
  * - keyholder: rotates keys, by default (strict)
@@ -168,7 +167,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
     }
 
     /**
-     * EVAL-04: a role that has a strict ability, given to someone, to a group, through a group, or copied.
+     * A role that has a strict ability, given to someone, to a group, through a group, or copied.
      */
     public function testGivingARoleWithAStrictAbilityTakesAProof(): void
     {
@@ -223,7 +222,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
     }
 
     /**
-     * EVAL-03: resetting gives a revoked strict default back, by name or all of them.
+     * Resetting gives a revoked strict default back, by name or all of them.
      */
     public function testResettingAStrictDefaultBackTakesAProof(): void
     {
@@ -244,7 +243,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
     }
 
     /**
-     * EVAL-05: the proof binds whatever permits the change: a rule, an ability policy, or a relation.
+     * The proof binds whatever permits the change: a rule, an ability policy, or a relation.
      */
     public function testEveryPermitIsHeldToTheProof(): void
     {
@@ -301,7 +300,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
 
     /**
      * Every part of what a change gives: what a link carries down, the roles above a new parent, and the
-     * roles of the groups a group is within (R2).
+     * roles of the groups a group is within.
      */
     public function testWhatFollowsFromAChangeTakesAProofToo(): void
     {
@@ -331,7 +330,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
 
     /**
      * The changes are held to the forbids whatever permits them: an ability policy alone doesn't run
-     * them (R1).
+     * them.
      */
     public function testTheChangesArentRunWithoutTheForbids(): void
     {

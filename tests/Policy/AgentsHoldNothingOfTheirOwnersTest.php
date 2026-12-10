@@ -13,7 +13,7 @@ use YorvoID\Tests\Policy\Fixtures\PolicyWorld;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * An agent never holds its owner's authority (AGT-003): decided as any principal, by what it was given
+ * An agent never holds its owner's authority: decided as any principal, by what it was given
  * itself, none by default. What it does for its owner comes with delegations.
  */
 final class AgentsHoldNothingOfTheirOwnersTest extends TestCase

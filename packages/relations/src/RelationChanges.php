@@ -56,7 +56,7 @@ final readonly class RelationChanges implements OperationHandler, RequiresForbid
         $tuple = $this->tuple($command->realm, $command->object, $command->relation, $command->subject);
 
         $this->transactions->run(function () use ($tuple, $permit, $origin): void {
-            // The realm first: a guard rule that reads relations waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads relations waits for this, or is waited for.
             $this->transactions->lockRealm($tuple->realm);
             $this->store->add($tuple);
             $this->record('yorvoid.relation.add', $tuple, $permit, $origin);
@@ -75,7 +75,7 @@ final readonly class RelationChanges implements OperationHandler, RequiresForbid
         $tuple = new RelationTuple($command->realm, $command->object, $command->relation, $command->subject);
 
         return $this->transactions->run(function () use ($tuple, $permit, $origin): bool {
-            // The realm first: a guard rule that reads relations waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads relations waits for this, or is waited for.
             $this->transactions->lockRealm($tuple->realm);
             $had = $this->store->remove($tuple);
 
@@ -123,7 +123,7 @@ final readonly class RelationChanges implements OperationHandler, RequiresForbid
     }
 
     /**
-     * What it changes is safe only weighed by no-escalation and the step-up, whatever permits it (M2-13).
+     * What it changes is safe only weighed by no-escalation and the step-up, whatever permits it.
      */
     public function requiredForbids(): array
     {

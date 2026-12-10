@@ -24,7 +24,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Consequences\Unbound;
 use YorvoID\Tests\Support\Permits;
 
 /**
- * M2-13 (L-2): a consequence is about its operation's principal only, which the operation says before
+ * A consequence is about its operation's principal only, which the operation says before
  * it causes anything about anyone, and runs as many times as the operation declares it.
  */
 final class PermitTest extends TestCase

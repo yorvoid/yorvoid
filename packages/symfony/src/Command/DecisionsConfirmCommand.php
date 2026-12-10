@@ -20,7 +20,7 @@ use YorvoID\Core\Operation\Operator;
 use YorvoID\Core\Realm;
 
 /**
- * Whether a decision read an attribute with a value (M-9): what its record holds, compared with the value
+ * Whether a decision read an attribute with a value: what its record holds, compared with the value
  * given, never printing the record's MAC or the key. Each confirmation is a security-log entry.
  *
  * @internal

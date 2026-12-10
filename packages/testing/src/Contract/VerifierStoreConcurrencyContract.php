@@ -10,7 +10,7 @@ use YorvoID\IntentVerifier\VerifierStore;
 use YorvoID\Testing\Race;
 
 /**
- * What every VerifierStore keeps among processes at the same moment (INT-009): no process's change is
+ * What every VerifierStore keeps among processes at the same moment: no process's change is
  * lost. Each reads a count in the state and writes it back one higher; with transactions that take
  * turns, the count ends at the number of changes.
  *

@@ -19,7 +19,7 @@ use YorvoID\Flows\StepView;
 use YorvoID\Passkeys\Flow\View\RecoveryCodesView;
 
 /**
- * Gives the signed-in person recovery codes when their account has none left (ATN-025), and has them
+ * Gives the signed-in person recovery codes when their account has none left, and has them
  * confirm they saved them: input "saved". The codes are forgotten once confirmed.
  *
  * @api
@@ -47,7 +47,7 @@ final readonly class RecoveryCodesStep implements Step
 
     /**
      * Not while the cool-down after a recovery lasts: new codes would replace the owner's, which is what
-     * it holds (ATN-029). The person generates them once it ends.
+     * it holds. The person generates them once it ends.
      */
     public function applies(FlowState $state, FlowContext $context): bool
     {

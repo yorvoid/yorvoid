@@ -39,7 +39,7 @@ use YorvoID\Tests\Support\TestOperations;
 use YorvoID\Tests\Support\TestPrincipal;
 
 /**
- * Agents (AGT-001): registered by an owner, an active principal of the realm that isn't an agent, with a
+ * Agents: registered by an owner, an active principal of the realm that isn't an agent, with a
  * profile for people; moved to another owner; and an owner of agents isn't deleted, a refusal decided
  * before anything is written.
  */

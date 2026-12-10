@@ -26,7 +26,7 @@ use YorvoID\Tests\Symfony\App\KeepsTheKernel;
 use YorvoID\Tests\Symfony\App\TestKernel;
 
 /**
- * Changing the flow templates safely (UX-006, UX-014): the lint, block overrides, publishing, what
+ * Changing the flow templates safely: the lint, block overrides, publishing, what
  * changed after an upgrade, and the gallery.
  *
  * Each test in a process of its own: Twig names compiled templates after their path in the project,
@@ -74,7 +74,7 @@ final class TemplatesTest extends TestCase
 
         self::assertSame('For your safety, some changes, like your email address, will wait 1 day after you get back in this way.', $text('recovery_code', 'holds'));
         self::assertSame('For your safety, some changes, like your email address, will wait 6 hours after you get back in this way.', $text('recovery_link', 'holds'));
-        self::assertSame('', $text('recovery_code', 'default'), 'Nothing held: nothing said (U-2).');
+        self::assertSame('', $text('recovery_code', 'default'), 'Nothing held: nothing said.');
         self::assertSame('', $text('recovery_link', 'default'));
         $holds = new Crawler($pages->sample(Samples::find('recovery_code', 'holds') ?? self::fail(), 'en'));
         self::assertSame(['86400'], $holds->filter('form [data-yorvoid-holds]')->each(static fn (Crawler $node): string => (string) $node->attr('data-yorvoid-holds')), 'In the form, before Continue.');
@@ -88,7 +88,7 @@ final class TemplatesTest extends TestCase
         $own = new Crawler($pages->sample(Samples::find('passkey_registration', 'default') ?? self::fail(), 'en'));
 
         self::assertSame('Is this your own device?', $later->filter('h1')->text());
-        self::assertSame([['action', 'Not now'], ['', 'Add a passkey on this device']], $later->filter('form button')->each(static fn (Crawler $button): array => [(string) $button->attr('name'), $button->text()]), '"Not now" first: what Enter sends (U-6).');
+        self::assertSame([['action', 'Not now'], ['', 'Add a passkey on this device']], $later->filter('form button')->each(static fn (Crawler $button): array => [(string) $button->attr('name'), $button->text()]), '"Not now" first: what Enter sends.');
         self::assertSame('Add a passkey', $own->filter('h1')->text(), 'Where it can\'t be skipped, it\'s the person\'s own.');
         self::assertSame(['Add a passkey'], $own->filter('form button')->each(static fn (Crawler $button): string => $button->text()));
     }
@@ -99,7 +99,7 @@ final class TemplatesTest extends TestCase
         $page = new Crawler($html);
         $save = $page->filter('[data-yorvoid-save-codes]');
 
-        self::assertSame('', $save->attr('hidden'), 'Hidden until the browser client shows it: without it, the codes are there to write down or print (U-3).');
+        self::assertSame('', $save->attr('hidden'), 'Hidden until the browser client shows it: without it, the codes are there to write down or print.');
         self::assertSame('Recovery codes for', $save->attr('data-yorvoid-heading'));
         self::assertSame('example.com', $save->attr('data-yorvoid-site'), 'The download names the site as the printout does.');
         self::assertSame([['button', 'Download'], ['button', 'Copy'], ['button', 'Print']], $save->filter('button')->each(static fn (Crawler $button): array => [(string) $button->attr('type'), $button->text()]));

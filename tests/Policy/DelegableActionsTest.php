@@ -21,7 +21,7 @@ use YorvoID\Policy\PolicyCatalogue;
 use YorvoID\Policy\PolicyDeclarations;
 
 /**
- * To whom each action may be delegated (06 §5.4): an ability as it declares, or by its strictness; an
+ * To whom each action may be delegated: an ability as it declares, or by its strictness; an
  * operation as it declares, or as its ability, and never to an agent without one or for YorvoID's own.
  * An operation is its own action: a delegable ability doesn't make its operation delegable.
  */

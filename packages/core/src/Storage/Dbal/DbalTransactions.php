@@ -25,7 +25,7 @@ use YorvoID\Core\Storage\Transactions;
 /**
  * Transactions on the application's DBAL connection. With the connection's TransactionMiddleware,
  * after-commit callbacks wait for the outermost transaction, also one the application opened; after
- * the application's commit, each runs in a transaction of its own (D-43).
+ * the application's commit, each runs in a transaction of its own.
  *
  * @api
  */
@@ -134,7 +134,7 @@ final readonly class DbalTransactions implements Transactions
         }
 
         // Now that DBAL has finished committing, callbacks can open transactions of their own. A failure
-        // is reported, not thrown: the work is committed (D-43).
+        // is reported, not thrown: the work is committed.
         if ($outermost) {
             $hooks->runCommitted();
         }
@@ -247,7 +247,7 @@ final readonly class DbalTransactions implements Transactions
         $table = $database->table(self::REALM_LOCK_TABLE);
 
         // Made the first time and written every time, in one statement: of two at once, the second waits,
-        // and under REPEATABLE READ then conflicts (D-52).
+        // and under REPEATABLE READ then conflicts.
         $this->connection->executeStatement(SqlPlatform::PostgreSQL === $database->platform
             ? \sprintf('INSERT INTO %s AS held (realm, n) VALUES (?, 1) ON CONFLICT (realm) DO UPDATE SET n = held.n + 1', $table)
             : \sprintf('INSERT INTO %s (realm, n) VALUES (?, 1) ON CONFLICT (realm) DO UPDATE SET n = n + 1', $table), [$realm->name]);
@@ -270,7 +270,7 @@ final readonly class DbalTransactions implements Transactions
     {
         $hooks = $this->middleware?->hooks();
 
-        // No transaction, or none whose end YorvoID can see: now (D-42).
+        // No transaction, or none whose end YorvoID can see: now.
         if (!$this->connection->isTransactionActive() || null === $hooks || !$hooks->isWatching()) {
             $this->alarm->guard($callback)();
 

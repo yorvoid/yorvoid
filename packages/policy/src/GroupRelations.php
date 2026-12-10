@@ -11,7 +11,7 @@ use YorvoID\Relations\ResourceType;
 use YorvoID\Relations\Subject;
 
 /**
- * Groups as relations (IDN-056): group:<name>#member is a principal, or another group's members, so
+ * Groups as relations: group:<name>#member is a principal, or another group's members, so
  * groups nest. Give them to the relation schema with the application's own types.
  *
  * @api

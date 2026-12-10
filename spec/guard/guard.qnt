@@ -1,6 +1,6 @@
-// The guard (06 §7, D-10; I5 and P4): an effect in the same database as YorvoID's state runs in one
+// The guard (I5 and P4): an effect in the same database as YorvoID's state runs in one
 // transaction with a re-check of the authority it was permitted on. It locks what the decision read
-// (D-52: the realm's lock first, as a write), reads it again, refuses if it was revoked, consumes the
+// (the realm's lock first, as a write), reads it again, refuses if it was revoked, consumes the
 // single-use permit, and commits with the effect. A revocation takes the same lock. So either the effect
 // commits before the revocation, or it sees it: a guarded effect never commits on revoked authority (I5),
 // and a single-use permit is consumed at most once, by the effect it names (P4).
@@ -15,14 +15,14 @@
 // Broken, each must break I5:
 // - "checkThenLock": the authority is read before the lock is taken (a time-of-check/time-of-use gap);
 // - "readLock": the lock is SELECT ... FOR UPDATE only, which writes nothing: under REPEATABLE READ, a
-//   transaction that waited for it goes on with its old snapshot (G-5's R6, reproduced on PostgreSQL).
+//   transaction that waited for it goes on with its old snapshot (reproduced on PostgreSQL).
 //   Under READ COMMITTED it's still safe, as the check shows.
 // - "revokeNoLock": the revoker commits without taking the lock, under either isolation level.
 // And each must break P4: "noCas", the permit consumed without a compare-and-swap; "noBinding", the
 // permit consumed by an effect it doesn't name.
 //
 // What I5 covers: authority YorvoID holds, whose revocation takes the realm's lock. In the extended
-// configuration (XP-16) a root anchor is also resolved by XP-04's resolver, outside YorvoID: a root anchor
+// configuration a root anchor is also resolved by the root-anchor resolver, outside YorvoID: a root anchor
 // revoked there between the decision and the effect's commit takes no lock here, so the guard doesn't
 // see it. That residual is the resolver's freshness, documented with it, not something the lock closes.
 module guard {

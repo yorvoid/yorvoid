@@ -37,7 +37,7 @@ use YorvoID\Throttle\Throttle;
 
 /**
  * A sign-in reads the credential as active; on another connection, the owner's "not me" report
- * disables it (ARC-0057). The sign-in locked its principal first (D-52), so the disable waits for it
+ * disables it. The sign-in locked its principal first, so the disable waits for it
  * rather than slipping in between: it can't commit until the sign-in has ended, and then disables the
  * set, which the next sign-in sees.
  */

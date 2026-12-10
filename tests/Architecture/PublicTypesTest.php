@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * What YorvoID's public API is made of: no third-party type that would tie an application to a library
- * YorvoID uses inside (M3-0, A-4). Every `@api` or `@spi` class, interface and trait of the packages,
+ * YorvoID uses inside. Every `@api` or `@spi` class, interface and trait of the packages,
  * yorvoid/testing's contracts too: their public properties, parameters and return types, unions and
  * nullables included, but not `@internal` members.
  */

@@ -11,7 +11,7 @@ use YorvoID\Core\Operation\Operation;
 use YorvoID\Core\Realm;
 
 /**
- * Invites a person by email (IDN-020): they get a link, and choose how they sign in when they open it.
+ * Invites a person by email: they get a link, and choose how they sign in when they open it.
  *
  * @implements Command<Invitation>
  *
@@ -21,7 +21,7 @@ use YorvoID\Core\Realm;
 final readonly class Invite implements Command
 {
     /**
-     * @param Duration|null $lifetime How long the link works; 7 days if not given (ATN-032)
+     * @param Duration|null $lifetime How long the link works; 7 days if not given
      */
     public function __construct(
         public Realm $realm,

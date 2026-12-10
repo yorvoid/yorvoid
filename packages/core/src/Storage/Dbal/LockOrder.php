@@ -8,7 +8,7 @@ use YorvoID\Core\Storage\StorageLocation;
 
 /**
  * Checks, in the tests, that each transaction takes YorvoID's locks in the one order that can't
- * deadlock (D-52), from the statements it sends:
+ * deadlock, from the statements it sends:
  *
  * 1. the realm's lock is the first lock of its transaction, or isn't taken;
  * 2. a version row is written only under the realm's lock;
@@ -91,15 +91,15 @@ final class LockOrder
         [$locked, $realm, $head] = $this->transactions[$last];
 
         if ($head && self::HEAD !== $rank) {
-            throw new \LogicException(\sprintf('A lock after the security log\'s head, which comes last, at the commit (D-52): %s', $sql));
+            throw new \LogicException(\sprintf('A lock after the security log\'s head, which comes last, at the commit: %s', $sql));
         }
 
         if (self::REALM === $rank && $locked && !$realm) {
-            throw new \LogicException(\sprintf('The realm\'s lock after another lock: it\'s the first lock of its unit of work, or isn\'t taken (D-52): %s', $sql));
+            throw new \LogicException(\sprintf('The realm\'s lock after another lock: it\'s the first lock of its unit of work, or isn\'t taken: %s', $sql));
         }
 
         if (self::VERSION === $rank && !$realm) {
-            throw new \LogicException(\sprintf('A version row written without the realm\'s lock, which every change of authority takes first (D-52): %s', $sql));
+            throw new \LogicException(\sprintf('A version row written without the realm\'s lock, which every change of authority takes first: %s', $sql));
         }
 
         $this->transactions[$last] = [true, $realm || self::REALM === $rank, $head || self::HEAD === $rank];
@@ -127,7 +127,7 @@ final class LockOrder
 
             // A writable CTE: YorvoID writes none, and the table it writes can't be told reliably.
             if (1 === preg_match('/\b(?:INSERT|UPDATE|DELETE|MERGE)\b/i', (string) preg_replace($locking, '', $statement))) {
-                throw new \LogicException(\sprintf('A statement that writes inside a query, which the lock order can\'t place (D-52): %s', $sql));
+                throw new \LogicException(\sprintf('A statement that writes inside a query, which the lock order can\'t place: %s', $sql));
             }
 
             if (1 !== preg_match($locking, $statement)) {
@@ -141,7 +141,7 @@ final class LockOrder
         }
 
         if (1 !== $found) {
-            throw new \LogicException(\sprintf('A statement the lock order can\'t place, which may lock (D-52): %s', $sql));
+            throw new \LogicException(\sprintf('A statement the lock order can\'t place, which may lock: %s', $sql));
         }
 
         $parts = explode('.', $target[1]);

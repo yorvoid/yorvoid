@@ -6,7 +6,7 @@ namespace YorvoID\Core\Storage\Dbal;
 
 /**
  * A callback after a commit failed, and rolling back what it left failed too: the callback's failure
- * is the previous exception, the rollback's is $rollback. The connection was closed (D-43).
+ * is the previous exception, the rollback's is $rollback. The connection was closed.
  *
  * @internal
  */

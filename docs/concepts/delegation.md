@@ -80,7 +80,7 @@ A request about no resource, such as an ability in the whole realm or creating a
 ## Revoking
 
 - `RevokeDelegation` (`yorvoid.delegation.revoke`): by its delegator, one above it in its chain, or the operator. Everything passed on from it stops at its next use: its chain no longer holds.
-- `RevokeDelegationsOf` (`yorvoid.delegation.revoke_all`, AGT-042): every active delegation issued by or to a principal, at once. It needs `yorvoid.delegations.manage`, which is strict and nobody's by default.
+- `RevokeDelegationsOf` (`yorvoid.delegation.revoke_all`): every active delegation issued by or to a principal, at once. It needs `yorvoid.delegations.manage`, which is strict and nobody's by default.
 
 Neither waits for a proof: taking authority back never escalates.
 

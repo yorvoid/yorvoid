@@ -49,7 +49,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Doors\OpenDoor;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The decision point asks only its port (D-50): an Authorization around the Evaluator keeps every
+ * The decision point asks only its port: an Authorization around the Evaluator keeps every
  * check Operations makes when it's built, sees each consequence, and can refuse but never permit.
  */
 final class AuthorizationDecoratorTest extends TestCase

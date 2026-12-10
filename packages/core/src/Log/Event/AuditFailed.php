@@ -7,7 +7,7 @@ namespace YorvoID\Core\Log\Event;
 use YorvoID\Core\Realm;
 
 /**
- * An audit record couldn't be written (AUD-006, AU-5): an alert, in every mode, for whoever must act on
+ * An audit record couldn't be written (AU-5): an alert, in every mode, for whoever must act on
  * it, e.g. paging the operator. It's dispatched whether or not what the record was for went ahead; a
  * listener that fails doesn't change that.
  *
@@ -21,13 +21,13 @@ final readonly class AuditFailed
 
     public const string VERIFIER_LOG = 'verifier_log';
 
-    /** A checkpoint or an anchor of the security log (AUD-003) */
+    /** A checkpoint or an anchor of the security log */
     public const string CHECKPOINTS = 'checkpoints';
 
-    /** What waited for the end of a transaction, e.g. a copied passkey's disable (D-42) */
+    /** What waited for the end of a transaction, e.g. a copied passkey's disable */
     public const string AFTER_END = 'after_end';
 
-    /** A security notification that couldn't be sent, e.g. a new sign-in's email (D-43) */
+    /** A security notification that couldn't be sent, e.g. a new sign-in's email */
     public const string SECURITY_NOTICE = 'security_notice';
 
     /**

@@ -13,7 +13,7 @@ use YorvoID\Core\Operation\Actor;
 use YorvoID\Core\Storage\Transactions;
 
 /**
- * Whether a decision read an attribute with a value (M-9): what reconstructing a decision asks of its
+ * Whether a decision read an attribute with a value: what reconstructing a decision asks of its
  * record, which holds the value only where its resolver declared it public, and otherwise its MAC.
  *
  * Every confirmation is logged (yorvoid.decision.confirm, with the record, the attribute's name and the

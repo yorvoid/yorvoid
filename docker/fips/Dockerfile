@@ -1,4 +1,4 @@
-# The FIPS-configured image (CRY-01): the development image, with OpenSSL's FIPS provider alone active.
+# The FIPS-configured image: the development image, with OpenSSL's FIPS provider alone active.
 # The provider is OpenSSL 3.1.2's, a validated provider: FIPS 140-3, CMVP certificate #4985, active until
 # 2030-03-10 (https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985).
 # It has no EdDSA, so YorvoID's Ed25519 signing keys don't work under it. It's built and installed as that policy says: from the

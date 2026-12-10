@@ -1,4 +1,4 @@
-// One-time tokens (requirement ATN-030): a token works only until it expires, only while it's the
+// One-time tokens: a token works only until it expires, only while it's the
 // newest for its purpose, and at most once, also when several processes present it at the same moment.
 //
 // ATOMIC = true is YorvoID's way (check and use in one step); ATOMIC = false is the naive way (read,

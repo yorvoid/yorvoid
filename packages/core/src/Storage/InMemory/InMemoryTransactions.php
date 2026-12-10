@@ -21,7 +21,7 @@ use YorvoID\Core\Storage\Transactions;
  * unit of work puts the registered stores back as they were when it began and drops the callbacks it
  * added, like a database transaction or, when nested, a savepoint. What waits for the commit runs at
  * the end of the outermost unit, and its failure undoes it. Callbacks run when the outermost
- * transaction succeeds; a failing one is logged at error, not thrown (D-43).
+ * transaction succeeds; a failing one is logged at error, not thrown.
  *
  * @api
  */

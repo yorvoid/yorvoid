@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Delegation;
 
 /**
- * Whether a delegation's chain holds now (06 §5.3): valid, invalid (a known failure: revoked, expired,
+ * Whether a delegation's chain holds now: valid, invalid (a known failure: revoked, expired,
  * outside its parent, a principal no longer active), or unknown (a link missing or inconsistent).
  *
  * @api

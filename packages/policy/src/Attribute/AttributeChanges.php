@@ -51,7 +51,7 @@ final readonly class AttributeChanges implements OperationHandler, RequiresForbi
         }
 
         $this->transactions->run(function () use ($command, $permit, $origin): void {
-            // The realm first: a guard rule that reads attributes waits for this, or is waited for (D-52).
+            // The realm first: a guard rule that reads attributes waits for this, or is waited for.
             $this->transactions->lockRealm($command->realm);
 
             if (null === $this->principals->get($command->realm, $command->principalId)) {
@@ -67,7 +67,7 @@ final readonly class AttributeChanges implements OperationHandler, RequiresForbi
 
     /**
      * Nobody sets their own security attributes, and nobody sets anyone's without a recent proof, whatever
-     * permits it (M2-13): no-escalation and the step-up say so.
+     * permits it: no-escalation and the step-up say so.
      */
     public function requiredForbids(): array
     {

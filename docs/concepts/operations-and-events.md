@@ -79,7 +79,7 @@ final class OnlyOnWeekdays extends AuthorizationDecorator
 
 ## Actors
 
-Every decision proves its actor before it reads it (D-45):
+Every decision proves its actor before it reads it:
 
 - **A `Session`** is read from its store, for every decision: the decision reads the session as recorded, its authentication factors included, never the object it was given. A session that isn't on record, has ended or has expired, or is another principal's, is refused. The Symfony bridge does this. In plain PHP, give the evaluator `actors: [new StoredSessions($sessionStore)]`.
 - **The host's `Operator`** acts from a console command or a job only when PHP runs from the command line, so a web request that says it's the console is refused. Give it a realm (`new Operator(realm: $realm)`) when the work is about one; without, it acts in every realm. Only YorvoID's own work is `OriginKind::System`, e.g. a notification's token: `new Origin(OriginKind::System)` throws, so give your background work the `Job` or `Console` origin.

@@ -102,7 +102,7 @@ yorvoid:
 
 ### Presets
 
-A preset is a documented starting point for a kind of application (PLT-090). It gives the settings you leave out; whatever you write wins, `~` included. `yorvoid:doctor` warns where yours are weaker than your preset's ([below](#checking-the-setup)); stronger ones are fine.
+A preset is a documented starting point for a kind of application. It gives the settings you leave out; whatever you write wins, `~` included. `yorvoid:doctor` warns where yours are weaker than your preset's ([below](#checking-the-setup)); stronger ones are fine.
 
 | Setting | `consumer_site` (default) | `internal_tool` | `regulated` | `agent_platform` |
 |---|---|---|---|---|
@@ -319,7 +319,7 @@ The pages need Twig (`symfony/twig-bundle`); the [browser client](browser-client
 
 ### The reference templates
 
-Every step has an accessible, unstyled template, phone-first, in `@YorvoID/flow/` (UX-002, UX-011). Each extends `layout.html.twig` and renders its step's view model:
+Every step has an accessible, unstyled template, phone-first, in `@YorvoID/flow/`. Each extends `layout.html.twig` and renders its step's view model:
 
 | Template | View model |
 |---|---|
@@ -341,7 +341,7 @@ Every step has an accessible, unstyled template, phone-first, in `@YorvoID/flow/
 
 ### Changing the templates
 
-Change as little as you can, so YorvoID's improvements keep reaching you (UX-006):
+Change as little as you can, so YorvoID's improvements keep reaching you:
 
 1. **The wording:** translations, never templates.
 2. **One block:** extend YorvoID's template in your own, and override only that block. `@!YorvoID` is always YorvoID's, even where you override it:
@@ -374,7 +374,7 @@ Change as little as you can, so YorvoID's improvements keep reaching you (UX-006
 
 It fails while anything needs your attention, so it can run in CI.
 
-**Check your templates** with `yorvoid:templates:lint` (UX-014). It renders every page, with your templates, in every state, and checks what each step needs: the fields and their names, `autocomplete` tokens like `username webauthn` and `one-time-code`, a label for every field, problems in an alert and on their fields, forms that post to their step, the passkey ceremony's form, field and script, and copy that mustn't go, like every parameter of an operation being signed. In a test:
+**Check your templates** with `yorvoid:templates:lint`. It renders every page, with your templates, in every state, and checks what each step needs: the fields and their names, `autocomplete` tokens like `username webauthn` and `one-time-code`, a label for every field, problems in an alert and on their fields, forms that post to their step, the passkey ceremony's form, field and script, and copy that mustn't go, like every parameter of an operation being signed. In a test:
 
 ```php
 use YorvoID\Symfony\Templates\TemplateLint;

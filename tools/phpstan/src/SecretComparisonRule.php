@@ -14,7 +14,7 @@ use PHPStan\Type\ObjectType;
 /**
  * Refuses comparing a revealed secret with ==, ===, !=, !==, <> or <=>, or with the strcmp() family:
  * those stop at the first difference, so their timing tells an attacker how much of a guess was right.
- * Secrets are compared with Secret::equals(), which uses hash_equals() (PLT-053).
+ * Secrets are compared with Secret::equals(), which uses hash_equals().
  *
  * @implements Rule<Expr>
  */
@@ -51,7 +51,7 @@ final class SecretComparisonRule implements Rule
         foreach ($operands as $operand) {
             if ($this->isRevealedSecret($operand, $scope)) {
                 return [
-                    RuleErrorBuilder::message('A revealed secret is compared in variable time; use Secret::equals(), which compares in constant time (PLT-053).')
+                    RuleErrorBuilder::message('A revealed secret is compared in variable time; use Secret::equals(), which compares in constant time.')
                         ->identifier('yorvoid.secretComparison')
                         ->build(),
                 ];

@@ -8,7 +8,7 @@ use YorvoID\Core\Duration;
 use YorvoID\Core\Exception\IntegratorError;
 
 /**
- * A flow's steps, in order (PLT-070). Applications insert their own (accept the terms, collect a
+ * A flow's steps, in order. Applications insert their own (accept the terms, collect a
  * company name), replace YorvoID's, or remove the ones that aren't required, without copying
  * controllers: each change gives a new flow.
  *

@@ -75,7 +75,7 @@ final readonly class RolePermit implements PermitElement, ChecksCatalogue, Prelo
     }
 
     /**
-     * Roles let changes through that no-escalation and the step-up weigh (C1).
+     * Roles let changes through that no-escalation and the step-up weigh.
      */
     public function requiredForbids(): array
     {

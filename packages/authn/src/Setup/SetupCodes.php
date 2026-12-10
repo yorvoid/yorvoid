@@ -31,7 +31,7 @@ use YorvoID\Core\Time;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Setup codes (ATN-034): whoever installs the application gets a code, and whoever enters it first
+ * Setup codes: whoever installs the application gets a code, and whoever enters it first
  * claims the fresh realm, becoming its first principal. A realm is claimed once; after that, codes are
  * refused and access is recovered another way. A realm that has an active principal already, however it
  * came, gets no code either.
@@ -75,8 +75,8 @@ final readonly class SetupCodes implements OperationHandler
         $permit->use($command);
 
         return $this->transactions->run(function () use ($command, $origin): Secret {
-            // Only while no owner exists (ATN-034): people who came another way, e.g. invited, count. A
-            // principal made active at the same moment waits, or is waited for (D-52).
+            // Only while no owner exists: people who came another way, e.g. invited, count. A
+            // principal made active at the same moment waits, or is waited for.
             $this->transactions->lockRealm($command->realm);
 
             if ($this->principals->hasActive($command->realm)) {
@@ -141,7 +141,7 @@ final readonly class SetupCodes implements OperationHandler
             $realm = $command->realm;
             // Before asking whether the realm has an active principal: every change that makes one active,
             // e.g. an invitation accepted, takes the same lock, so it waits for this claim or this claim
-            // waits for it, and sees it (D-52).
+            // waits for it, and sees it.
             $this->transactions->lockRealm($realm);
             $state = $this->store->get($realm);
             $hash = self::hash(HumanCode::normalize($command->code->reveal()));

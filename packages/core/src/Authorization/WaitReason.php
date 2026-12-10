@@ -15,6 +15,6 @@ enum WaitReason: string
     /** No reason given: the person is told only when they can try again */
     case Unspecified = 'unspecified';
 
-    /** The account was recovered recently, and sensitive changes wait out the cool-down (ATN-029) */
+    /** The account was recovered recently, and sensitive changes wait out the cool-down */
     case Recovered = 'recovered';
 }

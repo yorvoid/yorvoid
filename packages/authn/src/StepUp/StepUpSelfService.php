@@ -27,7 +27,7 @@ use YorvoID\Core\Operation\SelfServicePolicy;
  *
  * Removing a credential and replacing the recovery codes take a phishing-resistant proof, e.g. a passkey's,
  * and wait out a recovery; registering a passkey takes a recent proof. Every requirement is decided here,
- * as a Deny with its remedy, before the operation is permitted and recorded (G-8). A self-service operation
+ * as a Deny with its remedy, before the operation is permitted and recorded. A self-service operation
  * it doesn't know (SelfOperation), e.g. an application's own, needs a proof within the re-authentication
  * window; any other command about one's own principal needs nothing unless it's given a requirement.
  *
@@ -61,7 +61,7 @@ final readonly class StepUpSelfService implements SelfServicePolicy
         $this->requirements = [
             'yorvoid.identifier.set' => new AuthenticationRequirement($this->window, operation: 'yorvoid.identifier.set', heldAfterRecovery: true),
             'yorvoid.identifier.remove' => new AuthenticationRequirement($this->window, operation: 'yorvoid.identifier.remove', heldAfterRecovery: true),
-            // Through another basis, on oneself (M2-13, H-4).
+            // Through another basis, on oneself.
             'yorvoid.principal.suspend' => new AuthenticationRequirement($this->window, operation: 'yorvoid.principal.suspend', heldAfterRecovery: true),
             'yorvoid.principal.delete' => new AuthenticationRequirement($this->window, operation: 'yorvoid.principal.delete', heldAfterRecovery: true),
             'yorvoid.recovery_link.issue' => new AuthenticationRequirement($this->window, operation: 'yorvoid.recovery_link.issue', heldAfterRecovery: true),
@@ -69,7 +69,7 @@ final readonly class StepUpSelfService implements SelfServicePolicy
             'yorvoid.principal.activate' => null,
             'yorvoid.token.revoke' => null,
             // Taking a way back in away, or replacing it, takes a phishing-resistant proof, which a stolen
-            // code isn't, and waits out a recovery (G-8: decided here, never thrown by the handler).
+            // code isn't, and waits out a recovery (decided here, never thrown by the handler).
             'yorvoid.credential.remove' => new AuthenticationRequirement($this->window, phishingResistant: true, operation: 'yorvoid.credential.remove', heldAfterRecovery: true),
             'yorvoid.recovery_codes.generate' => new AuthenticationRequirement($this->window, phishingResistant: true, operation: 'yorvoid.recovery_codes.generate', heldAfterRecovery: true),
             // A new passkey, as its ceremony's start asks (Passkeys::beginRegistration()).
@@ -88,9 +88,9 @@ final readonly class StepUpSelfService implements SelfServicePolicy
         $requirement = match (true) {
             \array_key_exists($operation->name, $this->requirements) => $this->requirements[$operation->name],
             // Changing how someone signs in, by an operation not in the table: the strictest proof, so a missing
-            // entry asks too much, never too little (G-8).
+            // entry asks too much, never too little.
             self::changesSignIn($operation) => new AuthenticationRequirement($this->window, phishingResistant: true, operation: $operation->name, heldAfterRecovery: true),
-            // Self-service by declaration; anything else about one's own principal, only if asked (C2).
+            // Self-service by declaration; anything else about one's own principal, only if asked.
             $self => new AuthenticationRequirement($this->window, operation: $operation->name),
             default => null,
         };

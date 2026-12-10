@@ -9,7 +9,7 @@ use YorvoID\IntentVerifier\VerifierState;
 use YorvoID\IntentVerifier\VerifierStore;
 
 /**
- * What every VerifierStore keeps (INT-007, INT-009): what the work changed is kept when it returns, and
+ * What every VerifierStore keeps: what the work changed is kept when it returns, and
  * nothing when it throws, also for another instance over the same state. VerifierStoreConcurrencyContract
  * adds that no process's change is lost.
  *

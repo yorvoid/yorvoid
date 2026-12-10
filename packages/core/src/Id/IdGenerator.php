@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace YorvoID\Core\Id;
 
 /**
- * Creates the IDs of YorvoID's records (PLT-026). The default creates UUIDv7 from the clock; tests and
+ * Creates the IDs of YorvoID's records. The default creates UUIDv7 from the clock; tests and
  * scenario fixtures replace it to make IDs reproducible.
  *
  * @api

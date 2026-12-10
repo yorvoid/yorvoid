@@ -25,7 +25,7 @@ final class InMemorySessionStore implements SessionStore, InMemoryStore
     /** @var array<string, array{Session, string}> By ID: the session and its token's hash */
     private array $sessions = [];
 
-    /** @var array<string, string>|null Each session's ID by its token's hash, so finding one isn't a scan (PERF-09); null until needed */
+    /** @var array<string, string>|null Each session's ID by its token's hash, so finding one isn't a scan; null until needed */
     private ?array $byTokenHash = null;
 
     public function add(Session $session, string $tokenHash): void

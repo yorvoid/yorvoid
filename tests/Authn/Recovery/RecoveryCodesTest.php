@@ -69,7 +69,7 @@ use YorvoID\Throttle\Throttle;
 use YorvoID\Throttle\Throttled;
 
 /**
- * Recovery codes on every implementation (ATN-025, ATN-026, ATN-029).
+ * Recovery codes on every implementation.
  */
 final class RecoveryCodesTest extends DatabaseTestCase
 {
@@ -462,7 +462,7 @@ final class RecoveryCodesTest extends DatabaseTestCase
         $recovered = Permits::call($codes->redeem(...), new RedeemRecoveryCode(new Realm('acme'), $session->principalId, $last), new Origin(OriginKind::Web));
         self::assertSame(0, $recovered?->recoveryCodesLeft);
 
-        // What the page says after the last code: a new set once the wait is over, not now (U-5).
+        // What the page says after the last code: a new set once the wait is over, not now.
         $remedies = $this->refusedToGenerate($codes, $recovered->session, 'A new set was made during the cool-down.');
         self::assertEquals([new WaitRemedy($this->clock->now()->modify('+24 hours'), WaitReason::Recovered)], $remedies);
     }
@@ -509,7 +509,7 @@ final class RecoveryCodesTest extends DatabaseTestCase
     }
 
     /**
-     * Generates codes as the session through Operations, which decides the step-up (G-8).
+     * Generates codes as the session through Operations, which decides the step-up.
      *
      * @return list<Secret>
      */

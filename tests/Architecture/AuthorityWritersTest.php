@@ -16,7 +16,7 @@ use YorvoID\Policy\Roles;
 
 /**
  * A handler that can write who may do what runs only commands marked as changing authority, and each
- * of those has its effect declared (D-51): a new one, e.g. a delegation's, fails here until it's
+ * of those has its effect declared: a new one, e.g. a delegation's, fails here until it's
  * marked and declared, so the forbids that weigh changes never take it for one that gives nothing.
  * It sees the stores a handler takes in its constructor: one it gets any other way, it doesn't.
  */

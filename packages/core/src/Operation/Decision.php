@@ -15,7 +15,7 @@ use YorvoID\Core\Exception\IntegratorError;
  * What the {@see Authorization} decided about one actor running one operation: the verdict, why, and
  * what could change a refusal.
  *
- * Only the Evaluator makes one that permits (D-50): an Authorization of your own, or a decorator, can
+ * Only the Evaluator makes one that permits: an Authorization of your own, or a decorator, can
  * refuse with deny() or indeterminate(), or return what the Evaluator decided, but can't permit, since
  * Operations::run() would turn that into a permit nothing recorded.
  *
@@ -23,7 +23,7 @@ use YorvoID\Core\Exception\IntegratorError;
  */
 final readonly class Decision
 {
-    /** @var array<string, int> The versions of what it read, by source, e.g. ["policy" => 12, "relations" => 4] (AUZ-009): its read set's */
+    /** @var array<string, int> The versions of what it read, by source, e.g. ["policy" => 12, "relations" => 4]: its read set's */
     public array $versions;
 
     /**
@@ -34,12 +34,12 @@ final readonly class Decision
      * @param list<IndeterminateReason> $indeterminate Why it couldn't decide: at least one exactly when it's Indeterminate
      * @param string|null               $id            Its ID, from the evaluator, which the operation's permit and its log entries carry
      * @param \DateTimeImmutable|null   $at            When it was decided
-     * @param ReadSet                   $read          What it read: each source's version before it judged, and what moved meanwhile (D-44)
+     * @param ReadSet                   $read          What it read: each source's version before it judged, and what moved meanwhile
      * @param string|null               $hash          Its record's hash in the decision log, when it's recorded there
      * @param Precedence|null           $precedence    The row of the precedence that decided, from the evaluator (experimental)
      * @param Decision|null             $viewer        Viewing as someone else, the viewer's own decision: this one is both
      *                                                 intersected, with the reasons of the side that decided (experimental)
-     * @param Command<mixed>|null       $for           The command it was made for, the very object (D-50)
+     * @param Command<mixed>|null       $for           The command it was made for, the very object
      * @param Actor|null                $by            The actor it was made for
      *
      * @throws IntegratorError When the parts don't fit the verdict
@@ -92,7 +92,7 @@ final readonly class Decision
 
     /**
      * The same refusal, with its ID, its time and what it read. Only the Evaluator identifies a decision
-     * that permits (D-50).
+     * that permits.
      *
      * @throws IntegratorError For a decision that permits
      */
@@ -114,7 +114,7 @@ final readonly class Decision
 
     /**
      * Whether it was made for this command and this actor, the very objects: a decision that permits
-     * is issued on once, for what it was asked about (D-50).
+     * is issued on once, for what it was asked about.
      *
      * @param Command<mixed> $command
      *

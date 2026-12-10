@@ -262,7 +262,7 @@ final class FlowsTest extends DatabaseTestCase
             [static fn (): never => throw new HeldAfterRecovery(new \DateTimeImmutable('+1 day')), null, 'yorvoid.flow.held_after_recovery'],
             [static fn (int $times): null => 1 === $times ? null : throw new StepUpRequired($lapsed), static fn (): never => throw new StepUpRequired($lapsed), 'yorvoid.flow.confirm_again'],
             [null, static fn (): never => throw new HeldAfterRecovery(new \DateTimeImmutable('+1 day')), 'yorvoid.flow.held_after_recovery'],
-            // A step-up refused as a decision (G-8), as the exceptions were.
+            // A step-up refused as a decision, as the exceptions were.
             [static fn (): never => throw self::refused(new StepUpRemedy(Duration::minutes(5))), null, 'yorvoid.flow.confirm_again'],
             [static fn (): never => throw self::refused(new WaitRemedy(new \DateTimeImmutable('+1 day'), WaitReason::Recovered)), null, 'yorvoid.flow.held_after_recovery'],
             [null, static fn (): never => throw self::refused(new WaitRemedy(new \DateTimeImmutable('+1 day'), WaitReason::Recovered)), 'yorvoid.flow.held_after_recovery'],
@@ -442,12 +442,12 @@ final class FlowsTest extends DatabaseTestCase
         self::assertSame('first', $flows->resume($flow->state->id, $inAnas)?->step, 'In her session.');
         self::assertSame('second', $flows->submit($flow->state->id, 'first', new Input(), $inAnas)?->step);
 
-        self::assertNull($flows->resume($flow->state->id, $this->context->withSession($bob->session)), 'Not in another\'s (BRIDGE-07).');
+        self::assertNull($flows->resume($flow->state->id, $this->context->withSession($bob->session)), 'Not in another\'s.');
         self::assertNull($flows->resume($flow->state->id, $inAnas), 'Ended: deleted, not refused.');
         self::assertNull($this->store->get($flow->state->id));
 
         $again = $flows->start('acme.add', new Realm('acme'), $inAnas);
-        self::assertNull($flows->submit($again->state->id, 'first', new Input(), $this->context), 'Nor without one, e.g. after signing out (H-6); submitting is checked too.');
+        self::assertNull($flows->submit($again->state->id, 'first', new Input(), $this->context), 'Nor without one, e.g. after signing out; submitting is checked too.');
         self::assertSame([], $second->submitted);
         self::assertNull($this->store->get($again->state->id));
     }
@@ -464,7 +464,7 @@ final class FlowsTest extends DatabaseTestCase
         self::assertSame($ana->token->reveal(), $flows->resume($flow->state->id, $inBobs)?->state->string('flows.signed_in.token'), 'Ana\'s held back.');
 
         Permits::call($this->sessions->end(...), new EndSession(new Realm('acme'), $bob->session->id, SessionEndReason::SignedOut), new Origin(OriginKind::Web));
-        self::assertNull($flows->resume($flow->state->id, $this->context), 'Bob\'s ended, so the flow did, though Ana\'s still holds (C1).');
+        self::assertNull($flows->resume($flow->state->id, $this->context), 'Bob\'s ended, so the flow did, though Ana\'s still holds.');
         self::assertNotNull($this->sessions->validate(new Realm('acme'), $ana->token));
 
         // The other way round: Carol's held back, and it ends while Dan's goes on.

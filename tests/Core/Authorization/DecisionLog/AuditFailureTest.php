@@ -47,7 +47,7 @@ use YorvoID\Tests\Support\RecordingLogger;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The response to audit failure (AUD-006, AU-5): in the Refuse mode, nothing is permitted without its
+ * The response to audit failure (AU-5): in the Refuse mode, nothing is permitted without its
  * record, and in every mode a record that can't be written raises the alert, which a failing listener
  * doesn't stop or change.
  */
@@ -80,7 +80,7 @@ final class AuditFailureTest extends TestCase
         self::assertSame(1, $this->store->writes, 'Nothing waits for the end of the request.');
         self::assertSame($denied->hash, $this->store->find($this->realm, (string) $denied->id)?->hash());
         self::assertSame(AuditFailure::Refuse, $log->onFailure());
-        self::assertSame(AuditFailure::Continue, new DecisionLog($this->store)->onFailure(), 'Continuing is the default (MP-1).');
+        self::assertSame(AuditFailure::Continue, new DecisionLog($this->store)->onFailure(), 'Continuing is the default.');
     }
 
     public function testRefusingAPermitWhoseRecordCantBeWrittenMakesItIndeterminate(): void
@@ -151,14 +151,14 @@ final class AuditFailureTest extends TestCase
         }
 
         self::assertSame([], $badges->permits, 'The handler didn\'t run.');
-        // A refusal changes nothing, so the chain doesn't have it (D-42): with the decision log down, the
+        // A refusal changes nothing, so the chain doesn't have it: with the decision log down, the
         // audit alert is its trace.
         self::assertSame([], iterator_to_array($entries->entries($this->realm, 1), false));
         self::assertCount(1, $this->events->of(AuditFailed::class));
     }
 
     /**
-     * A record written is announced, for a SIEM; one that couldn't be written isn't (D-42).
+     * A record written is announced, for a SIEM; one that couldn't be written isn't.
      */
     public function testEachRecordWrittenIsAnnouncedAndNoneLost(): void
     {
@@ -183,7 +183,7 @@ final class AuditFailureTest extends TestCase
 
     /**
      * A listener of DecisionRecorded fails: the record stands, and the logger gets the failure with its
-     * message and exception (C2).
+     * message and exception.
      */
     public function testAFailingListenerOfARecordIsLogged(): void
     {
@@ -211,7 +211,7 @@ final class AuditFailureTest extends TestCase
             $operations->run(new IssueBadge($this->realm, $ana), new Member($this->realm, $ana), new Origin(OriginKind::Web));
             self::fail('It ran.');
         } catch (\RuntimeException $e) {
-            self::assertSame('The database went away.', $e->getMessage(), 'As before M2-12.');
+            self::assertSame('The database went away.', $e->getMessage(), 'As before the audit alert.');
         }
 
         self::assertSame([], $badges->permits);

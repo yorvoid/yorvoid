@@ -11,7 +11,7 @@ use YorvoID\Tests\Symfony\App\TestKernel;
 /**
  * Every public method of the services the Symfony bundle gives applications either takes a Permit,
  * is @internal, or is classified in WritesWithoutPermit: a read, a write that logs, or
- * bookkeeping (D-41). A new one fails here until someone says which: it's where M3's grants and
+ * bookkeeping. A new one fails here until someone says which: it's where delegation's grants and
  * budgets meet the rule. The test can't tell a read from a write, so the list is reviewed like code.
  */
 final class WritePathsTest extends TestCase

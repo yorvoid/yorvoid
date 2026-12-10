@@ -18,7 +18,7 @@ use YorvoID\Tests\Support\RecordingDispatcher;
 
 /**
  * The driver connection YorvoID watches: every way a transaction ends ends it for the lock-order check
- * too, with the check on or off; savepoints are followed by name, as the databases read them (D-52).
+ * too, with the check on or off; savepoints are followed by name, as the databases read them.
  */
 final class WatchedConnectionTest extends TestCase
 {

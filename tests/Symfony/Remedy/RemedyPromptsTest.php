@@ -23,7 +23,7 @@ use YorvoID\Symfony\YorvoIDBundle;
 use YorvoID\Translation\Translator;
 
 /**
- * What a refused person is shown (M2-10): what would satisfy the refusal, in order, with a way to do it
+ * What a refused person is shown: what would satisfy the refusal, in order, with a way to do it
  * only when it can succeed now; how long to wait, rounded up; and nothing of why it was refused.
  */
 final class RemedyPromptsTest extends TestCase

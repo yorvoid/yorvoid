@@ -16,9 +16,9 @@ use YorvoID\Relations\RelationTuple;
 use YorvoID\Relations\Subject;
 
 /**
- * A relation store whose reads are kept against the realm's relations version (AUZ-031): read once for
+ * A relation store whose reads are kept against the realm's relations version: read once for
  * each version, and from a shared pool if the cache has one. The version is read for each decision,
- * never kept for a request or a job (D-44): a decision reads at the version it read before judging
+ * never kept for a request or a job: a decision reads at the version it read before judging
  * (DecisionScope), so it decides by one state of the relations, and the next one sees a change. Once
  * the request changes a realm's relations, it reads them from the store until reset.
  *
@@ -82,7 +82,7 @@ final class CachedRelationStore implements RelationStore, ForgetsWhatItRead, Kee
         }
 
         // Inside a decision, the version it read before judging; otherwise as it is now, never one kept
-        // for the request, so a revocation stops the next decision (D-44).
+        // for the request, so a revocation stops the next decision.
         return $this->scope?->version($realm, 'relations') ?? $this->store->version($realm);
     }
 

@@ -7,7 +7,7 @@ namespace YorvoID\Core\Log\Event;
 use YorvoID\Core\Log\LogEntry;
 
 /**
- * A security log entry was committed: for the application's own audit log or a SIEM (AUD-010).
+ * A security log entry was committed: for the application's own audit log or a SIEM.
  *
  * @api
  */

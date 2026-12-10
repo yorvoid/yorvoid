@@ -17,7 +17,7 @@ use YorvoID\Core\Storage\StorageLocation;
  * when that transaction commits or rolls back, also when the application started it.
  *
  * A callback's failure is reported, never thrown: the transaction it waited for has ended, and an
- * exception then would say otherwise (D-43). After a commit, it's logged at error; after the end, it
+ * exception then would say otherwise. After a commit, it's logged at error; after the end, it
  * raises the audit alert.
  *
  * @internal
@@ -156,7 +156,7 @@ final class CommitHooks
 
     /**
      * A savepoint statement that can't be read, e.g. a name with spaces: which of what waits it undoes
-     * can't be told. It's kept, and the audit alert says so, rather than guessing (D-52).
+     * can't be told. It's kept, and the audit alert says so, rather than guessing.
      */
     public function unreadableSavepoint(string $sql): void
     {
@@ -205,7 +205,7 @@ final class CommitHooks
     /**
      * What waited before the commit failed, and the driver rolled back: nothing of the transaction is
      * committed. DBAL still counts it as open until its commit() has thrown, so what waits for the end
-     * runs in a transaction of its own on the driver, as after a commit (D-43).
+     * runs in a transaction of its own on the driver, as after a commit.
      */
     public function failedBeforeCommit(WatchedConnection $driver): void
     {
@@ -234,7 +234,7 @@ final class CommitHooks
 
     /**
      * Drops everything waiting, for the commit and for the end: the outermost transaction conflicted,
-     * and its work runs again from the start and leaves them again (D-52). What waited just before the
+     * and its work runs again from the start and leaves them again. What waited just before the
      * commit already went with the transaction's end: its rollback, the failure before the commit, or
      * the commit that ran it.
      */
@@ -255,7 +255,7 @@ final class CommitHooks
 
     /**
      * The driver committed. DBAL still counts the transaction as open until this returns, so a callback
-     * that opened one would get a savepoint of a transaction that no longer exists (ARC-0059). Unless
+     * that opened one would get a savepoint of a transaction that no longer exists. Unless
      * YorvoID's own unit of work deferred them, each runs in a transaction of its own on the driver,
      * where DBAL's savepoints are real.
      */

@@ -10,7 +10,7 @@ use YorvoID\Testing\Contract\PrincipalStoreContract;
 use YorvoID\Tests\Support\DatabaseTestCase;
 
 /**
- * Every PrincipalStore keeps the same promises (PLT-025).
+ * Every PrincipalStore keeps the same promises.
  */
 #[ConcurrencyTestedIn(StoreConcurrencyTest::class)]
 final class PrincipalStoreTest extends DatabaseTestCase

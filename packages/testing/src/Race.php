@@ -8,7 +8,7 @@ use PHPUnit\Framework\Assert;
 use YorvoID\Testing\Contract\Races;
 
 /**
- * Runs one of the concurrency contracts' races (TOOLING-03): several processes, each with its own stores
+ * Runs one of the concurrency contracts' races: several processes, each with its own stores
  * from your factory file, act at the same moment, round after round.
  *
  * In each round, every process first does what comes before the race (e.g. finds the token), then waits

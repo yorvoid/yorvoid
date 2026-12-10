@@ -13,7 +13,7 @@ use YorvoID\Core\Key\SigningKey;
 use YorvoID\Core\Secret;
 
 /**
- * Signing keys sign through OpenSSL (CRY-01), exactly as libsodium did: the same public keys from the
+ * Signing keys sign through OpenSSL, exactly as libsodium did: the same public keys from the
  * same seeds, the same signatures, so keys and checkpoints from before carry on. The hashes too.
  */
 final class SigningKeyTest extends TestCase

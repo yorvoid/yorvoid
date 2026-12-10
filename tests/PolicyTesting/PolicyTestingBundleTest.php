@@ -66,7 +66,7 @@ final class PolicyTestingBundleTest extends TestCase
     }
 
     /**
-     * M2-5's one construction path: production's evaluator, element for element; only the stores differ.
+     * One construction path: production's evaluator, element for element; only the stores differ.
      */
     public function testDecidesWithProductionsElementsOnStoresInMemory(): void
     {

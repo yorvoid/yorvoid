@@ -44,7 +44,7 @@ final class PlainPhpTutorialTest extends TestCase
 
     /**
      * The tutorial's old wiring, the role permit alone, fails to build: no-escalation and the step-up
-     * aren't optional (M2-13).
+     * aren't optional.
      */
     public function testTheRolePermitIsntBuiltWithoutItsRules(): void
     {
