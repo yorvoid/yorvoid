@@ -123,7 +123,7 @@ final class RefusalPagesTest extends TestCase
 
         self::assertSame('/projects?page=2', $back('GET', 'http://acme.example/projects?page=2'));
         self::assertSame('/projects?page=2', $back('POST', 'http://acme.example/projects?page=2'));
-        self::assertSame('/home', $back('GET', 'http://acme.example/projects/7?tab=1'), 'Not the refused page itself: it would refuse again (D1).');
+        self::assertSame('/home', $back('GET', 'http://acme.example/projects/7?tab=1'), 'Not the refused page itself: it would refuse again.');
         self::assertSame('/home', $back('GET', null), 'No Referer: flows.completed_path.');
         self::assertSame('/home', $back('GET', 'http://evil.example/projects'), 'Another site: never.');
         self::assertSame('/home', $back('POST', 'http://acme.example//evil.example/'));

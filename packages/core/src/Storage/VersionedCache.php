@@ -138,7 +138,7 @@ final class VersionedCache implements ForgetsWhatItRead
 
     /**
      * Only strings encode one way each, so the types are checked as it runs, not only by the docs: an
-     * object without public properties would be "{}" whatever it is (C1).
+     * object without public properties would be "{}" whatever it is.
      *
      * @param array<mixed> $of
      */

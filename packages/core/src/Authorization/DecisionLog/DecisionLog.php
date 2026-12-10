@@ -258,7 +258,7 @@ final class DecisionLog implements AttemptLog
 
         // Run at once (no transaction open, or one whose end can't be seen): the store tells whether it's
         // apart, and it's known whether it was written. Deferred: apart, since the caller's transaction
-        // has ended (C5).
+        // has ended.
         $written = null;
         /** @var \ArrayObject<string, bool> $queue Whether afterEnd() returned before the write ran */
         $queue = new \ArrayObject(['deferred' => false]);
@@ -276,7 +276,7 @@ final class DecisionLog implements AttemptLog
     private function announce(array $records): void
     {
         foreach ($records as $record) {
-            // Written: a listener's own failure isn't the record's, nor the decision's (C2).
+            // Written: a listener's own failure isn't the record's, nor the decision's.
             try {
                 $this->events->dispatch(new DecisionRecorded($record));
             } catch (\Throwable $e) {

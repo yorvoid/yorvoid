@@ -217,7 +217,7 @@ final readonly class OneTimeTokens implements OperationHandler
 
         $operation = 'yorvoid.token.'.$what;
         // Also as a warning: refused inside another operation's transaction, the record goes with its rollback,
-        // and a permit misused by a listener is what most needs a trace (N1).
+        // and a permit misused by a listener is what most needs a trace.
         $this->logger->warning('YorvoID refused to {what} a token for its own purpose {purpose}: {reason}', array_filter([
             'what' => $what,
             'purpose' => $purpose,

@@ -167,7 +167,7 @@ final class PolicyEffects implements DeclaresEffects
     }
 
     /**
-     * A relation, on its resource (C2): what it gives there and, if it's a link, what it brings along.
+     * A relation, on its resource: what it gives there and, if it's a link, what it brings along.
      *
      * @return list<EffectPart>
      */
@@ -195,7 +195,7 @@ final class PolicyEffects implements DeclaresEffects
         }
 
         // What it carries down to the resource's descendants: only a role, in the realm or on the resource
-        // or above it, holds that for every one of them (C3).
+        // or above it, holds that for every one of them.
         $parts = [new EffectPart(abilities: $abilities, on: $on), new EffectPart(abilities: $this->carriedDown($schema, $inherited), on: $on, byRelation: false)];
 
         if (self::PARENT !== $tuple->relation) {
@@ -204,7 +204,7 @@ final class PolicyEffects implements DeclaresEffects
 
         $parent = $tuple->subject->resource;
         $above = $relations->ancestors($request->realm, $parent) ?? throw new TooDeep(\sprintf('The parents of %s', $parent));
-        // Those roles count on every descendant too (Roles::within()): only a role holds them for all (R1).
+        // Those roles count on every descendant too (Roles::within()): only a role holds them for all.
         $parts[] = new EffectPart($this->roles->rolesOn($request->realm, [$parent, ...$above]), on: $on, byRelation: false);
 
         return $parts;
@@ -271,7 +271,7 @@ final class PolicyEffects implements DeclaresEffects
     }
 
     /**
-     * Everything deleting the group takes away (C4): the roles of the group and of those it's within;
+     * Everything deleting the group takes away: the roles of the group and of those it's within;
      * whatever is given to the group, which goes with it; and what's given to the members of the groups
      * it's within, which its members lose. Each relation is weighed on its own resource.
      *

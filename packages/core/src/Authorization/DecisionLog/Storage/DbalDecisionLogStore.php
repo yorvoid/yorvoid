@@ -57,7 +57,7 @@ final readonly class DbalDecisionLogStore implements DecisionLogStore, WritesApa
         // Written apart from any caller's transaction: by the database's clock at the statement, for a
         // digest to count it. Inside one, nothing: its citation covers it. DecisionLog says so
         // for what it writes apart: in a hook after the application's commit, DBAL still counts the
-        // transaction open, so it can't be told from here (C1).
+        // transaction open, so it can't be told from here.
         $apart ??= null !== $this->writes || !$this->database->connection->isTransactionActive();
         $written = $apart ? $this->clock() : 'NULL';
 

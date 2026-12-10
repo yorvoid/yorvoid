@@ -16,7 +16,7 @@ use YorvoID\Core\Realm;
 
 /**
  * What a decision is about, asked by an actor from an origin, at one moment that every element of the
- * decision reads (P7): either an operation with its command, or an ability on a resource that isn't an
+ * decision reads: either an operation with its command, or an ability on a resource that isn't an
  * operation of YorvoID's, e.g. an application's "edit this page". An ability's request may carry its
  * subject, the application's own object (the page), for rules and attribute resolvers to read: it's
  * never recorded, logged or part of a cache key, and nothing keeps it beyond the request.

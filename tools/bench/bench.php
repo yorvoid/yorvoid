@@ -39,7 +39,7 @@ declare(strict_types=1);
  * slowdown just over 20 % may pass on a lucky second measure; the power check proves 30 %. The table of
  * the targets gives the median and the p99. <changed> lists the subjects
  * whose benchmark code differs between base and head, one per line, "Class::subject", "Class::*" or
- * "*" for every one: they and the new ones are reported "changed, not gated" (C3). Tables go to stdout as Markdown,
+ * "*" for every one: they and the new ones are reported "changed, not gated". Tables go to stdout as Markdown,
  * for the job summary.
  */
 
@@ -309,7 +309,7 @@ if ('drift' === $command && isset($argv[2], $argv[3])) {
 }
 
 if ('record' === $command && isset($argv[2], $argv[3])) {
-    // The A/A record (C1): each subject's largest |change| across the runs, how many failed, and how
+    // The A/A record: each subject's largest |change| across the runs, how many failed, and how
     // many measured it again (<run>.remeasured beside <run>.json).
     $files = glob(rtrim($argv[2], '/').'/*.json');
     $worst = [];

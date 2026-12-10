@@ -24,7 +24,7 @@ final readonly class DelegatedScope
      * @param list<string>       $actions   The leaf's, still delegable to the delegate
      * @param list<string>|null  $purposes  The leaf's purpose and those below it; null when it has none
      * @param string|null        $execution The task it's bound to, if any
-     * @param list<DelegationId> $links     The chain, the leaf first, for the record (I2)
+     * @param list<DelegationId> $links     The chain, the leaf first, for the record
      */
     public function __construct(
         public DelegationId $leaf,

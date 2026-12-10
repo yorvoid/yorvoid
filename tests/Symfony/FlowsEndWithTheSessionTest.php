@@ -121,7 +121,7 @@ final class FlowsEndWithTheSessionTest extends TestCase
             $ended = [$browser->getResponse()->getStatusCode(), $browser->getResponse()->getContent()];
             $browser->request('GET', $unknown, [], [], $headers);
 
-            self::assertSame([$browser->getResponse()->getStatusCode(), $browser->getResponse()->getContent()], $ended, 'The same answer as for an ID that never was (C3).');
+            self::assertSame([$browser->getResponse()->getStatusCode(), $browser->getResponse()->getContent()], $ended, 'The same answer as for an ID that never was.');
             self::assertSame(404, $ended[0]);
         }
     }

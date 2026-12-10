@@ -97,7 +97,7 @@ final class VersionedCacheTest extends TestCase
 
     /**
      * A read's name is never data, and its arguments are strings: an object without public properties, as
-     * JSON, is "{}" whatever it is (C1).
+     * JSON, is "{}" whatever it is.
      */
     public function testAReadIsNamedAndItsArgumentsAreStrings(): void
     {

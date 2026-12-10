@@ -63,7 +63,7 @@ final class CachedRelationStoreTest extends TestCase
 
     /**
      * The other way round, what only an unambiguous key prevents: Ada's read, which found nothing, answers
-     * Bob's as well as any other empty one would, and Bob's groups would go missing (C2).
+     * Bob's as well as any other empty one would, and Bob's groups would go missing.
      */
     public function testAReadThatFoundNothingIsntAnothersAnswer(): void
     {

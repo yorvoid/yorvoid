@@ -300,7 +300,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
 
     /**
      * Every part of what a change gives: what a link carries down, the roles above a new parent, and the
-     * roles of the groups a group is within (R2).
+     * roles of the groups a group is within.
      */
     public function testWhatFollowsFromAChangeTakesAProofToo(): void
     {
@@ -330,7 +330,7 @@ final class StepUpForSensitiveChangesTest extends TestCase
 
     /**
      * The changes are held to the forbids whatever permits them: an ability policy alone doesn't run
-     * them (R1).
+     * them.
      */
     public function testTheChangesArentRunWithoutTheForbids(): void
     {

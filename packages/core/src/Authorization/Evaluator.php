@@ -555,7 +555,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * The read set with the chain the request was decided under, if it was: its links and root (I2).
+     * The read set with the chain the request was decided under, if it was: its links and root.
      */
     private function underChain(Request $request, ReadSet $read): ReadSet
     {
@@ -905,7 +905,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * Whether the request is within the leaf's scope (D3, D5): the request's own action, its purpose and
+     * Whether the request is within the leaf's scope: the request's own action, its purpose and
      * task, its resource's type and ID (core's own), and the conditions only others can match.
      */
     private function within(Request $request, DelegatedScope $scope): Truth
@@ -952,7 +952,7 @@ final readonly class Evaluator implements Authorization, DecidesForRoot
     }
 
     /**
-     * An agent never acts on its root's own account: their credentials, recovery, sessions (D2).
+     * An agent never acts on its root's own account: their credentials, recovery, sessions.
      */
     private function ownAccountOfRoot(Request $request, DelegatedScope $scope): ?Truth
     {

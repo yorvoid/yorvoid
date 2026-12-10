@@ -21,7 +21,7 @@ use YorvoID\Core\Storage\Transactions;
  * digest, and the digest every record in its window.
  *
  * A record younger than the window's end (the grace before now) isn't covered until the next digest: a
- * database writer can delete such a record, unnoticed (I3).
+ * database writer can delete such a record, unnoticed.
  *
  * @api
  */

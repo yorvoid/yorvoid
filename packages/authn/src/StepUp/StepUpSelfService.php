@@ -90,7 +90,7 @@ final readonly class StepUpSelfService implements SelfServicePolicy
             // Changing how someone signs in, by an operation not in the table: the strictest proof, so a missing
             // entry asks too much, never too little.
             self::changesSignIn($operation) => new AuthenticationRequirement($this->window, phishingResistant: true, operation: $operation->name, heldAfterRecovery: true),
-            // Self-service by declaration; anything else about one's own principal, only if asked (C2).
+            // Self-service by declaration; anything else about one's own principal, only if asked.
             $self => new AuthenticationRequirement($this->window, operation: $operation->name),
             default => null,
         };

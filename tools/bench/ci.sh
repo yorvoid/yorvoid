@@ -9,7 +9,7 @@
 #   sh tools/bench/ci.sh main [<tag>] a push to main: the head's table, and, against the last release's
 #                                    tag if it has benchmarks, the change since, which gates nothing
 #   sh tools/bench/ci.sh aa          the gate's false failures: the head against itself, in the same
-#                                    turns (C1)
+#                                    turns
 #
 # Each checkout runs its own benchmark code. The tables are Markdown, written to $GITHUB_STEP_SUMMARY
 # when it's set, and the runs' dumps stay in var/bench for the job's artifact.
@@ -94,7 +94,7 @@ checkout() {
 	echo "$dir"
 }
 
-# The subjects whose benchmark code differs between the two commits (C3): a benchmark's own file
+# The subjects whose benchmark code differs between the two commits: a benchmark's own file
 # changes its subjects; anything else they're built from changes them all.
 changed() {
 	git -C "$root" diff --name-only "$1" "$2" -- tools/bench tests/Support tests/Policy/Fixtures tests/Relations/Fixtures tests/Symfony/App composer.lock | while read -r file; do

@@ -27,7 +27,7 @@ use YorvoID\Tests\Core\Operation\Fixtures\Badges\Member;
 use YorvoID\Tests\Support\TrustedActors;
 
 /**
- * The request's subject (G1): the application's own object, for elements to read; the resource is the
+ * The request's subject: the application's own object, for elements to read; the resource is the
  * one it concerns, and it's never recorded or logged.
  */
 final class SubjectTest extends TestCase

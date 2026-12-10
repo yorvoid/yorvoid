@@ -183,7 +183,7 @@ final class AuditFailureTest extends TestCase
 
     /**
      * A listener of DecisionRecorded fails: the record stands, and the logger gets the failure with its
-     * message and exception (C2).
+     * message and exception.
      */
     public function testAFailingListenerOfARecordIsLogged(): void
     {

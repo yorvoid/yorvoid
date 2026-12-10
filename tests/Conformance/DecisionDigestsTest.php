@@ -40,7 +40,7 @@ use YorvoID\Tests\Support\TrustedActors;
 /**
  * Each checkpoint's digest covers the decision records written apart from a caller's transaction since
  * the last: a record changed or removed afterwards no longer matches, a pruned window is kept by
- * its digest, and a record written inside a caller's transaction is left to its citation (I2).
+ * its digest, and a record written inside a caller's transaction is left to its citation.
  */
 final class DecisionDigestsTest extends DatabaseTestCase
 {
@@ -95,7 +95,7 @@ final class DecisionDigestsTest extends DatabaseTestCase
 
     /**
      * A permit's record inserted early in a long transaction of the application's, which commits after
-     * a digest of its time: left out of the digest, so verifying doesn't take it for a forgery (I2).
+     * a digest of its time: left out of the digest, so verifying doesn't take it for a forgery.
      * PostgreSQL: on SQLite, another process can't write while the transaction is open.
      */
     public function testARecordWrittenInsideACallersTransactionIsLeftToItsCitation(): void

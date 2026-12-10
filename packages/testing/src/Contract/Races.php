@@ -39,7 +39,7 @@ final readonly class Races
 {
     /**
      * Rounds of each race: a race of one call is decided by the database, so a store that checks and
-     * then acts loses only some rounds (R2).
+     * then acts loses only some rounds.
      */
     public const int ROUNDS = 20;
 

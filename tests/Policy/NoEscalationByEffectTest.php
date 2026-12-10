@@ -202,7 +202,7 @@ final class NoEscalationByEffectTest extends DatabaseTestCase
         $world->asOperator(new AssignGroupRole($world->realm, 'admins', 'admin'));
         $this->refused($world, $roles, new DeleteGroup($world->realm, 'admins'), '"admin" is a super role: only someone with one gives it or takes it.');
 
-        // C4: what's given to the group goes with it, weighed on its resource (C2).
+        // What's given to the group goes with it, weighed on its resource.
         $world->asOperator(new CreateGroup($world->realm, 'writers', 'Writers'));
         $world->asOperator(new AddRelation($world->realm, $x, 'editor', GroupRelations::members('writers')));
         $world->asOperator(new AssignRole($world->realm, self::id($roles), 'editor', new ResourceRef('page', 'y')));

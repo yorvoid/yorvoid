@@ -404,7 +404,7 @@ final readonly class Roles
 
     /**
      * Every role held that has the ability, and how: by its default, granted in the realm, or as a
-     * super role (G5).
+     * super role.
      *
      * @param list<array{string, ResourceRef|null, string|null, string|null}> $held
      *

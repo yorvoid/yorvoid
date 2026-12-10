@@ -115,7 +115,7 @@ final readonly class RelationPermit implements PermitElement, Preloads, Requires
     }
 
     /**
-     * Relations let changes through that no-escalation and the step-up weigh (C1), from yorvoid/policy.
+     * Relations let changes through that no-escalation and the step-up weigh, from yorvoid/policy.
      */
     public function requiredForbids(): array
     {

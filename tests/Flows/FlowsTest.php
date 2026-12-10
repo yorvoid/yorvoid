@@ -464,7 +464,7 @@ final class FlowsTest extends DatabaseTestCase
         self::assertSame($ana->token->reveal(), $flows->resume($flow->state->id, $inBobs)?->state->string('flows.signed_in.token'), 'Ana\'s held back.');
 
         Permits::call($this->sessions->end(...), new EndSession(new Realm('acme'), $bob->session->id, SessionEndReason::SignedOut), new Origin(OriginKind::Web));
-        self::assertNull($flows->resume($flow->state->id, $this->context), 'Bob\'s ended, so the flow did, though Ana\'s still holds (C1).');
+        self::assertNull($flows->resume($flow->state->id, $this->context), 'Bob\'s ended, so the flow did, though Ana\'s still holds.');
         self::assertNotNull($this->sessions->validate(new Realm('acme'), $ana->token));
 
         // The other way round: Carol's held back, and it ends while Dan's goes on.

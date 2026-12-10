@@ -50,7 +50,7 @@ final readonly class DeclaredEffects
 
     /**
      * The effect of the request's command; null for one no provider declares, which a forbid weighing
-     * changes treats as unknown (C1).
+     * changes treats as unknown.
      */
     public function effectOf(Request $request): ?Effect
     {
