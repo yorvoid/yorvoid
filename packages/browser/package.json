@@ -51,9 +51,9 @@
     "assets": "npm run build && for target in ../symfony/public/browser ../intent-verifier/public/browser; do rm -rf $target && mkdir -p $target && cp dist/*.js $target/; done"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.1.1",
-    "@types/node": "26.6.6",
-    "typescript": "7.0.2"
+    "@stryker-mutator/core": "10.2.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
   },
   "overrides": {
     "@stryker-mutator/core": {
